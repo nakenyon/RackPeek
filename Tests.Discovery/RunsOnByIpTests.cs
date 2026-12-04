@@ -16,7 +16,7 @@ public class RunsOnByIpTests {
         new() {
             Kind = SystemResource.KindLabel,
             Name = name,
-            Ip = ip,
+            Ips = ip is null ? [] : [ip],
             DiscoveryId = discoveryId
         };
 
@@ -150,7 +150,7 @@ public class RunsOnByIpTests {
         var card = new SystemResource {
             Kind = SystemResource.KindLabel,
             Name = name,
-            Ip = ip,
+            Ips = ip is null ? [] : [ip],
             DiscoveryId = DiscoveryId.Create(DiscoveryId.NetworkScheme, mac ?? $"ip:{ip}")
         };
 
@@ -164,7 +164,7 @@ public class RunsOnByIpTests {
         new() {
             Kind = SystemResource.KindLabel,
             Name = name,
-            Ip = ip,
+            Ips = ip is null ? [] : [ip],
             DiscoveryId = $"rpk1:pve:{id}"
         };
 

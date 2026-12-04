@@ -65,6 +65,7 @@ using Shared.Rcl.Commands.OtherHardware;
 using Shared.Rcl.Commands.OtherHardware.Labels;
 using Shared.Rcl.Commands.OtherHardware.Ports;
 using Shared.Rcl.Commands.OtherHardware.Rename;
+using Shared.Rcl.Commands.Ips;
 using Shared.Rcl.Commands.Tags;
 using Shared.Rcl.Commands.Ups;
 using Shared.Rcl.Commands.Ups.Labels;
@@ -250,6 +251,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove a label from a server.");
                 });
 
+                server.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a server. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<Server>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<Server>>("add").WithDescription("Add an IP address to a server.");
+                    ip.AddCommand<IpRemoveCommand<Server>>("remove")
+                        .WithDescription("Remove an IP address from a server.");
+                });
+
                 // Server Tags
                 server.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a server.");
@@ -300,6 +309,14 @@ public static class CliBootstrap {
                     label.AddCommand<SwitchLabelAddCommand>("add").WithDescription("Add a label to a switch.");
                     label.AddCommand<SwitchLabelRemoveCommand>("remove")
                         .WithDescription("Remove a label from a switch.");
+                });
+
+                switches.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a switch. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<Switch>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<Switch>>("add").WithDescription("Add an IP address to a switch.");
+                    ip.AddCommand<IpRemoveCommand<Switch>>("remove")
+                        .WithDescription("Remove an IP address from a switch.");
                 });
 
                 switches.AddBranch("tag", tag => {
@@ -353,6 +370,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove a label from a router.");
                 });
 
+                routers.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a router. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<Router>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<Router>>("add").WithDescription("Add an IP address to a router.");
+                    ip.AddCommand<IpRemoveCommand<Router>>("remove")
+                        .WithDescription("Remove an IP address from a router.");
+                });
+
                 routers.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a router.");
                     tag.AddCommand<TagAddCommand<Router>>("add").WithDescription("Add a tag to a router.");
@@ -404,6 +429,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove a label from a firewall.");
                 });
 
+                firewalls.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a firewall. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<Firewall>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<Firewall>>("add").WithDescription("Add an IP address to a firewall.");
+                    ip.AddCommand<IpRemoveCommand<Firewall>>("remove")
+                        .WithDescription("Remove an IP address from a firewall.");
+                });
+
                 firewalls.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a firewall.");
                     tag.AddCommand<TagAddCommand<Firewall>>("add").WithDescription("Add a tag to a firewall.");
@@ -447,6 +480,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove a label from a system.");
                 });
 
+                system.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a system. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<SystemResource>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<SystemResource>>("add").WithDescription("Add an IP address to a system.");
+                    ip.AddCommand<IpRemoveCommand<SystemResource>>("remove")
+                        .WithDescription("Remove an IP address from a system.");
+                });
+
                 system.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a system.");
                     tag.AddCommand<TagAddCommand<SystemResource>>("add").WithDescription("Add a tag to a system.");
@@ -486,6 +527,14 @@ public static class CliBootstrap {
                         .WithDescription("Add a label to an access point.");
                     label.AddCommand<AccessPointLabelRemoveCommand>("remove")
                         .WithDescription("Remove a label from an access point.");
+                });
+
+                ap.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on an access point. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<AccessPoint>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<AccessPoint>>("add").WithDescription("Add an IP address to an access point.");
+                    ip.AddCommand<IpRemoveCommand<AccessPoint>>("remove")
+                        .WithDescription("Remove an IP address from an access point.");
                 });
 
                 ap.AddBranch("tag", tag => {
@@ -539,6 +588,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove a label from a UPS unit.");
                 });
 
+                ups.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a UPS unit. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("add").WithDescription("Add an IP address to a UPS unit.");
+                    ip.AddCommand<IpRemoveCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("remove")
+                        .WithDescription("Remove an IP address from a UPS unit.");
+                });
+
                 ups.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a UPS unit.");
                     tag.AddCommand<TagAddCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("add")
@@ -589,6 +646,14 @@ public static class CliBootstrap {
                     label.AddCommand<OtherLabelAddCommand>("add").WithDescription("Add a label to other hardware.");
                     label.AddCommand<OtherLabelRemoveCommand>("remove")
                         .WithDescription("Remove a label from other hardware.");
+                });
+
+                other.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on other hardware. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("add").WithDescription("Add an IP address to other hardware.");
+                    ip.AddCommand<IpRemoveCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("remove")
+                        .WithDescription("Remove an IP address from other hardware.");
                 });
 
                 other.AddBranch("tag", tag => {
@@ -664,6 +729,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove a label from a desktop.");
                 });
 
+                desktops.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a desktop. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<Desktop>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<Desktop>>("add").WithDescription("Add an IP address to a desktop.");
+                    ip.AddCommand<IpRemoveCommand<Desktop>>("remove")
+                        .WithDescription("Remove an IP address from a desktop.");
+                });
+
                 desktops.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a desktop.");
                     tag.AddCommand<TagAddCommand<Desktop>>("add").WithDescription("Add a tag to a desktop.");
@@ -732,6 +805,14 @@ public static class CliBootstrap {
                     label.AddCommand<LaptopLabelAddCommand>("add").WithDescription("Add a label to a laptop.");
                     label.AddCommand<LaptopLabelRemoveCommand>("remove")
                         .WithDescription("Remove a label from a laptop.");
+                });
+
+                laptops.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a laptop. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<Laptop>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<Laptop>>("add").WithDescription("Add an IP address to a laptop.");
+                    ip.AddCommand<IpRemoveCommand<Laptop>>("remove")
+                        .WithDescription("Remove an IP address from a laptop.");
                 });
 
                 laptops.AddBranch("tag", tag => {

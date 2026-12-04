@@ -13,7 +13,16 @@ public sealed class SystemEditModel {
             : value.Trim().ToLowerInvariant();
     }
 
-    public string? Ip { get; set; }
+    public List<string> Ips { get; set; } = new();
+
+    /// <summary>The addresses as typed in one box: separated by commas, semicolons, spaces or new lines.</summary>
+    public string IpsText {
+        get => string.Join(", ", Ips);
+        set => Ips = (value ?? string.Empty)
+            .Split([',', ';', ' ', '\n', '\r', '\t'], StringSplitOptions.RemoveEmptyEntries)
+            .ToList();
+    }
+
     public string? Os { get; set; }
     public int? Cores { get; set; }
     public double? Ram { get; set; }
@@ -30,7 +39,7 @@ public sealed class SystemEditModel {
             Os = system.Os,
             Cores = system.Cores,
             Ram = system.Ram,
-            Ip = system.Ip,
+            Ips = system.Ips.ToList(),
             RunsOn = system.RunsOn,
             Notes = system.Notes
         };

@@ -1,3 +1,5 @@
+using RackPeek.Domain.Resources;
+
 namespace RackPeek.Domain.Helpers;
 
 public static class Normalize {
@@ -14,6 +16,9 @@ public static class Normalize {
     public static string HardwareName(string name) => name.Trim();
 
     public static string ResourceName(string name) => name.Trim();
+
+    public static string IpAddress(string value) =>
+        IpAddresses.TryNormalize(value, out var normalized) ? normalized : value.Trim();
 
     public static string Tag(string name) => name.Trim();
 

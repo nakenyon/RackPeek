@@ -14,7 +14,7 @@ public class ServiceCardTests(
     [Fact]
     public async Task Multiple_published_endpoints_are_visible_on_the_service_card() {
         await _fixture.WriteConfigAsync("""
-            version: 5
+            version: 6
             resources:
               - kind: Service
                 name: multi-endpoint-service

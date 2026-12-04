@@ -1193,7 +1193,7 @@ public class InventoryEndpointTests(ITestOutputHelper output) : ApiTestBase(outp
     public async Task Inventory_api_round_trips_all_service_endpoints() {
         HttpClient client = CreateClient(true);
         var yaml = """
-            version: 5
+            version: 6
             resources:
               - kind: Service
                 name: multi-endpoint

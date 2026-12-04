@@ -111,7 +111,7 @@ public class CorruptConfigTests(TempYamlCliFixture fs, ITestOutputHelper outputH
         var output = await ExecuteAsync("summary");
 
         Assert.Contains("Server: 1", output);
-        Assert.Contains("version: 5", await File.ReadAllTextAsync(ConfigPath));
+        Assert.Contains("version: 6", await File.ReadAllTextAsync(ConfigPath));
     }
 
     [Fact]
@@ -149,7 +149,7 @@ public class CorruptConfigTests(TempYamlCliFixture fs, ITestOutputHelper outputH
 
         Assert.Contains("Server: 1", output);
         var migrated = await File.ReadAllTextAsync(ConfigPath);
-        Assert.Contains("version: 5", migrated);
+        Assert.Contains("version: 6", migrated);
         Assert.Contains("Original server notes", migrated);
         Assert.Contains("network:", migrated);
         Assert.Contains("endpoints:", migrated);

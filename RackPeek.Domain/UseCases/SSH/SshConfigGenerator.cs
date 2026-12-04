@@ -59,10 +59,9 @@ public static class SshConfigGenerator {
     }
 
     private static string? GetAddress(Resource r) {
-        if (r is SystemResource { Ip: not null } system &&
-            !string.IsNullOrWhiteSpace(system!.Ip)) {
-            return system.Ip;
-        }
+        var primary = r.Primary();
+        if (!string.IsNullOrWhiteSpace(primary))
+            return primary;
 
         if (r.Labels.TryGetValue("ip", out var ip) && !string.IsNullOrWhiteSpace(ip))
             return ip;

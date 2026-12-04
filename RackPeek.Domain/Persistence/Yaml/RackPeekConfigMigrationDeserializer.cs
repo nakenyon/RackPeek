@@ -26,7 +26,8 @@ public class RackPeekConfigMigrationDeserializer : YamlMigrationDeserializer<Yam
             ConvertScalarRunsOnToList,
             ConvertNicsToPortsV3,
             AllowDiscoveryIdsV4,
-            AddServiceEndpointsV5
+            AddServiceEndpointsV5,
+            ConvertIpToIpsV6
         };
 
     public RackPeekConfigMigrationDeserializer(IServiceProvider serviceProvider,
@@ -213,6 +214,30 @@ public class RackPeekConfigMigrationDeserializer : YamlMigrationDeserializer<Yam
         }
 
         obj["version"] = 5;
+
+        return ValueTask.CompletedTask;
+    }
+
+    /// <summary>
+    ///     v6 replaces the single <c>ip</c> string on a System with the <c>ips</c> list that
+    ///     every system and hardware resource now supports. Service endpoint addresses are
+    ///     a different concept and are left alone.
+    /// </summary>
+    public static ValueTask ConvertIpToIpsV6(IServiceProvider serviceProvider, Dictionary<object, object> obj) {
+        if (obj.TryGetValue("resources", out var resourcesObj) && resourcesObj is List<object> resources) {
+            foreach (var resourceObj in resources) {
+                if (resourceObj is not Dictionary<object, object> resource
+                    || !resource.TryGetValue("kind", out var kind)
+                    || !Equals(kind, SystemResource.KindLabel)
+                    || !resource.Remove("ip", out var ip))
+                    continue;
+
+                if (ip is string text && !string.IsNullOrWhiteSpace(text) && !resource.ContainsKey("ips"))
+                    resource["ips"] = new List<object> { text };
+            }
+        }
+
+        obj["version"] = 6;
 
         return ValueTask.CompletedTask;
     }

@@ -22,7 +22,7 @@ public class NetworkScanMapperTests {
         SystemResource system = Assert.IsType<SystemResource>(Assert.Single(resources));
         Assert.Equal("nas01", system.Name); // first label of nas01.lan
         Assert.Equal("System", system.Kind);
-        Assert.Equal("192.168.1.20", system.Ip);
+        Assert.Equal("192.168.1.20", system.Primary());
         // Deliberately sparse: anything a scan cannot see stays null so a rescan can
         // never overwrite what the user or an agent collector filled in.
         Assert.Null(system.Type);
@@ -88,7 +88,7 @@ public class NetworkScanMapperTests {
         ]);
 
         SystemResource card = Assert.IsType<SystemResource>(Assert.Single(resources));
-        Assert.Equal("192.168.1.1", card.Ip); // the lowest address, deterministically
+        Assert.Equal("192.168.1.1", card.Primary()); // the lowest address, deterministically
         Assert.Equal("gw", card.Name); // the one name anywhere in the group
         Assert.Equal("192.168.1.1,192.168.1.2", card.Labels["ips"]);
     }

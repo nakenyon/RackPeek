@@ -276,16 +276,17 @@ public static class DiscoveryIdResolver {
     private static Dictionary<string, List<string>> IndexByIp(IReadOnlyList<Resource> resources) {
         var byIp = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (SystemResource system in resources.OfType<SystemResource>()) {
-            if (string.IsNullOrWhiteSpace(system.Ip))
-                continue;
+        foreach (SystemResource system in resources.OfType<SystemResource>())
+            foreach (var ip in system.Ips) {
+                if (string.IsNullOrWhiteSpace(ip))
+                    continue;
 
-            if (!byIp.TryGetValue(system.Ip, out List<string>? names))
-                byIp[system.Ip] = names = [];
+                if (!byIp.TryGetValue(ip, out List<string>? names))
+                    byIp[ip] = names = [];
 
-            if (!names.Contains(system.Name, StringComparer.OrdinalIgnoreCase))
-                names.Add(system.Name);
-        }
+                if (!names.Contains(system.Name, StringComparer.OrdinalIgnoreCase))
+                    names.Add(system.Name);
+            }
 
         return byIp;
     }
@@ -458,11 +459,18 @@ public static class DiscoveryIdResolver {
         out string unifiedName) {
         unifiedName = string.Empty;
 
-        if (resource is not SystemResource { Ip: { } ip } || string.IsNullOrWhiteSpace(ip))
+        if (resource is not SystemResource incomingSystem)
             return false;
 
-        if (!existingByIp.TryGetValue(ip, out Resource? stored)
-            || stored.GetType() != resource.GetType())
+        Resource? stored = null;
+        foreach (var ip in incomingSystem.Ips) {
+            if (!string.IsNullOrWhiteSpace(ip) && existingByIp.TryGetValue(ip, out stored))
+                break;
+
+            stored = null;
+        }
+
+        if (stored is null || stored.GetType() != resource.GetType())
             return false;
 
         var incomingIsNet = DiscoveryId.Scheme(resource.DiscoveryId) == DiscoveryId.NetworkScheme;
@@ -508,13 +516,14 @@ public static class DiscoveryIdResolver {
         var byIp = new Dictionary<string, Resource>(StringComparer.OrdinalIgnoreCase);
         var ambiguous = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (SystemResource system in existing.OfType<SystemResource>()) {
-            if (string.IsNullOrWhiteSpace(system.Ip))
-                continue;
+        foreach (SystemResource system in existing.OfType<SystemResource>())
+            foreach (var ip in system.Ips) {
+                if (string.IsNullOrWhiteSpace(ip))
+                    continue;
 
-            if (!byIp.TryAdd(system.Ip, system))
-                ambiguous.Add(system.Ip);
-        }
+                if (!byIp.TryAdd(ip, system))
+                    ambiguous.Add(ip);
+            }
 
         foreach (var ip in ambiguous)
             byIp.Remove(ip);

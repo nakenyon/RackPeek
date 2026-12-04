@@ -1,0 +1,111 @@
+@using RackPeek.Domain.Resources
+@using RackPeek.Domain.UseCases.Ips
+@typeparam TResource where TResource : RackPeek.Domain.Resources.Resource
+@inject IAddIpUseCase<TResource> AddIpUseCase
+@inject IRemoveIpUseCase<TResource> RemoveIpUseCase
+
+<div class="md:col-span-2"
+     data-testid="@BaseTestId">
+
+    <div class="text-zinc-400 mb-1">
+        IP Addresses
+        <button class="hover:text-emerald-400 ml-1"
+                title="Add IP address"
+                data-testid="@($"{BaseTestId}-add")"
+                @onclick="() => _modalOpen = true">
+            +
+        </button>
+    </div>
+
+    @if (_error is not null)
+    {
+        <div class="text-xs text-red-400 mb-1"
+             data-testid="@($"{BaseTestId}-error")">@_error</div>
+    }
+
+    @if (Ips.Count > 0)
+    {
+        <div class="flex flex-wrap gap-2"
+             data-testid="@($"{BaseTestId}-list")">
+
+            @foreach (var ip in Ips)
+            {
+                <div class="flex text-xs rounded overflow-hidden border border-zinc-700"
+                     data-testid="@($"{BaseTestId}-ip-{ip}")">
+
+                    <span class="px-2 py-0.5 bg-zinc-800 text-zinc-300"
+                          data-testid="@($"{BaseTestId}-ip-{ip}-value")">
+                        @ip
+                        @if (ip == Ips[0] && Ips.Count > 1)
+                        {
+                            <span class="text-zinc-500 ml-1">(primary)</span>
+                        }
+                    </span>
+
+                    <button type="button"
+                            class="px-1 py-0.5 bg-zinc-800 text-zinc-400 hover:bg-red-800 hover:text-red-200 transition border-l border-zinc-700"
+                            title="Remove IP address"
+                            data-testid="@($"{BaseTestId}-ip-{ip}-remove")"
+                            @onclick="() => RemoveIp(ip)">
+                        ✕
+                    </button>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<CommaSeparatedStringModal
+    IsOpen="_modalOpen"
+    IsOpenChanged="v => _modalOpen = v"
+    Title="Add IP Addresses"
+    Description="Enter one or more IPv4 or IPv6 addresses separated by commas"
+    Label="IP addresses"
+    TestIdPrefix="@BaseTestId"
+    OnSubmit="HandleSubmit"/>
+
+@code {
+    [Parameter] [EditorRequired] public TResource Resource { get; set; } = default!;
+    [Parameter] public EventCallback OnIpsChanged { get; set; }
+    [Parameter] public string? TestIdPrefix { get; set; }
+
+    private bool _modalOpen;
+    private string? _error;
+
+    private List<string> Ips => (Resource as IIpResource)?.Ips ?? [];
+
+    private string BaseTestId =>
+        string.IsNullOrWhiteSpace(TestIdPrefix)
+            ? "resource-ip-editor"
+            : $"{TestIdPrefix}-resource-ip-editor";
+
+    private async Task HandleSubmit(IReadOnlyList<string> values)
+    {
+        _error = null;
+
+        foreach (var value in values)
+        {
+            try
+            {
+                await AddIpUseCase.ExecuteAsync(Resource.Name, value);
+            }
+            catch (System.ComponentModel.DataAnnotations.ValidationException ex)
+            {
+                _error = ex.Message;
+                break;
+            }
+        }
+
+        if (OnIpsChanged.HasDelegate)
+            await OnIpsChanged.InvokeAsync();
+    }
+
+    private async Task RemoveIp(string ip)
+    {
+        _error = null;
+        await RemoveIpUseCase.ExecuteAsync(Resource.Name, ip);
+
+        if (OnIpsChanged.HasDelegate)
+            await OnIpsChanged.InvokeAsync();
+    }
+}

@@ -36,7 +36,7 @@ public class PlaceholderNameUpgradeTests {
             Name = name ?? PlaceholderFor(id),
             DiscoveryId = id,
             UserNamed = userNamed,
-            Ip = "192.0.2.50",
+            Ips = ["192.0.2.50"],
             Labels = { ["mac"] = _mac }
         };
     }
@@ -46,7 +46,7 @@ public class PlaceholderNameUpgradeTests {
         Kind = SystemResource.KindLabel,
         Name = name,
         DiscoveryId = DiscoveryId.Create(DiscoveryId.NetworkScheme, _mac),
-        Ip = "192.0.2.50",
+        Ips = ["192.0.2.50"],
         Labels = { ["mac"] = _mac }
     };
 
@@ -127,7 +127,7 @@ public class PlaceholderNameUpgradeTests {
         var stored = new SystemResource {
             Kind = SystemResource.KindLabel,
             Name = "forgejo",
-            Ip = "192.0.2.50"
+            Ips = ["192.0.2.50"]
         };
 
         Assert.True(stored.IsUserNamed());
@@ -299,7 +299,7 @@ public class PlaceholderNameUpgradeTests {
         var other = new SystemResource {
             Kind = SystemResource.KindLabel,
             Name = "forgejo",
-            Ip = "192.0.2.99"
+            Ips = ["192.0.2.99"]
         };
 
         Resolve(stored, Incoming(), null, other);

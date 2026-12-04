@@ -26,7 +26,7 @@ public static class SystemResourceMapper {
             Os = facts.Os,
             Cores = facts.Cores,
             Ram = facts.RamGb,
-            Ip = facts.Ip,
+            Ips = facts.Ip is null ? [] : [facts.Ip],
             Drives = facts.Drives.Count == 0
                 ? null
                 : facts.Drives.Select(d => new Drive { Type = d.Type, Size = d.SizeGb }).ToList()

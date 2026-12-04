@@ -38,6 +38,14 @@ labels:
   ip: 192.168.1.10
 ```
 
+Alternatively, give the resource an `ips` list (any mix of IPv4 and IPv6); the first entry is used when no `ansible_host`, `hostname` or `ip` label is set:
+
+```yaml
+ips:
+  - 192.168.1.20
+  - fd00::20
+```
+
 ---
 
 # 2. Standard Ansible Labels

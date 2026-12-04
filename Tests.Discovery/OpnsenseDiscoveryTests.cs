@@ -55,12 +55,12 @@ public class OpnsenseDiscoveryTests {
     // It is not the user's infrastructure, and recording it would put a public address
     // into a file people commit.
     public void The_isps_equipment_on_the_wan_leg_is_left_out_by_default() =>
-        Assert.DoesNotContain(Discover().OfType<SystemResource>(), s => s.Ip == "198.51.100.7");
+        Assert.DoesNotContain(Discover().OfType<SystemResource>(), s => s.Primary() == "198.51.100.7");
 
     [Fact]
     // A fleet documented on public addresses is a real case; it just is not the default.
     public void Public_neighbours_can_be_asked_for() =>
-        Assert.Contains(Discover(true).OfType<SystemResource>(), s => s.Ip == "198.51.100.7");
+        Assert.Contains(Discover(true).OfType<SystemResource>(), s => s.Primary() == "198.51.100.7");
 
     [Theory]
     [InlineData("10.0.0.5")]
@@ -90,7 +90,7 @@ public class OpnsenseDiscoveryTests {
     public void A_neighbour_with_no_name_still_gets_a_stable_one() {
         List<Resource> cards = Discover(true);
 
-        SystemResource wan = cards.OfType<SystemResource>().Single(s => s.Ip == "198.51.100.7");
+        SystemResource wan = cards.OfType<SystemResource>().Single(s => s.Primary() == "198.51.100.7");
         Assert.StartsWith("host-", wan.Name);
     }
 
@@ -100,7 +100,7 @@ public class OpnsenseDiscoveryTests {
 
         Assert.Equal("bc:24:11:00:1a:04", card.Labels["mac"]);
         Assert.Equal("Proxmox", card.Labels["nic-vendor"]);
-        Assert.Equal("192.168.50.105", card.Ip);
+        Assert.Equal("192.168.50.105", card.Primary());
     }
 
     [Fact]
@@ -119,7 +119,7 @@ public class OpnsenseDiscoveryTests {
         // and answers for prefixes ours has never heard of.
         List<Resource> cards = Discover(true);
 
-        SystemResource wan = cards.OfType<SystemResource>().Single(s => s.Ip == "198.51.100.7");
+        SystemResource wan = cards.OfType<SystemResource>().Single(s => s.Primary() == "198.51.100.7");
         Assert.Equal("Cisco Systems", wan.Labels["nic-vendor"]);
     }
 

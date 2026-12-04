@@ -14,6 +14,11 @@ public static class ThrowIfInvalid {
         if (name.Length > MaxResourceNameLength) throw new ValidationException("Name is too long.");
     }
 
+    public static void IpAddress(string value) {
+        if (!Resources.IpAddresses.TryNormalize(value, out _))
+            throw new ValidationException($"'{value}' is not a valid IPv4 or IPv6 address.");
+    }
+
     public static void LabelKey(string key) {
         if (string.IsNullOrWhiteSpace(key)) throw new ValidationException("Label key is required.");
         if (key.Length > 50) throw new ValidationException("Label key is too long.");

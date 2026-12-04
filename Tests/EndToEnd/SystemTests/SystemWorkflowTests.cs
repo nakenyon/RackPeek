@@ -46,7 +46,7 @@ public class SystemWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper output
 
         outputHelper.WriteLine(yaml);
         Assert.Equal("""
-                     version: 5
+                     version: 6
                      resources:
                      - kind: Server
                        name: proxmox-node01
@@ -158,7 +158,7 @@ public class SystemWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper output
 
         // Assert resulting YAML
         Assert.Equal("""
-                     version: 5
+                     version: 6
                      resources:
                      - kind: Server
                        name: proxmox-node01
@@ -167,7 +167,8 @@ public class SystemWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper output
                        os: debian-12
                        cores: 2
                        ram: 4
-                       ip: 10.0.20.10
+                       ips:
+                       - 10.0.20.10
                        name: sys01
                        runsOn:
                        - proxmox-node01

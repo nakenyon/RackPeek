@@ -30,7 +30,7 @@ public class IpBridgeSymmetryTests {
         Kind = SystemResource.KindLabel,
         Name = "host-2ed3bfd7",
         DiscoveryId = DiscoveryId.Create(DiscoveryId.NetworkScheme, $"ip:{ip}"),
-        Ip = ip
+        Ips = ip is null ? [] : [ip]
     };
 
     /// <summary>What the hypervisor knows about the same box.</summary>
@@ -40,7 +40,7 @@ public class IpBridgeSymmetryTests {
         DiscoveryId = DiscoveryId.Create(ProxmoxResourceMapper.Scheme, "vmid-105"),
         Type = "vm",
         Os = "Linux",
-        Ip = ip,
+        Ips = ip is null ? [] : [ip],
         Labels = { ["macs"] = _mac }
     };
 
@@ -116,7 +116,7 @@ public class IpBridgeSymmetryTests {
             Kind = SystemResource.KindLabel,
             Name = "forgejo-inside",
             DiscoveryId = DiscoveryId.Create(DiscoveryId.SystemScheme, "machine-a"),
-            Ip = _ip
+            Ips = [_ip]
         };
 
         Resolve([GuestCard()], [fromAgent]);

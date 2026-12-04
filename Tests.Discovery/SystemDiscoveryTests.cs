@@ -1,3 +1,4 @@
+using RackPeek.Domain.Resources;
 using RackPeek.Domain.Discovery;
 using RackPeek.Domain.Resources.SystemResources;
 
@@ -47,7 +48,7 @@ public class SystemDiscoveryTests {
         Assert.Equal("Debian GNU/Linux 12 (bookworm)", resource.Os);
         Assert.Equal("baremetal", resource.Type);
         Assert.Equal(12, resource.Cores);
-        Assert.Equal("192.168.1.20", resource.Ip);
+        Assert.Equal("192.168.1.20", resource.Primary());
         Assert.StartsWith("rpk1:sys:", resource.DiscoveryId);
     }
 

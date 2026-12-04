@@ -60,7 +60,7 @@ public class NetworkDiscoveryMergeTests {
 
         Assert.Empty(moved.Added); // same MAC, same machine
         Assert.Equal(["nas01"], moved.Updated);
-        Assert.Contains("ip: 192.168.1.99", api.StoredYaml);
+        Assert.Matches(@"ips:\s+- 192.168.1.99\b", api.StoredYaml);
         Assert.DoesNotContain("192.168.1.20", api.StoredYaml);
     }
 
@@ -132,7 +132,7 @@ public class NetworkDiscoveryMergeTests {
 
         Assert.Empty(rescan.Added);
         Assert.Contains("rpk1:sys:", api.StoredYaml); // never downgraded
-        Assert.Contains("ip: 192.168.1.99", api.StoredYaml); // but freshly addressed
+        Assert.Matches(@"ips:\s+- 192.168.1.99\b", api.StoredYaml); // but freshly addressed
     }
 
     [Fact]
@@ -158,7 +158,7 @@ public class NetworkDiscoveryMergeTests {
         var stored = api.StoredYaml;
         Assert.Contains("rpk1:sys:", stored); // the agent identity is untouched
         Assert.DoesNotContain("rpk1:net:", stored);
-        Assert.Contains("ip: 192.168.1.20", stored); // the scan contributed the address
+        Assert.Matches(@"ips:\s+- 192.168.1.20\b", stored); // the scan contributed the address
         Assert.Contains("os: Debian 12", stored);
         Fixture.AssertConformsToSchema(stored);
     }
@@ -184,7 +184,7 @@ public class NetworkDiscoveryMergeTests {
 
         var stored = api.StoredYaml;
         Assert.Contains("rpk1:net:", stored);
-        Assert.Contains("ip: 192.168.1.20", stored);
+        Assert.Matches(@"ips:\s+- 192.168.1.20\b", stored);
         // The scan card is sparse on purpose, so everything the user wrote survives.
         Assert.Contains("os: Debian", stored);
         Assert.Contains("type: baremetal", stored);

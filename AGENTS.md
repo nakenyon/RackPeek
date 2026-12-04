@@ -191,7 +191,7 @@ Key invariants (see `RackPeek.Domain/Resources/Resource.cs`):
 
 ### YAML migrations
 
-Schemas are versioned under `schemas/v1`, `schemas/v2`, `schemas/v3`. Migration code lives in `RackPeek.Domain/Persistence/Yaml/`:
+Schemas are versioned under `schemas/v1` … `schemas/v6`. Migration code lives in `RackPeek.Domain/Persistence/Yaml/`:
 
 - `RackPeekConfigMigrationDeserializer.cs` — deserialisation entry point
 - `ResourceYamlMigrationService.cs` — applies the version chain

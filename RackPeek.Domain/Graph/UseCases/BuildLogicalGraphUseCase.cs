@@ -137,7 +137,7 @@ public class BuildLogicalGraphUseCase(IResourceCollection repo) : IUseCase {
             switch (current) {
                 case Service { Network.Ip: { Length: > 0 } svcIp }:
                     return svcIp;
-                case SystemResource { Ip: { Length: > 0 } sysIp }:
+                case SystemResource sys when sys.Primary() is { Length: > 0 } sysIp:
                     return sysIp;
             }
 

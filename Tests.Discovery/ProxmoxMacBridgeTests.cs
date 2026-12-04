@@ -103,7 +103,7 @@ public class ProxmoxMacBridgeTests {
         // the scan's address kept, no duplicate for the same machine.
         Assert.DoesNotContain("rpk1:net:", stored);
         Assert.Contains("rpk1:pve:", stored);
-        Assert.Contains("ip: 192.168.1.178", stored);
+        Assert.Matches(@"ips:\s+- 192.168.1.178\b", stored);
         Assert.Contains("os: Linux", stored);
         Assert.DoesNotContain(response.Added, name => name.StartsWith("docker-01"));
         Fixture.AssertConformsToSchema(stored);
@@ -116,6 +116,6 @@ public class ProxmoxMacBridgeTests {
 
         Assert.Empty(rescan.Added);
         Assert.Contains("rpk1:pve:", api.StoredYaml);
-        Assert.Contains("ip: 192.168.1.179", api.StoredYaml);
+        Assert.Matches(@"ips:\s+- 192.168.1.179\b", api.StoredYaml);
     }
 }

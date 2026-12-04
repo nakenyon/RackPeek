@@ -39,7 +39,7 @@ public static class NetworkScanMapper {
                 // Deliberately sparse: a scan sees an address, not an OS or a type, and
                 // whatever it wrote here would overwrite the real values on every rescan
                 // of a card the user (or an agent collector) has since filled in.
-                Ip = host.Ip
+                Ips = [host.Ip]
             };
 
             if (host.Mac != null)

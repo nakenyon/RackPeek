@@ -515,7 +515,8 @@ named for the host and what that port serves:
 
 ```yaml
 - kind: System
-  ip: 192.0.2.204
+  ips:
+    - 192.0.2.204
   name: nebula
   labels:
     identified-by: http:8123 Home Assistant

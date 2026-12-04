@@ -18,7 +18,7 @@ public class MacUnificationTests {
         Kind = SystemResource.KindLabel,
         Name = name,
         DiscoveryId = DiscoveryId.Create(DiscoveryId.NetworkScheme, mac),
-        Ip = "192.168.1.20",
+        Ips = ["192.168.1.20"],
         Labels = { ["mac"] = mac }
     };
 

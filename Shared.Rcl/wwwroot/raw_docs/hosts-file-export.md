@@ -24,6 +24,14 @@ labels:
   ip: 192.168.1.20
 ```
 
+Alternatively, give the resource an `ips` list (any mix of IPv4 and IPv6); the first entry is used when none of these labels is set:
+
+```yaml
+ips:
+  - 192.168.1.20
+  - fd00::20
+```
+
 or
 
 ```yaml

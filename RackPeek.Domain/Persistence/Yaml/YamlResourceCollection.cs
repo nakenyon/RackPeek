@@ -458,9 +458,10 @@ public sealed class YamlResourceCollection(
             return cached;
 
         // Direct IP wins
-        if (!string.IsNullOrWhiteSpace(system.Ip)) {
-            cache[system.Name] = system.Ip;
-            return system.Ip;
+        var directIp = system.Primary();
+        if (!string.IsNullOrWhiteSpace(directIp)) {
+            cache[system.Name] = directIp;
+            return directIp;
         }
 
         // Must have exactly one parent

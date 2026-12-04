@@ -72,7 +72,7 @@ public static class OpnsenseDiscovery {
                 // a machine is and what its NIC is, never what runs on it. Writing a guess
                 // here would overwrite the real values on the next run of a collector that
                 // does know.
-                Ip = neighbour.Ip
+                Ips = [neighbour.Ip]
             };
 
             system.Labels["mac"] = neighbour.Mac;

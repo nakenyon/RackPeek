@@ -94,7 +94,7 @@ public class ProxmoxGuestAddressTests {
 
         List<Resource> resources = await ProxmoxDiscovery.ReadAsync(client);
 
-        Assert.Equal("192.0.2.9", GuestCard(resources, "static-guest").Ip);
+        Assert.Equal("192.0.2.9", GuestCard(resources, "static-guest").Primary());
     }
 
     [Fact]
@@ -107,7 +107,7 @@ public class ProxmoxGuestAddressTests {
 
         List<Resource> resources = await ProxmoxDiscovery.ReadAsync(client);
 
-        Assert.Equal("192.0.2.105", GuestCard(resources, "dhcp-guest").Ip);
+        Assert.Equal("192.0.2.105", GuestCard(resources, "dhcp-guest").Primary());
     }
 
     [Fact]

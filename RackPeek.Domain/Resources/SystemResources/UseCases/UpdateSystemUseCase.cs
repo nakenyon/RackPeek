@@ -10,7 +10,7 @@ public class UpdateSystemUseCase(IResourceCollection repository) : IUseCase {
         string? os = null,
         int? cores = null,
         double? ram = null,
-        string? ip = null,
+        List<string>? ips = null,
         List<string>? runsOn = null,
         string? notes = null
     ) {
@@ -40,7 +40,17 @@ public class UpdateSystemUseCase(IResourceCollection repository) : IUseCase {
         if (ram.HasValue)
             system.Ram = ram.Value;
 
-        if (ip != null) system.Ip = ip;
+        if (ips != null) {
+            var normalized = new List<string>();
+            foreach (var ip in ips) {
+                ThrowIfInvalid.IpAddress(ip);
+                var value = Normalize.IpAddress(ip);
+                if (!normalized.Contains(value, StringComparer.OrdinalIgnoreCase))
+                    normalized.Add(value);
+            }
+
+            system.Ips = normalized;
+        }
 
         if (notes != null) system.Notes = notes;
 

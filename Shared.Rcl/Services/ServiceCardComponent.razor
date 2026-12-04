@@ -518,8 +518,6 @@
         // Load parent system
         var parent = await GetSystemByNameUseCase.ExecuteAsync(parentName);
 
-        EffectiveIp = string.IsNullOrWhiteSpace(parent?.Ip)
-            ? null
-            : parent.Ip;
+        EffectiveIp = parent?.Primary();
     }
 }

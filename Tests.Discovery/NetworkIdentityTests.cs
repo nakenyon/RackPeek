@@ -186,7 +186,7 @@ public class NetworkIdentityTests {
         Assert.Null(card.Os);
         Assert.Null(card.Cores);
         Assert.Null(card.Ram);
-        Assert.Equal("192.0.2.13", card.Ip);
+        Assert.Equal("192.0.2.13", card.Primary());
     }
 
     [Fact]

@@ -25,7 +25,10 @@ public sealed record ConnectionList(int Count, IReadOnlyList<Connection> Connect
 public sealed record ResourceRow(
     string Name,
     string Kind,
+    [property: Description("The primary IP address, inherited from the parent system when the resource has none of its own.")]
     string? Ip,
+    [property: Description("Every IPv4/IPv6 address assigned to the resource itself; the first is primary.")]
+    List<string> Ips,
     List<string> RunsOn,
     string[] Tags,
     Dictionary<string, string> Labels);
@@ -91,6 +94,7 @@ public sealed class QueryTools(IResourceCollection repo, IServiceProvider servic
                     r.Name,
                     r.Kind,
                     ipByName.GetValueOrDefault(r.Name),
+                    (r as IIpResource)?.Ips ?? [],
                     r.RunsOn,
                     r.Tags,
                     r.Labels))

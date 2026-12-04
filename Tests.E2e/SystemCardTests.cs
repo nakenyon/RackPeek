@@ -120,6 +120,46 @@ public class SystemCardTests(
     }
 
     [Fact]
+    public async Task User_Can_Set_Multiple_Ips_On_System_And_They_Persist() {
+        (IBrowserContext context, IPage page) = await CreatePageAsync();
+        var name = $"e2e-sys-ips-{Guid.NewGuid():N}"[..16];
+
+        try {
+            await page.GotoAsync($"{_fixture.BaseUrl}/systems/list");
+
+            var list = new SystemsListPom(page);
+            await list.AddSystemAsync(name);
+
+            if (!page.Url.Contains($"/resources/systems/{name}",
+                    StringComparison.OrdinalIgnoreCase))
+                await list.OpenSystemAsync(name);
+
+            var card = new SystemCardPom(page);
+            await card.AssertVisibleAsync(name);
+
+            await card.BeginEditAsync(name);
+            await card.IpInput(name).FillAsync("10.0.0.5, fd00::5");
+            await card.SaveAsync(name);
+
+            await Assertions.Expect(card.IpValue(name)).ToContainTextAsync("10.0.0.5, fd00::5");
+
+            await page.ReloadAsync();
+            await Assertions.Expect(card.IpValue(name)).ToContainTextAsync("10.0.0.5, fd00::5");
+
+            await card.BeginEditAsync(name);
+            await Assertions.Expect(card.IpInput(name)).ToHaveValueAsync("10.0.0.5, fd00::5");
+            await card.IpInput(name).FillAsync("10.0.0.6");
+            await card.SaveAsync(name);
+
+            await Assertions.Expect(card.IpValue(name)).ToContainTextAsync("10.0.0.6");
+            await Assertions.Expect(card.IpValue(name)).Not.ToContainTextAsync("fd00::5");
+        }
+        finally {
+            await context.CloseAsync();
+        }
+    }
+
+    [Fact]
     public async Task Saving_Without_Touching_Type_Persists_The_Displayed_Default() {
         (IBrowserContext context, IPage page) = await CreatePageAsync();
         var name = $"e2e-sys-type-{Guid.NewGuid():N}"[..16];

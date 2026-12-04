@@ -93,7 +93,7 @@ public static class GlobalSearchService {
     }
 
     private static string? GetIp(Resource r) => r switch {
-        SystemResource s => s.Ip,
+        SystemResource s => s.Ips.Count == 0 ? null : string.Join(' ', s.Ips),
         Service svc => svc.Network?.Ip,
         _ => null
     };

@@ -226,7 +226,7 @@ public class ProxmoxDiscoveryTests {
     public void A_container_with_a_static_address_keeps_it() {
         SystemResource container = System("pihole");
 
-        Assert.Equal("192.168.1.53", container.Ip);
+        Assert.Equal("192.168.1.53", container.Primary());
         Assert.Equal("Debian", container.Os);
     }
 

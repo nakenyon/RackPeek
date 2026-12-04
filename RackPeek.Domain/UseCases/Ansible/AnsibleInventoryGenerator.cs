@@ -184,8 +184,9 @@ public static class AnsibleInventoryGenerator {
         // A System's own address, the way the ssh and hosts exporters already read it —
         // this is what makes discovered hosts addressable without hand-adding a label.
         // Labels stay first: an explicit ansible_host must always win.
-        if (r is SystemResource { Ip: not null } system && !string.IsNullOrWhiteSpace(system.Ip))
-            return system.Ip;
+        var primary = r.Primary();
+        if (!string.IsNullOrWhiteSpace(primary))
+            return primary;
 
         return null;
     }

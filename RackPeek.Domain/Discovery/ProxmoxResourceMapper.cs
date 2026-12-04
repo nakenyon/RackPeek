@@ -164,7 +164,7 @@ public static class ProxmoxResourceMapper {
             Os = guest.Os,
             Cores = guest.Cores > 0 ? guest.Cores : null,
             Ram = ToGb(guest.MemoryBytes),
-            Ip = guest.Ip,
+            Ips = guest.Ip is null ? [] : [guest.Ip],
             Drives = ToGuestDrives(guest),
             Tags = guest.Tags.ToArray(),
             Labels = labels,
