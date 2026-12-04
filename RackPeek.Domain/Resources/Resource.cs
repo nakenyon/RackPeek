@@ -1,6 +1,7 @@
 using RackPeek.Domain.Resources.AccessPoints;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
+using RackPeek.Domain.Resources.Isps;
 using RackPeek.Domain.Resources.Laptops;
 using RackPeek.Domain.Resources.Routers;
 using RackPeek.Domain.Resources.Servers;
@@ -14,7 +15,7 @@ namespace RackPeek.Domain.Resources;
 
 public abstract class Resource {
     private static readonly string[] _hardwareTypes =
-        ["server", "switch", "firewall", "router", "accesspoint", "desktop", "laptop", "ups", "other"];
+        ["server", "switch", "firewall", "router", "accesspoint", "desktop", "laptop", "ups", "other", "isp"];
 
     private static readonly Dictionary<string, string> _kindToPluralDictionary = new()
     {
@@ -28,6 +29,7 @@ public abstract class Resource {
         { "laptop", "laptops" },
         { "ups", "ups" },
         { "other", "other" },
+        { "isp", "isp" },
         { "system", "systems" },
         { "service", "services" }
     };
@@ -44,6 +46,7 @@ public abstract class Resource {
         { typeof(Laptop), "Laptop" },
         { typeof(Ups), "Ups" },
         { typeof(Other), "Other" },
+        { typeof(Isp), "Isp" },
         { typeof(SystemResource), "System" },
         { typeof(Service), "Service" }
     };
@@ -131,7 +134,7 @@ public abstract class Resource {
             return true;
 
         // System -> Hardware
-        if (childKind == "system" && parent is Hardware.Hardware)
+        if (childKind == "system" && parent is Hardware.Hardware && parent is not Isp)
             return true;
 
         // System -> System

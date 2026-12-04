@@ -1,0 +1,297 @@
+@using RackPeek.Domain.Resources.Isps
+@using Shared.Rcl.Hardware
+@inject UpdateIspUseCase UpdateUseCase
+@inject IGetResourceByNameUseCase<Isp> GetByNameUseCase
+@inject IDeleteResourceUseCase<Isp> DeleteUseCase
+@inject IRenameResourceUseCase<Isp> RenameUseCase
+@inject ICloneResourceUseCase<Isp> CloneUseCase
+@inject NavigationManager Nav
+
+<div class="border border-zinc-800 rounded p-4 bg-zinc-900"
+     data-testid=@($"isp-item-{Isp.Name.Replace(" ", "-")}")>
+
+    <div class="flex justify-between items-center mb-3">
+
+        <div class="text-zinc-100 hover:text-emerald-300">
+            <NavLink href="@($"resources/hardware/{Uri.EscapeDataString(Isp.Name)}")"
+                     class="block"
+                     data-testid=@($"isp-item-{Isp.Name.Replace(" ", "-")}-link")>
+                @Isp.Name
+            </NavLink>
+        </div>
+
+        <div class="flex gap-3 text-xs">
+            @if (!_isEditing)
+            {
+                <button data-testid="edit-isp-button"
+                        class="text-zinc-400 hover:text-zinc-200"
+                        @onclick="BeginEdit">
+                    Edit
+                </button>
+
+                <button data-testid="rename-isp-button"
+                        class="text-blue-400 hover:text-blue-300 transition"
+                        @onclick="OpenRename">
+                    Rename
+                </button>
+
+                <button data-testid="clone-isp-button"
+                        class="text-emerald-400 hover:text-emerald-300 transition"
+                        @onclick="OpenClone">
+                    Clone
+                </button>
+
+                <button data-testid="delete-isp-button"
+                        class="text-red-400 hover:text-red-300 transition"
+                        @onclick="ConfirmDelete">
+                    Delete
+                </button>
+            }
+            else
+            {
+                <button data-testid="save-isp-button"
+                        class="text-emerald-400 hover:text-emerald-300"
+                        @onclick="Save">
+                    Save
+                </button>
+
+                <button data-testid="cancel-isp-button"
+                        class="text-zinc-500 hover:text-zinc-300"
+                        @onclick="Cancel">
+                    Cancel
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+
+        <!-- Plan -->
+        <div data-testid="isp-plan-section">
+            <div class="text-zinc-400 mb-1">Plan</div>
+
+            @if (_isEditing)
+            {
+                <input data-testid="isp-plan-input"
+                       class="w-full px-3 py-2 rounded-md bg-zinc-800 text-zinc-100 border border-zinc-600"
+                       @bind="_edit.Plan"/>
+            }
+            else if (!string.IsNullOrWhiteSpace(Isp.Plan))
+            {
+                <div class="text-zinc-300"
+                     data-testid="isp-plan-value">
+                    @Isp.Plan
+                </div>
+            }
+        </div>
+
+        <!-- Download -->
+        <div data-testid="isp-download-section">
+            <div class="text-zinc-400 mb-1">Download (Mbps)</div>
+
+            @if (_isEditing)
+            {
+                <input type="number"
+                       data-testid="isp-download-input"
+                       class="w-full px-3 py-2 rounded-md bg-zinc-800 text-zinc-100 border border-zinc-600"
+                       @bind="_edit.DownloadMbps"/>
+            }
+            else if (Isp.DownloadMbps is not null)
+            {
+                <div class="text-zinc-300"
+                     data-testid="isp-download-value">
+                    @Isp.DownloadMbps Mbps
+                </div>
+            }
+        </div>
+
+        <!-- Upload -->
+        <div data-testid="isp-upload-section">
+            <div class="text-zinc-400 mb-1">Upload (Mbps)</div>
+
+            @if (_isEditing)
+            {
+                <input type="number"
+                       data-testid="isp-upload-input"
+                       class="w-full px-3 py-2 rounded-md bg-zinc-800 text-zinc-100 border border-zinc-600"
+                       @bind="_edit.UploadMbps"/>
+            }
+            else if (Isp.UploadMbps is not null)
+            {
+                <div class="text-zinc-300"
+                     data-testid="isp-upload-value">
+                    @Isp.UploadMbps Mbps
+                </div>
+            }
+        </div>
+
+        <!-- Ports -->
+        <PortGroupEditor T="Isp"
+                         Resource="Isp"
+                         OnResourceChanged="r => Isp = r"
+                         TestIdPrefix="isp-ports"/>
+
+        <ResourceIpEditor Resource="Isp"
+                          TestIdPrefix="isp"/>
+
+        <ResourceTagEditor Resource="Isp"
+                           TestIdPrefix="isp"/>
+
+        <ResourceLabelEditor Resource="Isp"
+                             TestIdPrefix="isp"/>
+
+
+        <div class="md:col-span-2"
+             data-testid="isp-notes-section">
+
+            <div class="text-zinc-400 mb-1">Notes</div>
+
+            @if (_isEditing)
+            {
+                <MarkdownEditor @bind-Value="_edit.Notes"
+                                ShowActionButtons="false"
+                                TestIdPrefix="isp-notes-editor"/>
+            }
+            else
+            {
+                <MarkdownViewer Value="@Isp.Notes"
+                                ShowEditButton="false"
+                                TestIdPrefix="isp-notes-viewer"/>
+            }
+        </div>
+    </div>
+</div>
+
+<ConfirmModal IsOpen="_confirmDeleteOpen"
+              IsOpenChanged="v => _confirmDeleteOpen = v"
+              Title="Delete ISP"
+              ConfirmText="Delete"
+              ConfirmClass="bg-red-600 hover:bg-red-500"
+              OnConfirm="DeleteIsp"
+              TestIdPrefix="Isp">
+    Are you sure you want to delete <strong>@Isp.Name</strong>?
+</ConfirmModal>
+
+<StringValueModal IsOpen="_renameOpen"
+                  IsOpenChanged="v => _renameOpen = v"
+                  Title="Rename Isp"
+                  Description="Enter a new name for this Isp"
+                  Label="New Isp name"
+                  Value="@Isp.Name"
+                  OnSubmit="HandleRenameSubmit"
+                  TestIdPrefix="isp-rename"/>
+
+<StringValueModal IsOpen="_cloneOpen"
+                  IsOpenChanged="v => _cloneOpen = v"
+                  Title="Clone resource"
+                  Description="Enter a name for the cloned resource"
+                  Label="New resource name"
+                  Value="@($"{Isp.Name}-copy")"
+                  OnSubmit="HandleCloneSubmit"
+                  TestIdPrefix="isp-clone"/>
+
+@code {
+    [Parameter] [EditorRequired] public Isp Isp { get; set; } = default!;
+
+    [Parameter] public EventCallback<string> OnDeleted { get; set; }
+
+    bool _isEditing;
+    bool _confirmDeleteOpen;
+
+    IspEditModel _edit = new();
+
+    void BeginEdit()
+    {
+        _edit = IspEditModel.From(Isp);
+        _isEditing = true;
+    }
+
+    async Task Save()
+    {
+        _isEditing = false;
+
+        await UpdateUseCase.ExecuteAsync(
+            Isp.Name,
+            _edit.Plan,
+            _edit.DownloadMbps,
+            _edit.UploadMbps,
+            _edit.Notes);
+
+        Isp = await GetByNameUseCase.ExecuteAsync(Isp.Name);
+    }
+
+    void Cancel()
+    {
+        _isEditing = false;
+    }
+
+    void ConfirmDelete()
+    {
+        _confirmDeleteOpen = true;
+    }
+
+    async Task DeleteIsp()
+    {
+        _confirmDeleteOpen = false;
+
+        await DeleteUseCase.ExecuteAsync(Isp.Name);
+
+        if (OnDeleted.HasDelegate)
+            await OnDeleted.InvokeAsync(Isp.Name);
+    }
+
+    public class IspEditModel
+    {
+        public string? Plan { get; set; }
+        public int? DownloadMbps { get; set; }
+        public int? UploadMbps { get; set; }
+        public string? Notes { get; set; }
+
+        public static IspEditModel From(Isp isp)
+        {
+            return new IspEditModel
+            {
+                Plan = isp.Plan,
+                DownloadMbps = isp.DownloadMbps,
+                UploadMbps = isp.UploadMbps,
+                Notes = isp.Notes
+            };
+        }
+    }
+
+}
+
+@code
+{
+    bool _renameOpen;
+
+    void OpenRename()
+    {
+        _renameOpen = true;
+    }
+
+    async Task HandleRenameSubmit(string newName)
+    {
+        await RenameUseCase.ExecuteAsync(Isp.Name, newName);
+        Nav.NavigateTo($"resources/hardware/{Uri.EscapeDataString(newName)}");
+    }
+
+}
+
+@code
+{
+    bool _cloneOpen;
+
+    void OpenClone()
+    {
+        _cloneOpen = true;
+    }
+
+    async Task HandleCloneSubmit(string newName)
+    {
+        await CloneUseCase.ExecuteAsync(Isp.Name, newName);
+
+        Nav.NavigateTo($"resources/hardware/{Uri.EscapeDataString(newName)}");
+    }
+
+}

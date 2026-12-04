@@ -61,7 +61,7 @@ public sealed class QueryTools(IResourceCollection repo, IServiceProvider servic
     internal const string UpsertGuidance =
         "A RackPeek document is YAML with 'version', 'resources' and optional 'connections'. " +
         "Every resource has 'kind' (Server, Switch, Firewall, Router, Accesspoint, Desktop, " +
-        "Laptop, Ups, Other, System, Service), a unique 'name' (max 50 chars), and optional " +
+        "Laptop, Ups, Isp, Other, System, Service), a unique 'name' (max 50 chars), and optional " +
         "'tags', 'labels', 'notes' and 'runsOn'. Containment rules: a Service runs on a " +
         "System; a System runs on hardware or on another System. Pass documents to " +
         "upsert_resources — merge mode only adds and updates, it never removes fields, " +
@@ -71,7 +71,7 @@ public sealed class QueryTools(IResourceCollection repo, IServiceProvider servic
     [McpServerTool(Name = "list_resources", UseStructuredContent = true, ReadOnly = true, Idempotent = true, OpenWorld = false)]
     [Description("Lists inventory resources with their key facts. All filters are optional and combine.")]
     public Task<ResourceList> ListResources(
-        [Description("Only this kind: Server, Switch, Firewall, Router, Accesspoint, Desktop, Laptop, Ups, Other, System or Service.")]
+        [Description("Only this kind: Server, Switch, Firewall, Router, Accesspoint, Desktop, Laptop, Ups, Isp, Other, System or Service.")]
         string? kind = null,
         [Description("Only resources carrying this tag.")]
         string? tag = null,

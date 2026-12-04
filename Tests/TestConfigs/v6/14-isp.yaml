@@ -1,0 +1,15 @@
+version: 6
+resources:
+  - kind: Isp
+    name: example-isp
+    tags:
+      - wan
+    plan: Fibre-900
+    downloadMbps: 900
+    uploadMbps: 110
+    ips:
+      - 203.0.113.10
+    ports:
+      - type: rj45
+        speed: 1
+        count: 1

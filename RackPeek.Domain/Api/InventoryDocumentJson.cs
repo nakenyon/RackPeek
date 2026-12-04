@@ -8,6 +8,7 @@ using RackPeek.Domain.Resources.AccessPoints;
 using RackPeek.Domain.Resources.Connections;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
+using RackPeek.Domain.Resources.Isps;
 using RackPeek.Domain.Resources.Laptops;
 using RackPeek.Domain.Resources.OtherHardware;
 using RackPeek.Domain.Resources.Routers;
@@ -42,6 +43,7 @@ public static class InventoryDocumentJson {
         Laptop => Laptop.KindLabel,
         AccessPoint => AccessPoint.KindLabel,
         Ups => Ups.KindLabel,
+        Isp => Isp.KindLabel,
         Other => Other.KindLabel,
         SystemResource => SystemResource.KindLabel,
         Service => Service.KindLabel,

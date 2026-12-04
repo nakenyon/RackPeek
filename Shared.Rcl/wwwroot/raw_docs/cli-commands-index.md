@@ -29,6 +29,10 @@
     - [label](/docs/cli-commands#rpk-servers-label) - Manage labels on a server
       - [add](/docs/cli-commands#rpk-servers-label-add) - Add a label to a server
       - [remove](/docs/cli-commands#rpk-servers-label-remove) - Remove a label from a server
+    - [ip](/docs/cli-commands#rpk-servers-ip) - Manage IPv4/IPv6 addresses on a server. The first address is the primary
+      - [list](/docs/cli-commands#rpk-servers-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-servers-ip-add) - Add an IP address to a server
+      - [remove](/docs/cli-commands#rpk-servers-ip-remove) - Remove an IP address from a server
     - [tag](/docs/cli-commands#rpk-servers-tag) - Manage tags on a server
       - [add](/docs/cli-commands#rpk-servers-tag-add) - Add a tag to a server
       - [remove](/docs/cli-commands#rpk-servers-tag-remove) - Remove a tag from a server
@@ -48,6 +52,10 @@
     - [label](/docs/cli-commands#rpk-switches-label) - Manage labels on a switch
       - [add](/docs/cli-commands#rpk-switches-label-add) - Add a label to a switch
       - [remove](/docs/cli-commands#rpk-switches-label-remove) - Remove a label from a switch
+    - [ip](/docs/cli-commands#rpk-switches-ip) - Manage IPv4/IPv6 addresses on a switch. The first address is the primary
+      - [list](/docs/cli-commands#rpk-switches-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-switches-ip-add) - Add an IP address to a switch
+      - [remove](/docs/cli-commands#rpk-switches-ip-remove) - Remove an IP address from a switch
     - [tag](/docs/cli-commands#rpk-switches-tag) - Manage tags on a switch
       - [add](/docs/cli-commands#rpk-switches-tag-add) - Add a tag to a switch
       - [remove](/docs/cli-commands#rpk-switches-tag-remove) - Remove a tag from a switch
@@ -67,6 +75,10 @@
     - [label](/docs/cli-commands#rpk-routers-label) - Manage labels on a router
       - [add](/docs/cli-commands#rpk-routers-label-add) - Add a label to a router
       - [remove](/docs/cli-commands#rpk-routers-label-remove) - Remove a label from a router
+    - [ip](/docs/cli-commands#rpk-routers-ip) - Manage IPv4/IPv6 addresses on a router. The first address is the primary
+      - [list](/docs/cli-commands#rpk-routers-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-routers-ip-add) - Add an IP address to a router
+      - [remove](/docs/cli-commands#rpk-routers-ip-remove) - Remove an IP address from a router
     - [tag](/docs/cli-commands#rpk-routers-tag) - Manage tags on a router
       - [add](/docs/cli-commands#rpk-routers-tag-add) - Add a tag to a router
       - [remove](/docs/cli-commands#rpk-routers-tag-remove) - Remove a tag from a router
@@ -86,6 +98,10 @@
     - [label](/docs/cli-commands#rpk-firewalls-label) - Manage labels on a firewall
       - [add](/docs/cli-commands#rpk-firewalls-label-add) - Add a label to a firewall
       - [remove](/docs/cli-commands#rpk-firewalls-label-remove) - Remove a label from a firewall
+    - [ip](/docs/cli-commands#rpk-firewalls-ip) - Manage IPv4/IPv6 addresses on a firewall. The first address is the primary
+      - [list](/docs/cli-commands#rpk-firewalls-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-firewalls-ip-add) - Add an IP address to a firewall
+      - [remove](/docs/cli-commands#rpk-firewalls-ip-remove) - Remove an IP address from a firewall
     - [tag](/docs/cli-commands#rpk-firewalls-tag) - Manage tags on a firewall
       - [add](/docs/cli-commands#rpk-firewalls-tag-add) - Add a tag to a firewall
       - [remove](/docs/cli-commands#rpk-firewalls-tag-remove) - Remove a tag from a firewall
@@ -102,6 +118,10 @@
     - [label](/docs/cli-commands#rpk-systems-label) - Manage labels on a system
       - [add](/docs/cli-commands#rpk-systems-label-add) - Add a label to a system
       - [remove](/docs/cli-commands#rpk-systems-label-remove) - Remove a label from a system
+    - [ip](/docs/cli-commands#rpk-systems-ip) - Manage IPv4/IPv6 addresses on a system. The first address is the primary
+      - [list](/docs/cli-commands#rpk-systems-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-systems-ip-add) - Add an IP address to a system
+      - [remove](/docs/cli-commands#rpk-systems-ip-remove) - Remove an IP address from a system
     - [tag](/docs/cli-commands#rpk-systems-tag) - Manage tags on a system
       - [add](/docs/cli-commands#rpk-systems-tag-add) - Add a tag to a system
       - [remove](/docs/cli-commands#rpk-systems-tag-remove) - Remove a tag from a system
@@ -117,6 +137,10 @@
     - [label](/docs/cli-commands#rpk-accesspoints-label) - Manage labels on an access point
       - [add](/docs/cli-commands#rpk-accesspoints-label-add) - Add a label to an access point
       - [remove](/docs/cli-commands#rpk-accesspoints-label-remove) - Remove a label from an access point
+    - [ip](/docs/cli-commands#rpk-accesspoints-ip) - Manage IPv4/IPv6 addresses on an access point. The first address is the primary
+      - [list](/docs/cli-commands#rpk-accesspoints-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-accesspoints-ip-add) - Add an IP address to an access point
+      - [remove](/docs/cli-commands#rpk-accesspoints-ip-remove) - Remove an IP address from an access point
     - [tag](/docs/cli-commands#rpk-accesspoints-tag) - Manage tags on an access point
       - [add](/docs/cli-commands#rpk-accesspoints-tag-add) - Add a tag to an access point
       - [remove](/docs/cli-commands#rpk-accesspoints-tag-remove) - Remove a tag from an access point
@@ -136,9 +160,36 @@
     - [label](/docs/cli-commands#rpk-ups-label) - Manage labels on a UPS unit
       - [add](/docs/cli-commands#rpk-ups-label-add) - Add a label to a UPS unit
       - [remove](/docs/cli-commands#rpk-ups-label-remove) - Remove a label from a UPS unit
+    - [ip](/docs/cli-commands#rpk-ups-ip) - Manage IPv4/IPv6 addresses on a UPS unit. The first address is the primary
+      - [list](/docs/cli-commands#rpk-ups-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-ups-ip-add) - Add an IP address to a UPS unit
+      - [remove](/docs/cli-commands#rpk-ups-ip-remove) - Remove an IP address from a UPS unit
     - [tag](/docs/cli-commands#rpk-ups-tag) - Manage tags on a UPS unit
       - [add](/docs/cli-commands#rpk-ups-tag-add) - Add a tag to a UPS unit
       - [remove](/docs/cli-commands#rpk-ups-tag-remove) - Remove a tag from a UPS unit
+  - [isp](/docs/cli-commands#rpk-isp) - Manage ISPs
+    - [summary](/docs/cli-commands#rpk-isp-summary) - Show a hardware report for all ISPs
+    - [add](/docs/cli-commands#rpk-isp-add) - Add a new ISP
+    - [list](/docs/cli-commands#rpk-isp-list) - List all ISPs
+    - [get](/docs/cli-commands#rpk-isp-get) - Retrieve an ISP by name
+    - [describe](/docs/cli-commands#rpk-isp-describe) - Show detailed information about an ISP
+    - [set](/docs/cli-commands#rpk-isp-set) - Update properties of an ISP
+    - [del](/docs/cli-commands#rpk-isp-del) - Delete an ISP
+    - [rename](/docs/cli-commands#rpk-isp-rename) - Rename an ISP to a new name
+    - [port](/docs/cli-commands#rpk-isp-port) - Manage ports on an ISP
+      - [add](/docs/cli-commands#rpk-isp-port-add) - Add a port to an ISP
+      - [set](/docs/cli-commands#rpk-isp-port-set) - Update an ISP port
+      - [del](/docs/cli-commands#rpk-isp-port-del) - Remove a port from an ISP
+    - [label](/docs/cli-commands#rpk-isp-label) - Manage labels on an ISP
+      - [add](/docs/cli-commands#rpk-isp-label-add) - Add a label to an ISP
+      - [remove](/docs/cli-commands#rpk-isp-label-remove) - Remove a label from an ISP
+    - [ip](/docs/cli-commands#rpk-isp-ip) - Manage IPv4/IPv6 addresses on an ISP. The first address is the primary
+      - [list](/docs/cli-commands#rpk-isp-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-isp-ip-add) - Add an IP address to an ISP
+      - [remove](/docs/cli-commands#rpk-isp-ip-remove) - Remove an IP address from an ISP
+    - [tag](/docs/cli-commands#rpk-isp-tag) - Manage tags on an ISP
+      - [add](/docs/cli-commands#rpk-isp-tag-add) - Add a tag to an ISP
+      - [remove](/docs/cli-commands#rpk-isp-tag-remove) - Remove a tag from an ISP
   - [other](/docs/cli-commands#rpk-other) - Manage other hardware that doesn't fit an existing category
     - [summary](/docs/cli-commands#rpk-other-summary) - Show a hardware report for all other hardware
     - [add](/docs/cli-commands#rpk-other-add) - Add new other hardware
@@ -155,6 +206,10 @@
     - [label](/docs/cli-commands#rpk-other-label) - Manage labels on other hardware
       - [add](/docs/cli-commands#rpk-other-label-add) - Add a label to other hardware
       - [remove](/docs/cli-commands#rpk-other-label-remove) - Remove a label from other hardware
+    - [ip](/docs/cli-commands#rpk-other-ip) - Manage IPv4/IPv6 addresses on other hardware. The first address is the primary
+      - [list](/docs/cli-commands#rpk-other-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-other-ip-add) - Add an IP address to other hardware
+      - [remove](/docs/cli-commands#rpk-other-ip-remove) - Remove an IP address from other hardware
     - [tag](/docs/cli-commands#rpk-other-tag) - Manage tags on other hardware
       - [add](/docs/cli-commands#rpk-other-tag-add) - Add a tag to other hardware
       - [remove](/docs/cli-commands#rpk-other-tag-remove) - Remove a tag from other hardware
@@ -187,6 +242,10 @@
     - [label](/docs/cli-commands#rpk-desktops-label) - Manage labels on a desktop
       - [add](/docs/cli-commands#rpk-desktops-label-add) - Add a label to a desktop
       - [remove](/docs/cli-commands#rpk-desktops-label-remove) - Remove a label from a desktop
+    - [ip](/docs/cli-commands#rpk-desktops-ip) - Manage IPv4/IPv6 addresses on a desktop. The first address is the primary
+      - [list](/docs/cli-commands#rpk-desktops-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-desktops-ip-add) - Add an IP address to a desktop
+      - [remove](/docs/cli-commands#rpk-desktops-ip-remove) - Remove an IP address from a desktop
     - [tag](/docs/cli-commands#rpk-desktops-tag) - Manage tags on a desktop
       - [add](/docs/cli-commands#rpk-desktops-tag-add) - Add a tag to a desktop
       - [remove](/docs/cli-commands#rpk-desktops-tag-remove) - Remove a tag from a desktop
@@ -219,6 +278,10 @@
     - [label](/docs/cli-commands#rpk-laptops-label) - Manage labels on a laptop
       - [add](/docs/cli-commands#rpk-laptops-label-add) - Add a label to a laptop
       - [remove](/docs/cli-commands#rpk-laptops-label-remove) - Remove a label from a laptop
+    - [ip](/docs/cli-commands#rpk-laptops-ip) - Manage IPv4/IPv6 addresses on a laptop. The first address is the primary
+      - [list](/docs/cli-commands#rpk-laptops-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-laptops-ip-add) - Add an IP address to a laptop
+      - [remove](/docs/cli-commands#rpk-laptops-ip-remove) - Remove an IP address from a laptop
     - [tag](/docs/cli-commands#rpk-laptops-tag) - Manage tags on a laptop
       - [add](/docs/cli-commands#rpk-laptops-tag-add) - Add a tag to a laptop
       - [remove](/docs/cli-commands#rpk-laptops-tag-remove) - Remove a tag from a laptop

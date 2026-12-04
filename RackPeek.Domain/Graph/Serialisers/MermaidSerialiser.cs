@@ -41,6 +41,7 @@ public sealed class MermaidSerialiser {
             ["Server"] = new("[(\"", "\")]"),      // cylinder — compute / storage
             ["AccessPoint"] = new("((\"", "\"))"), // circle — radio
             ["Ups"] = new("{\"", "\"}"),           // rhombus — utility
+            ["Isp"] = new("[/\"", "\"/]"),         // parallelogram — upstream
             ["Desktop"] = new("(\"", "\")"),       // rounded rect — endpoint
             ["Laptop"] = new("(\"", "\")"),        // rounded rect — endpoint
             ["Other"] = new("[\"", "\"]"),         // plain rect — uncategorised

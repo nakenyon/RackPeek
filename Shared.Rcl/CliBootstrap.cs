@@ -68,9 +68,13 @@ using Shared.Rcl.Commands.OtherHardware.Rename;
 using Shared.Rcl.Commands.Ips;
 using Shared.Rcl.Commands.Tags;
 using Shared.Rcl.Commands.Ups;
+using Shared.Rcl.Commands.Isp;
 using Shared.Rcl.Commands.Ups.Labels;
+using Shared.Rcl.Commands.Isp.Labels;
 using Shared.Rcl.Commands.Ups.Ports;
+using Shared.Rcl.Commands.Isp.Ports;
 using Shared.Rcl.Commands.Ups.Rename;
+using Shared.Rcl.Commands.Isp.Rename;
 using Spectre.Console;
 using Spectre.Console.Cli;
 
@@ -602,6 +606,65 @@ public static class CliBootstrap {
                         .WithDescription("Add a tag to a UPS unit.");
                     tag.AddCommand<TagRemoveCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("remove")
                         .WithDescription("Remove a tag from a UPS unit.");
+                });
+            });
+
+            // ----------------------------
+            // ISPs
+            // ----------------------------
+            config.AddBranch("isp", isp => {
+                isp.SetDescription("Manage ISPs.");
+
+                isp.AddCommand<IspReportCommand>("summary")
+                    .WithDescription("Show a hardware report for all ISPs.");
+
+                isp.AddCommand<IspAddCommand>("add").WithDescription("Add a new ISP.");
+
+                isp.AddCommand<IspGetCommand>("list").WithDescription("List all ISPs.");
+
+                isp.AddCommand<IspGetByNameCommand>("get").WithDescription("Retrieve an ISP by name.");
+
+                isp.AddCommand<IspDescribeCommand>("describe")
+                    .WithDescription("Show detailed information about an ISP.");
+
+                isp.AddCommand<IspSetCommand>("set").WithDescription("Update properties of an ISP.");
+
+                isp.AddCommand<IspDeleteCommand>("del").WithDescription("Delete an ISP.");
+
+                isp.AddCommand<IspRenameCommand>("rename")
+                    .WithDescription("Rename an ISP to a new name.");
+
+                isp.AddBranch("port", port => {
+                    port.SetDescription("Manage ports on an ISP.");
+
+                    port.AddCommand<IspPortAddCommand>("add").WithDescription("Add a port to an ISP.");
+
+                    port.AddCommand<IspPortUpdateCommand>("set").WithDescription("Update an ISP port.");
+
+                    port.AddCommand<IspPortRemoveCommand>("del").WithDescription("Remove a port from an ISP.");
+                });
+
+                isp.AddBranch("label", label => {
+                    label.SetDescription("Manage labels on an ISP.");
+                    label.AddCommand<IspLabelAddCommand>("add").WithDescription("Add a label to an ISP.");
+                    label.AddCommand<IspLabelRemoveCommand>("remove")
+                        .WithDescription("Remove a label from an ISP.");
+                });
+
+                isp.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on an ISP. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<RackPeek.Domain.Resources.Isps.Isp>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<RackPeek.Domain.Resources.Isps.Isp>>("add").WithDescription("Add an IP address to an ISP.");
+                    ip.AddCommand<IpRemoveCommand<RackPeek.Domain.Resources.Isps.Isp>>("remove")
+                        .WithDescription("Remove an IP address from an ISP.");
+                });
+
+                isp.AddBranch("tag", tag => {
+                    tag.SetDescription("Manage tags on an ISP.");
+                    tag.AddCommand<TagAddCommand<RackPeek.Domain.Resources.Isps.Isp>>("add")
+                        .WithDescription("Add a tag to an ISP.");
+                    tag.AddCommand<TagRemoveCommand<RackPeek.Domain.Resources.Isps.Isp>>("remove")
+                        .WithDescription("Remove a tag from an ISP.");
                 });
             });
 

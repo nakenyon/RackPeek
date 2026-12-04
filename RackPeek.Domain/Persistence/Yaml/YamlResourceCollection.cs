@@ -8,6 +8,7 @@ using RackPeek.Domain.Resources.AccessPoints;
 using RackPeek.Domain.Resources.Connections;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
+using RackPeek.Domain.Resources.Isps;
 using RackPeek.Domain.Resources.Hardware;
 using RackPeek.Domain.Resources.Laptops;
 using RackPeek.Domain.Resources.Routers;
@@ -573,6 +574,7 @@ public sealed class YamlResourceCollection(
             Laptop => "Laptop",
             AccessPoint => "AccessPoint",
             Ups => "Ups",
+            Isp => "Isp",
             Other => "Other",
             SystemResource => "System",
             Service => "Service",

@@ -131,6 +131,9 @@
           "$ref": "#/$defs/ups"
         },
         {
+          "$ref": "#/$defs/isp"
+        },
+        {
           "$ref": "#/$defs/other"
         },
         {
@@ -633,6 +636,42 @@
               "type": "string"
             },
             "va": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ports": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/port"
+              }
+            },
+            "ips": {
+              "$ref": "#/$defs/ips"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "isp": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/resourceBase"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "Isp"
+            },
+            "plan": {
+              "type": "string"
+            },
+            "downloadMbps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uploadMbps": {
               "type": "integer",
               "minimum": 1
             },

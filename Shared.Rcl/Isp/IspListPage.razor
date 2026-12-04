@@ -1,0 +1,32 @@
+﻿@page "/isp/list"
+@using RackPeek.Domain.Resources.Isps
+@inject NavigationManager Nav
+
+<ResourcesListComponent TResource="Isp"
+                        Title="ISP"
+                        TestId="isp"
+                        OnCreated="NavigateToNewResource">
+
+    <ItemTemplate Context="isp">
+        <IspCardComponent Isp="isp"
+                          OnDeleted="Reload"/>
+    </ItemTemplate>
+
+</ResourcesListComponent>
+
+@code {
+
+    [Inject] IGetAllResourcesByKindUseCase<Isp> GetAllUseCase { get; set; } = default!;
+
+    private Task NavigateToNewResource(string name)
+    {
+        Nav.NavigateTo($"resources/hardware/{Uri.EscapeDataString(name)}");
+        return Task.CompletedTask;
+    }
+
+    private async Task Reload(string _)
+    {
+        await GetAllUseCase.ExecuteAsync();
+    }
+
+}
