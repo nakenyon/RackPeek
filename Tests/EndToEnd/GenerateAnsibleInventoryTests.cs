@@ -407,4 +407,90 @@ resources:
         Assert.Contains("custom_var: custom_value", output);
         Assert.Contains("number: 42", output);
     }
+
+    // #347: plain YAML scalars are typed by their shape, so values that merely look like
+    // numbers, comments, booleans or mappings must be written quoted. Exact-string checks,
+    // because parsing the output back with YamlDotNet would not apply YAML 1.1 rules.
+    [Theory]
+    [InlineData("52:54:00:11:22:33", "\"52:54:00:11:22:33\"")]
+    [InlineData("12:30", "\"12:30\"")]
+    [InlineData("#prod", "\"#prod\"")]
+    [InlineData("Reboot: 2am", "\"Reboot: 2am\"")]
+    [InlineData("{{ inventory_hostname }}.lan", "\"{{ inventory_hostname }}.lan\"")]
+    [InlineData("*.example.com", "\"*.example.com\"")]
+    [InlineData("@home", "\"@home\"")]
+    [InlineData("yes", "\"yes\"")]
+    [InlineData("0755", "\"0755\"")]
+    [InlineData("say \\\"hi\\\"", "\"say \\\\\\\"hi\\\\\\\"\"")]
+    [InlineData("42", "42")]
+    [InlineData("custom_value", "custom_value")]
+    [InlineData("10.0.0.5", "10.0.0.5")]
+    public async Task generate_ansible_inventory_yaml_quotes_values_that_would_be_misread(
+        string label, string expected) {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), $$"""
+version: 1
+resources:
+  - kind: System
+    type: vm
+    name: quote-test
+    labels:
+      ansible_host: 10.0.0.50
+      ansible_var_probe: '{{label.Replace("'", "''")}}'
+      env: test
+""");
+
+        // Read the written file: the on-screen print collapses "{{" to "{".
+        var outputPath = Path.Combine(fs.Root, $"inventory-{Guid.NewGuid():N}.yml");
+        await ExecuteAsync(
+            "ansible", "inventory",
+            "--format", "yaml",
+            "--group-labels", "env",
+            "-o", outputPath);
+
+        var written = await File.ReadAllTextAsync(outputPath);
+        Assert.Contains($"          probe: {expected}\n", written + "\n");
+    }
+
+    [Fact]
+    public async Task generate_ansible_inventory_yaml_quotes_a_host_name_that_is_not_a_plain_word() {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), """
+version: 1
+resources:
+  - kind: System
+    type: vm
+    name: "@web"
+    labels:
+      ansible_host: 10.0.0.50
+      env: test
+""");
+
+        (var output, _) = await ExecuteAsync(
+            "ansible", "inventory",
+            "--format", "yaml",
+            "--group-labels", "env");
+
+        Assert.Contains("        \"@web\":", output);
+    }
+
+    [Fact]
+    public async Task generate_ansible_inventory_ini_quotes_a_value_starting_with_a_hash() {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), """
+version: 1
+resources:
+  - kind: System
+    type: vm
+    name: hash-test
+    labels:
+      ansible_host: 10.0.0.50
+      ansible_var_note: '#prod'
+      env: test
+""");
+
+        (var output, _) = await ExecuteAsync(
+            "ansible", "inventory",
+            "--format", "ini",
+            "--group-labels", "env");
+
+        Assert.Contains("note=\"#prod\"", output);
+    }
 }

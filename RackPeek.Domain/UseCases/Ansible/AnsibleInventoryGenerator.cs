@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 using RackPeek.Domain.Resources;
 using RackPeek.Domain.Resources.SystemResources;
 
@@ -148,7 +149,7 @@ public static class AnsibleInventoryGenerator {
             sb.AppendLine("  vars:");
             foreach (KeyValuePair<string, string> kvp in options.GlobalVars
                          .OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
-                sb.AppendLine($"    {kvp.Key}: {kvp.Value}");
+                sb.AppendLine($"    {YamlKey(kvp.Key)}: {YamlValue(kvp.Value)}");
         }
 
         sb.AppendLine("  children:");
@@ -160,11 +161,11 @@ public static class AnsibleInventoryGenerator {
 
             foreach (HostEntry host in model.Groups[group]
                          .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)) {
-                sb.AppendLine($"        {host.Name}:");
+                sb.AppendLine($"        {YamlKey(host.Name)}:");
 
                 foreach (KeyValuePair<string, string> kvp in host.Vars
                              .OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
-                    sb.AppendLine($"          {kvp.Key}: {kvp.Value}");
+                    sb.AppendLine($"          {YamlKey(kvp.Key)}: {YamlValue(kvp.Value)}");
             }
         }
 
@@ -229,12 +230,65 @@ public static class AnsibleInventoryGenerator {
         return string.IsNullOrWhiteSpace(result) ? "group" : result;
     }
 
+    private static readonly Regex _plainInteger = new("^-?(0|[1-9][0-9]*)$", RegexOptions.Compiled);
+
+    private static readonly Regex _dottedQuad = new("^[0-9]{1,3}(\\.[0-9]{1,3}){3}$", RegexOptions.Compiled);
+
+    private static readonly Regex _plainKey = new("^[A-Za-z_][A-Za-z0-9_.-]*$", RegexOptions.Compiled);
+
+    private static readonly HashSet<string> _yamlReservedWords = new(StringComparer.OrdinalIgnoreCase) {
+        "y", "n", "yes", "no", "on", "off", "true", "false", "null"
+    };
+
+    /// <summary>
+    ///     Plain YAML scalars are typed by their shape: a MAC address like 52:54:00:11:22:33
+    ///     is read as a base-60 integer, "#prod" as a comment, "yes" as a boolean, and
+    ///     "Reboot: 2am" breaks the file (#347). Only plain integers are left bare, which
+    ///     is also what Ansible makes of them in the INI format, and IPv4 addresses and plain
+    ///     words, which are strings either way; everything else is
+    ///     quoted so it stays the string that was written.
+    /// </summary>
+    private static string YamlValue(string value) {
+        // A dotted quad such as 10.0.0.5 is a string in both formats and so is safe bare,
+        // as is a plain word like "ubuntu" or "web.example.com".
+        if (_plainInteger.IsMatch(value) || _dottedQuad.IsMatch(value) || IsPlainWord(value))
+            return value;
+
+        return QuoteYaml(value);
+    }
+
+    private static bool IsPlainWord(string value) =>
+        _plainKey.IsMatch(value) && !_yamlReservedWords.Contains(value);
+
+    private static string YamlKey(string key) {
+        if (IsPlainWord(key))
+            return key;
+
+        return QuoteYaml(key);
+    }
+
+    private static string QuoteYaml(string value) {
+        var sb = new StringBuilder(value.Length + 2);
+        sb.Append('"');
+        foreach (var ch in value)
+            sb.Append(ch switch {
+                '\\' => "\\\\",
+                '"' => "\\\"",
+                '\n' => "\\n",
+                '\r' => "\\r",
+                '\t' => "\\t",
+                _ => ch.ToString()
+            });
+        sb.Append('"');
+        return sb.ToString();
+    }
+
     private static string EscapeIniValue(string value) {
         if (string.IsNullOrEmpty(value))
             return "\"\"";
 
         var needsQuotes = value.Any(ch =>
-            char.IsWhiteSpace(ch) || ch is '"' or '\'' or '=');
+            char.IsWhiteSpace(ch) || ch is '"' or '\'' or '=' or '#');
 
         if (!needsQuotes)
             return value;
