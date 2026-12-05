@@ -54,6 +54,10 @@ public class AddConnectionUseCase(IResourceCollection repository)
             await repository.GetByNameAsync<Resource>(port.Resource)
             ?? throw new NotFoundException($"Resource '{port.Resource}' not found.");
 
+        // Store the resource's own spelling, not whatever was typed, so every
+        // case-sensitive reader of the file sees the same name (#333).
+        port.Resource = resource.Name;
+
         if (resource is not IPortResource pr || pr.Ports == null)
             throw new InvalidOperationException($"Resource '{port.Resource}' has no ports.");
 

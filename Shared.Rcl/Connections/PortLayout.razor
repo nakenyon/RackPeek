@@ -136,11 +136,11 @@ else
     Connection? GetConnection(PortReference port)
     {
         return _connections.FirstOrDefault(c =>
-            (c.A.Resource == port.Resource &&
+            (c.A.Resource.Equals(port.Resource, StringComparison.OrdinalIgnoreCase) &&
              c.A.PortGroup == port.PortGroup &&
              c.A.PortIndex == port.PortIndex)
             ||
-            (c.B.Resource == port.Resource &&
+            (c.B.Resource.Equals(port.Resource, StringComparison.OrdinalIgnoreCase) &&
              c.B.PortGroup == port.PortGroup &&
              c.B.PortIndex == port.PortIndex));
     }
@@ -150,7 +150,7 @@ else
         if (conn == null)
             return null;
 
-        if (conn.A.Resource == port.Resource &&
+        if (conn.A.Resource.Equals(port.Resource, StringComparison.OrdinalIgnoreCase) &&
             conn.A.PortGroup == port.PortGroup &&
             conn.A.PortIndex == port.PortIndex)
             return conn.B;

@@ -377,7 +377,7 @@
 
     void SeedSinglePortA(PortReference port)
     {
-        _resourceAIndex = HardwareWithPorts.FindIndex(r => ((Resource)r).Name == port.Resource);
+        _resourceAIndex = HardwareWithPorts.FindIndex(r => ((Resource)r).Name.Equals(port.Resource, StringComparison.OrdinalIgnoreCase));
 
         _groupAIndex = port.PortGroup;
 
@@ -387,7 +387,7 @@
 
     void SeedSinglePortB(PortReference port)
     {
-        _resourceBIndex = HardwareWithPorts.FindIndex(r => ((Resource)r).Name == port.Resource);
+        _resourceBIndex = HardwareWithPorts.FindIndex(r => ((Resource)r).Name.Equals(port.Resource, StringComparison.OrdinalIgnoreCase));
 
         _groupBIndex = port.PortGroup;
 
