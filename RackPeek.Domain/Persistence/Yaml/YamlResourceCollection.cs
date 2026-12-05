@@ -61,6 +61,14 @@ public class ResourceCollection {
     /// </summary>
     public ConfigLoadException? LoadFailure { get; set; }
 
+    /// <summary>
+    ///     The exact text of the config file as this process last read or wrote it.
+    ///     Guarded by <see cref="FileLock" />. A write compares the file against it first,
+    ///     so an edit made by another process (the CLI inside the container, say) is
+    ///     picked up instead of being overwritten by this process's older in-memory copy (#357).
+    /// </summary>
+    public string? LastSyncedContents { get; set; }
+
     private sealed record InventoryState(List<Resource> Resources, List<Connection> Connections);
 }
 
@@ -304,6 +312,10 @@ public sealed class YamlResourceCollection(
     private async Task LoadUnderLockAsync() {
         var yaml = await fileStore.ReadAllTextAsync(filePath);
 
+        // A migration rewrites the file through SaveRootAsync, which records what it
+        // wrote. Clearing first lets the end of this method tell that case apart.
+        resourceCollection.LastSyncedContents = null;
+
         YamlRoot root;
 
         try {
@@ -346,6 +358,7 @@ public sealed class YamlResourceCollection(
 
         resourceCollection.ReplaceInventory(root.Resources ?? [], root.Connections ?? []);
 
+        resourceCollection.LastSyncedContents ??= yaml;
         resourceCollection.LoadFailure = null;
         resourceCollection.Loaded = true;
     }
@@ -369,7 +382,19 @@ public sealed class YamlResourceCollection(
     ///     the empty in-memory collection can be persisted over the user's config.
     /// </summary>
     private async Task EnsureLoadedAsync() {
-        if (!resourceCollection.Loaded)
+        if (!resourceCollection.Loaded) {
+            await LoadUnderLockAsync();
+            return;
+        }
+
+        // Another process may have edited the file since this one last looked, and
+        // saving the in-memory copy over it would silently undo that edit (#357).
+        // A damaged file fails to reload, which aborts the write and leaves it alone.
+        if (!await fileStore.ExistsAsync(filePath))
+            return;
+
+        var onDisk = await fileStore.ReadAllTextAsync(filePath);
+        if (onDisk != resourceCollection.LastSyncedContents)
             await LoadUnderLockAsync();
     }
 
@@ -538,6 +563,7 @@ public sealed class YamlResourceCollection(
     private async Task SaveRootAsync(YamlRoot? root) {
         var contents = SerializeRootAsync(root);
         await fileStore.WriteAllTextAsync(filePath, contents);
+        resourceCollection.LastSyncedContents = contents;
     }
 
     public static string SerializeRootAsync(YamlRoot? root) {
