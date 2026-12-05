@@ -15,6 +15,7 @@ using RackPeek.Domain.UseCases.Drives;
 using RackPeek.Domain.UseCases.Gpus;
 using RackPeek.Domain.UseCases.Ips;
 using RackPeek.Domain.UseCases.Labels;
+using RackPeek.Domain.UseCases.Macs;
 using RackPeek.Domain.UseCases.Ports;
 using RackPeek.Domain.UseCases.Tags;
 
@@ -87,6 +88,9 @@ public static class ServiceCollectionExtensions {
         services.AddScoped(typeof(IAddIpUseCase<>), typeof(AddIpUseCase<>));
         services.AddScoped(typeof(IRemoveIpUseCase<>), typeof(RemoveIpUseCase<>));
         services.AddScoped(typeof(IListIpsUseCase<>), typeof(ListIpsUseCase<>));
+        services.AddScoped(typeof(IAddMacUseCase<>), typeof(AddMacUseCase<>));
+        services.AddScoped(typeof(IRemoveMacUseCase<>), typeof(RemoveMacUseCase<>));
+        services.AddScoped(typeof(IListMacsUseCase<>), typeof(ListMacsUseCase<>));
         services.AddScoped(typeof(ICloneResourceUseCase<>), typeof(CloneResourceUseCase<>));
         services.AddScoped(typeof(IDeleteResourceUseCase<>), typeof(DeleteResourceUseCase<>));
         services.AddScoped(typeof(IRemoveLabelUseCase<>), typeof(RemoveLabelUseCase<>));

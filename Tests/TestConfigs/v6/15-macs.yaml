@@ -1,0 +1,14 @@
+version: 6
+resources:
+  - kind: Server
+    name: example-server-macs
+    ips:
+      - 10.0.0.5
+    macs:
+      - 00:1a:2b:3c:4d:5e
+      - 00:1a:2b:3c:4d:5f
+  - kind: System
+    name: example-vm-macs
+    type: vm
+    macs:
+      - 52:54:00:11:22:33

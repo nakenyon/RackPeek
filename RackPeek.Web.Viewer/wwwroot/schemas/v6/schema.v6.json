@@ -62,6 +62,15 @@
       },
       "default": []
     },
+    "macs": {
+      "type": "array",
+      "description": "MAC addresses of the resource's network interfaces, lowercase and colon-separated.",
+      "items": {
+        "type": "string",
+        "pattern": "^([0-9a-f]{2}:){5}[0-9a-f]{2}$"
+      },
+      "default": []
+    },
     "resourceBase": {
       "type": "object",
       "required": [
@@ -386,6 +395,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -432,6 +444,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -472,6 +487,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -509,6 +527,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -546,6 +567,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -583,6 +607,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -615,6 +642,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -647,6 +677,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -683,6 +716,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -714,6 +750,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }
@@ -795,6 +834,9 @@
             },
             "ips": {
               "$ref": "#/$defs/ips"
+            },
+            "macs": {
+              "$ref": "#/$defs/macs"
             }
           }
         }

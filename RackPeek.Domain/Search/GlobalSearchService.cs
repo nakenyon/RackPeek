@@ -75,6 +75,9 @@ public static class GlobalSearchService {
         var ip = GetIp(r);
         Consider("ip", ip, _weightIp);
 
+        if (r is IMacResource { Macs.Count: > 0 } macResource)
+            Consider("mac", string.Join(' ', macResource.Macs), _weightIp);
+
         if (r.Tags is not null) {
             foreach (var tag in r.Tags) {
                 Consider("tag", tag, _weightTag);

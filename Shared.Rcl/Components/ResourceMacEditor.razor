@@ -1,0 +1,107 @@
+@using RackPeek.Domain.Resources
+@using RackPeek.Domain.UseCases.Macs
+@typeparam TResource where TResource : RackPeek.Domain.Resources.Resource
+@inject IAddMacUseCase<TResource> AddMacUseCase
+@inject IRemoveMacUseCase<TResource> RemoveMacUseCase
+
+<div class="md:col-span-2"
+     data-testid="@BaseTestId">
+
+    <div class="text-zinc-400 mb-1">
+        MAC Addresses
+        <button class="hover:text-emerald-400 ml-1"
+                title="Add MAC address"
+                data-testid="@($"{BaseTestId}-add")"
+                @onclick="() => _modalOpen = true">
+            +
+        </button>
+    </div>
+
+    @if (_error is not null)
+    {
+        <div class="text-xs text-red-400 mb-1"
+             data-testid="@($"{BaseTestId}-error")">@_error</div>
+    }
+
+    @if (Macs.Count > 0)
+    {
+        <div class="flex flex-wrap gap-2"
+             data-testid="@($"{BaseTestId}-list")">
+
+            @foreach (var mac in Macs)
+            {
+                <div class="flex text-xs rounded overflow-hidden border border-zinc-700"
+                     data-testid="@($"{BaseTestId}-mac-{mac}")">
+
+                    <span class="px-2 py-0.5 bg-zinc-800 text-zinc-300"
+                          data-testid="@($"{BaseTestId}-mac-{mac}-value")">
+                        @mac
+                    </span>
+
+                    <button type="button"
+                            class="px-1 py-0.5 bg-zinc-800 text-zinc-400 hover:bg-red-800 hover:text-red-200 transition border-l border-zinc-700"
+                            title="Remove MAC address"
+                            data-testid="@($"{BaseTestId}-mac-{mac}-remove")"
+                            @onclick="() => RemoveMac(mac)">
+                        ✕
+                    </button>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<CommaSeparatedStringModal
+    IsOpen="_modalOpen"
+    IsOpenChanged="v => _modalOpen = v"
+    Title="Add MAC Addresses"
+    Description="Enter one or more MAC addresses separated by commas"
+    Label="MAC addresses"
+    TestIdPrefix="@BaseTestId"
+    OnSubmit="HandleSubmit"/>
+
+@code {
+    [Parameter] [EditorRequired] public TResource Resource { get; set; } = default!;
+    [Parameter] public EventCallback OnMacsChanged { get; set; }
+    [Parameter] public string? TestIdPrefix { get; set; }
+
+    private bool _modalOpen;
+    private string? _error;
+
+    private List<string> Macs => (Resource as IMacResource)?.Macs ?? [];
+
+    private string BaseTestId =>
+        string.IsNullOrWhiteSpace(TestIdPrefix)
+            ? "resource-mac-editor"
+            : $"{TestIdPrefix}-resource-mac-editor";
+
+    private async Task HandleSubmit(IReadOnlyList<string> values)
+    {
+        _error = null;
+
+        foreach (var value in values)
+        {
+            try
+            {
+                await AddMacUseCase.ExecuteAsync(Resource.Name, value);
+            }
+            catch (System.ComponentModel.DataAnnotations.ValidationException ex)
+            {
+                _error = ex.Message;
+                break;
+            }
+        }
+
+        if (OnMacsChanged.HasDelegate)
+            await OnMacsChanged.InvokeAsync();
+    }
+
+    private async Task RemoveMac(string mac)
+    {
+        _error = null;
+        await RemoveMacUseCase.ExecuteAsync(Resource.Name, mac);
+
+        if (OnMacsChanged.HasDelegate)
+            await OnMacsChanged.InvokeAsync();
+    }
+}

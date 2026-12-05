@@ -3,7 +3,7 @@ using RackPeek.Domain.Resources.SubResources;
 
 namespace RackPeek.Domain.Resources.SystemResources;
 
-public class SystemResource : Resource, IDriveResource, IIpResource {
+public class SystemResource : Resource, IDriveResource, IIpResource, IMacResource {
     public const string KindLabel = "System";
 
     public static readonly string[] ValidSystemTypes =
@@ -24,5 +24,6 @@ public class SystemResource : Resource, IDriveResource, IIpResource {
     public double? Ram { get; set; }
 
     public List<string> Ips { get; set; } = new();
+    public List<string> Macs { get; set; } = new();
     public List<Drive>? Drives { get; set; }
 }

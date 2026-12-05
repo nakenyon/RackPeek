@@ -163,6 +163,49 @@ public class ServerCardTests(
     }
 
     [Fact]
+    public async Task User_Can_Add_And_Remove_Mac_Addresses_On_Server_Card() {
+        (IBrowserContext context, IPage page) = await CreatePageAsync();
+        var name = $"e2e-srv-mac-{Guid.NewGuid():N}"[..16];
+
+        try {
+            await page.GotoAsync($"{_fixture.BaseUrl}/servers/list");
+
+            var list = new ServersListPom(page);
+            await list.AssertLoadedAsync();
+            await list.AddServerAsync(name);
+            await page.WaitForURLAsync($"**/resources/hardware/{name}");
+
+            var card = new ServerCardPom(page);
+            await card.AssertVisibleAsync(name);
+
+            var macs = new MacsPom(page);
+
+            // Typed in capitals with dashes, shown in the canonical lowercase form.
+            await macs.AddAsync("server", "00-1A-2B-3C-4D-5E, 001a.2b3c.4d5f");
+            await macs.AssertVisibleAsync("server", "00:1a:2b:3c:4d:5e");
+            await macs.AssertVisibleAsync("server", "00:1a:2b:3c:4d:5f");
+
+            // An invalid value is reported and nothing is added for it.
+            await macs.AddAsync("server", "not-a-mac");
+            await Assertions.Expect(macs.Error("server")).ToContainTextAsync("not a valid MAC address");
+
+            await page.ReloadAsync();
+            await macs.AssertVisibleAsync("server", "00:1a:2b:3c:4d:5e");
+            await macs.AssertVisibleAsync("server", "00:1a:2b:3c:4d:5f");
+
+            await macs.RemoveAsync("server", "00:1a:2b:3c:4d:5f");
+            await macs.AssertVisibleAsync("server", "00:1a:2b:3c:4d:5e");
+
+            await page.ReloadAsync();
+            await macs.AssertNotVisibleAsync("server", "00:1a:2b:3c:4d:5f");
+            await macs.AssertVisibleAsync("server", "00:1a:2b:3c:4d:5e");
+        }
+        finally {
+            await context.CloseAsync();
+        }
+    }
+
+    [Fact]
     public async Task User_Can_Add_And_Remove_Labels_From_Server_Card() {
         (IBrowserContext context, IPage page) = await CreatePageAsync();
         var name = $"e2e-srv-lbl-{Guid.NewGuid():N}"[..16];

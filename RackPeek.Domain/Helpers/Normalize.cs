@@ -20,6 +20,9 @@ public static class Normalize {
     public static string IpAddress(string value) =>
         IpAddresses.TryNormalize(value, out var normalized) ? normalized : value.Trim();
 
+    public static string MacAddress(string value) =>
+        MacAddresses.TryNormalize(value, out var normalized) ? normalized : value.Trim();
+
     public static string Tag(string name) => name.Trim();
 
     public static string LabelKey(string key) => key.Trim();

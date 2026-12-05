@@ -19,6 +19,11 @@ public static class ThrowIfInvalid {
             throw new ValidationException($"'{value}' is not a valid IPv4 or IPv6 address.");
     }
 
+    public static void MacAddress(string value) {
+        if (!Resources.MacAddresses.TryNormalize(value, out _))
+            throw new ValidationException($"'{value}' is not a valid MAC address.");
+    }
+
     public static void LabelKey(string key) {
         if (string.IsNullOrWhiteSpace(key)) throw new ValidationException("Label key is required.");
         if (key.Length > 50) throw new ValidationException("Label key is too long.");

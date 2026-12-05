@@ -66,6 +66,7 @@ using Shared.Rcl.Commands.OtherHardware.Labels;
 using Shared.Rcl.Commands.OtherHardware.Ports;
 using Shared.Rcl.Commands.OtherHardware.Rename;
 using Shared.Rcl.Commands.Ips;
+using Shared.Rcl.Commands.Macs;
 using Shared.Rcl.Commands.Tags;
 using Shared.Rcl.Commands.Ups;
 using Shared.Rcl.Commands.Isp;
@@ -263,6 +264,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove an IP address from a server.");
                 });
 
+                server.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<Server>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<Server>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<Server>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
                 // Server Tags
                 server.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a server.");
@@ -321,6 +330,14 @@ public static class CliBootstrap {
                     ip.AddCommand<IpAddCommand<Switch>>("add").WithDescription("Add an IP address to a switch.");
                     ip.AddCommand<IpRemoveCommand<Switch>>("remove")
                         .WithDescription("Remove an IP address from a switch.");
+                });
+
+                switches.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<Switch>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<Switch>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<Switch>>("remove")
+                        .WithDescription("Remove a MAC address.");
                 });
 
                 switches.AddBranch("tag", tag => {
@@ -382,6 +399,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove an IP address from a router.");
                 });
 
+                routers.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<Router>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<Router>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<Router>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
                 routers.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a router.");
                     tag.AddCommand<TagAddCommand<Router>>("add").WithDescription("Add a tag to a router.");
@@ -441,6 +466,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove an IP address from a firewall.");
                 });
 
+                firewalls.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<Firewall>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<Firewall>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<Firewall>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
                 firewalls.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a firewall.");
                     tag.AddCommand<TagAddCommand<Firewall>>("add").WithDescription("Add a tag to a firewall.");
@@ -492,6 +525,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove an IP address from a system.");
                 });
 
+                system.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<SystemResource>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<SystemResource>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<SystemResource>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
                 system.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a system.");
                     tag.AddCommand<TagAddCommand<SystemResource>>("add").WithDescription("Add a tag to a system.");
@@ -539,6 +580,14 @@ public static class CliBootstrap {
                     ip.AddCommand<IpAddCommand<AccessPoint>>("add").WithDescription("Add an IP address to an access point.");
                     ip.AddCommand<IpRemoveCommand<AccessPoint>>("remove")
                         .WithDescription("Remove an IP address from an access point.");
+                });
+
+                ap.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<AccessPoint>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<AccessPoint>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<AccessPoint>>("remove")
+                        .WithDescription("Remove a MAC address.");
                 });
 
                 ap.AddBranch("tag", tag => {
@@ -600,6 +649,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove an IP address from a UPS unit.");
                 });
 
+                ups.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
                 ups.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a UPS unit.");
                     tag.AddCommand<TagAddCommand<RackPeek.Domain.Resources.UpsUnits.Ups>>("add")
@@ -657,6 +714,14 @@ public static class CliBootstrap {
                     ip.AddCommand<IpAddCommand<RackPeek.Domain.Resources.Isps.Isp>>("add").WithDescription("Add an IP address to an ISP.");
                     ip.AddCommand<IpRemoveCommand<RackPeek.Domain.Resources.Isps.Isp>>("remove")
                         .WithDescription("Remove an IP address from an ISP.");
+                });
+
+                isp.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<RackPeek.Domain.Resources.Isps.Isp>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<RackPeek.Domain.Resources.Isps.Isp>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<RackPeek.Domain.Resources.Isps.Isp>>("remove")
+                        .WithDescription("Remove a MAC address.");
                 });
 
                 isp.AddBranch("tag", tag => {
@@ -717,6 +782,14 @@ public static class CliBootstrap {
                     ip.AddCommand<IpAddCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("add").WithDescription("Add an IP address to other hardware.");
                     ip.AddCommand<IpRemoveCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("remove")
                         .WithDescription("Remove an IP address from other hardware.");
+                });
+
+                other.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<RackPeek.Domain.Resources.OtherHardware.Other>>("remove")
+                        .WithDescription("Remove a MAC address.");
                 });
 
                 other.AddBranch("tag", tag => {
@@ -800,6 +873,14 @@ public static class CliBootstrap {
                         .WithDescription("Remove an IP address from a desktop.");
                 });
 
+                desktops.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<Desktop>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<Desktop>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<Desktop>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
                 desktops.AddBranch("tag", tag => {
                     tag.SetDescription("Manage tags on a desktop.");
                     tag.AddCommand<TagAddCommand<Desktop>>("add").WithDescription("Add a tag to a desktop.");
@@ -876,6 +957,14 @@ public static class CliBootstrap {
                     ip.AddCommand<IpAddCommand<Laptop>>("add").WithDescription("Add an IP address to a laptop.");
                     ip.AddCommand<IpRemoveCommand<Laptop>>("remove")
                         .WithDescription("Remove an IP address from a laptop.");
+                });
+
+                laptops.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<Laptop>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<Laptop>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<Laptop>>("remove")
+                        .WithDescription("Remove a MAC address.");
                 });
 
                 laptops.AddBranch("tag", tag => {

@@ -82,6 +82,7 @@ COMMANDS:
     label                       Manage labels on a server                       
     ip                          Manage IPv4/IPv6 addresses on a server. The     
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a server                         
 ```
 
@@ -596,6 +597,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk servers mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk servers mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk servers mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk servers mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk servers mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk servers mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk servers mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk servers mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk servers tag`
 ```
 DESCRIPTION:
@@ -668,6 +733,7 @@ COMMANDS:
     label                       Manage labels on a switch                       
     ip                          Manage IPv4/IPv6 addresses on a switch. The     
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a switch                         
 ```
 
@@ -973,6 +1039,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk switches mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk switches mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk switches mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk switches mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk switches mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk switches mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk switches mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk switches mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk switches tag`
 ```
 DESCRIPTION:
@@ -1045,6 +1175,7 @@ COMMANDS:
     label                       Manage labels on a router                       
     ip                          Manage IPv4/IPv6 addresses on a router. The     
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a router                         
 ```
 
@@ -1350,6 +1481,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk routers mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk routers mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk routers mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk routers mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk routers mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk routers mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk routers mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk routers mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk routers tag`
 ```
 DESCRIPTION:
@@ -1422,6 +1617,7 @@ COMMANDS:
     label                       Manage labels on a firewall                     
     ip                          Manage IPv4/IPv6 addresses on a firewall. The   
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a firewall                       
 ```
 
@@ -1727,6 +1923,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk firewalls mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk firewalls mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk firewalls mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk firewalls mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk firewalls mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk firewalls mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk firewalls mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk firewalls mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk firewalls tag`
 ```
 DESCRIPTION:
@@ -1799,6 +2059,7 @@ COMMANDS:
     label                       Manage labels on a system                       
     ip                          Manage IPv4/IPv6 addresses on a system. The     
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a system                         
 ```
 
@@ -2054,6 +2315,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk systems mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk systems mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk systems mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk systems mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk systems mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk systems mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk systems mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk systems mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk systems tag`
 ```
 DESCRIPTION:
@@ -2125,6 +2450,7 @@ COMMANDS:
     label                       Manage labels on an access point                
     ip                          Manage IPv4/IPv6 addresses on an access point.  
                                 The first address is the primary                
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on an access point                  
 ```
 
@@ -2359,6 +2685,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk accesspoints mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk accesspoints mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk accesspoints mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk accesspoints mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk accesspoints mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk accesspoints mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk accesspoints mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk accesspoints mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk accesspoints tag`
 ```
 DESCRIPTION:
@@ -2431,6 +2821,7 @@ COMMANDS:
     label                       Manage labels on a UPS unit                     
     ip                          Manage IPv4/IPv6 addresses on a UPS unit. The   
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a UPS unit                       
 ```
 
@@ -2735,6 +3126,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk ups mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk ups mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk ups mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk ups mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk ups mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk ups mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk ups mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk ups mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk ups tag`
 ```
 DESCRIPTION:
@@ -2807,6 +3262,7 @@ COMMANDS:
     label                       Manage labels on an ISP                         
     ip                          Manage IPv4/IPv6 addresses on an ISP. The first 
                                 address is the primary                          
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on an ISP                           
 ```
 
@@ -3112,6 +3568,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk isp mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk isp mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk isp mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk isp mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk isp mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk isp mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk isp mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk isp mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk isp tag`
 ```
 DESCRIPTION:
@@ -3184,6 +3704,7 @@ COMMANDS:
     label                       Manage labels on other hardware                 
     ip                          Manage IPv4/IPv6 addresses on other hardware.   
                                 The first address is the primary                
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on other hardware                   
 ```
 
@@ -3488,6 +4009,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk other mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk other mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk other mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk other mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk other mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk other mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk other mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk other mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk other tag`
 ```
 DESCRIPTION:
@@ -3566,6 +4151,7 @@ COMMANDS:
     label                       Manage labels on a desktop                      
     ip                          Manage IPv4/IPv6 addresses on a desktop. The    
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a desktop                        
 ```
 
@@ -4090,6 +4676,70 @@ OPTIONS:
     -h, --help    Prints help information
 ```
 
+## `rpk desktops mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk desktops mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk desktops mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk desktops mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk desktops mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk desktops mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk desktops mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk desktops mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
 ## `rpk desktops tag`
 ```
 DESCRIPTION:
@@ -4168,6 +4818,7 @@ COMMANDS:
     label                       Manage labels on a laptop                       
     ip                          Manage IPv4/IPv6 addresses on a laptop. The     
                                 first address is the primary                    
+    mac                         Manage MAC addresses                            
     tag                         Manage tags on a laptop                         
 ```
 
@@ -4687,6 +5338,70 @@ USAGE:
 ARGUMENTS:
     <name>     
     <ip>       
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk laptops mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk laptops mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk laptops mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk laptops mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk laptops mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk laptops mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk laptops mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk laptops mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
 
 OPTIONS:
     -h, --help    Prints help information

@@ -33,6 +33,10 @@
       - [list](/docs/cli-commands#rpk-servers-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-servers-ip-add) - Add an IP address to a server
       - [remove](/docs/cli-commands#rpk-servers-ip-remove) - Remove an IP address from a server
+    - [mac](/docs/cli-commands#rpk-servers-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-servers-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-servers-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-servers-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-servers-tag) - Manage tags on a server
       - [add](/docs/cli-commands#rpk-servers-tag-add) - Add a tag to a server
       - [remove](/docs/cli-commands#rpk-servers-tag-remove) - Remove a tag from a server
@@ -56,6 +60,10 @@
       - [list](/docs/cli-commands#rpk-switches-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-switches-ip-add) - Add an IP address to a switch
       - [remove](/docs/cli-commands#rpk-switches-ip-remove) - Remove an IP address from a switch
+    - [mac](/docs/cli-commands#rpk-switches-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-switches-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-switches-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-switches-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-switches-tag) - Manage tags on a switch
       - [add](/docs/cli-commands#rpk-switches-tag-add) - Add a tag to a switch
       - [remove](/docs/cli-commands#rpk-switches-tag-remove) - Remove a tag from a switch
@@ -79,6 +87,10 @@
       - [list](/docs/cli-commands#rpk-routers-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-routers-ip-add) - Add an IP address to a router
       - [remove](/docs/cli-commands#rpk-routers-ip-remove) - Remove an IP address from a router
+    - [mac](/docs/cli-commands#rpk-routers-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-routers-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-routers-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-routers-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-routers-tag) - Manage tags on a router
       - [add](/docs/cli-commands#rpk-routers-tag-add) - Add a tag to a router
       - [remove](/docs/cli-commands#rpk-routers-tag-remove) - Remove a tag from a router
@@ -102,6 +114,10 @@
       - [list](/docs/cli-commands#rpk-firewalls-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-firewalls-ip-add) - Add an IP address to a firewall
       - [remove](/docs/cli-commands#rpk-firewalls-ip-remove) - Remove an IP address from a firewall
+    - [mac](/docs/cli-commands#rpk-firewalls-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-firewalls-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-firewalls-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-firewalls-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-firewalls-tag) - Manage tags on a firewall
       - [add](/docs/cli-commands#rpk-firewalls-tag-add) - Add a tag to a firewall
       - [remove](/docs/cli-commands#rpk-firewalls-tag-remove) - Remove a tag from a firewall
@@ -122,6 +138,10 @@
       - [list](/docs/cli-commands#rpk-systems-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-systems-ip-add) - Add an IP address to a system
       - [remove](/docs/cli-commands#rpk-systems-ip-remove) - Remove an IP address from a system
+    - [mac](/docs/cli-commands#rpk-systems-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-systems-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-systems-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-systems-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-systems-tag) - Manage tags on a system
       - [add](/docs/cli-commands#rpk-systems-tag-add) - Add a tag to a system
       - [remove](/docs/cli-commands#rpk-systems-tag-remove) - Remove a tag from a system
@@ -141,6 +161,10 @@
       - [list](/docs/cli-commands#rpk-accesspoints-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-accesspoints-ip-add) - Add an IP address to an access point
       - [remove](/docs/cli-commands#rpk-accesspoints-ip-remove) - Remove an IP address from an access point
+    - [mac](/docs/cli-commands#rpk-accesspoints-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-accesspoints-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-accesspoints-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-accesspoints-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-accesspoints-tag) - Manage tags on an access point
       - [add](/docs/cli-commands#rpk-accesspoints-tag-add) - Add a tag to an access point
       - [remove](/docs/cli-commands#rpk-accesspoints-tag-remove) - Remove a tag from an access point
@@ -164,6 +188,10 @@
       - [list](/docs/cli-commands#rpk-ups-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-ups-ip-add) - Add an IP address to a UPS unit
       - [remove](/docs/cli-commands#rpk-ups-ip-remove) - Remove an IP address from a UPS unit
+    - [mac](/docs/cli-commands#rpk-ups-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-ups-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-ups-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-ups-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-ups-tag) - Manage tags on a UPS unit
       - [add](/docs/cli-commands#rpk-ups-tag-add) - Add a tag to a UPS unit
       - [remove](/docs/cli-commands#rpk-ups-tag-remove) - Remove a tag from a UPS unit
@@ -187,6 +215,10 @@
       - [list](/docs/cli-commands#rpk-isp-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-isp-ip-add) - Add an IP address to an ISP
       - [remove](/docs/cli-commands#rpk-isp-ip-remove) - Remove an IP address from an ISP
+    - [mac](/docs/cli-commands#rpk-isp-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-isp-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-isp-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-isp-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-isp-tag) - Manage tags on an ISP
       - [add](/docs/cli-commands#rpk-isp-tag-add) - Add a tag to an ISP
       - [remove](/docs/cli-commands#rpk-isp-tag-remove) - Remove a tag from an ISP
@@ -210,6 +242,10 @@
       - [list](/docs/cli-commands#rpk-other-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-other-ip-add) - Add an IP address to other hardware
       - [remove](/docs/cli-commands#rpk-other-ip-remove) - Remove an IP address from other hardware
+    - [mac](/docs/cli-commands#rpk-other-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-other-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-other-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-other-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-other-tag) - Manage tags on other hardware
       - [add](/docs/cli-commands#rpk-other-tag-add) - Add a tag to other hardware
       - [remove](/docs/cli-commands#rpk-other-tag-remove) - Remove a tag from other hardware
@@ -246,6 +282,10 @@
       - [list](/docs/cli-commands#rpk-desktops-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-desktops-ip-add) - Add an IP address to a desktop
       - [remove](/docs/cli-commands#rpk-desktops-ip-remove) - Remove an IP address from a desktop
+    - [mac](/docs/cli-commands#rpk-desktops-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-desktops-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-desktops-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-desktops-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-desktops-tag) - Manage tags on a desktop
       - [add](/docs/cli-commands#rpk-desktops-tag-add) - Add a tag to a desktop
       - [remove](/docs/cli-commands#rpk-desktops-tag-remove) - Remove a tag from a desktop
@@ -282,6 +322,10 @@
       - [list](/docs/cli-commands#rpk-laptops-ip-list) - List the IP addresses, primary first
       - [add](/docs/cli-commands#rpk-laptops-ip-add) - Add an IP address to a laptop
       - [remove](/docs/cli-commands#rpk-laptops-ip-remove) - Remove an IP address from a laptop
+    - [mac](/docs/cli-commands#rpk-laptops-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-laptops-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-laptops-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-laptops-mac-remove) - Remove a MAC address
     - [tag](/docs/cli-commands#rpk-laptops-tag) - Manage tags on a laptop
       - [add](/docs/cli-commands#rpk-laptops-tag-add) - Add a tag to a laptop
       - [remove](/docs/cli-commands#rpk-laptops-tag-remove) - Remove a tag from a laptop
