@@ -75,7 +75,7 @@ public class McpE2eTests : IAsyncLifetime {
 
         // 1. Learn the format.
         JsonElement schema = await CallAsync("get_schema");
-        Assert.Equal(5, schema.GetProperty("version").GetInt32());
+        Assert.Equal(6, schema.GetProperty("version").GetInt32());
 
         // 2. Preview, then apply, a small stack.
         const string stack =
