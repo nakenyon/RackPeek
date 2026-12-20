@@ -91,14 +91,7 @@
 
     Connection? GetConnection(PortReference port)
     {
-        return _connections.FirstOrDefault(c =>
-            (c.A.Resource.Equals(port.Resource, StringComparison.OrdinalIgnoreCase) &&
-             c.A.PortGroup == port.PortGroup &&
-             c.A.PortIndex == port.PortIndex)
-            ||
-            (c.B.Resource.Equals(port.Resource, StringComparison.OrdinalIgnoreCase) &&
-             c.B.PortGroup == port.PortGroup &&
-             c.B.PortIndex == port.PortIndex));
+        return _connections.FirstOrDefault(c => c.A.Matches(port) || c.B.Matches(port));
     }
 
     string GetTooltip(Connection? conn, PortReference port)
@@ -107,9 +100,7 @@
             return "Available";
 
         var other =
-            conn.A.Resource.Equals(port.Resource, StringComparison.OrdinalIgnoreCase) &&
-            conn.A.PortGroup == port.PortGroup &&
-            conn.A.PortIndex == port.PortIndex
+            conn.A.Matches(port)
                 ? conn.B
                 : conn.A;
 

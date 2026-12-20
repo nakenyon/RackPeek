@@ -57,7 +57,7 @@ public static class ThrowIfInvalid {
 
         var suggestions = GetSystemTypeSuggestions(normalized).ToList();
 
-        var message = suggestions.Any()
+        var message = suggestions.Count > 0
             ? $"System type '{systemType}' is not valid. Did you mean: {string.Join(", ", suggestions)}?"
             : $"System type '{systemType}' is not valid. Valid System types include hypervisor, baremetal vm, container, cluster, other etc";
 
@@ -83,7 +83,7 @@ public static class ThrowIfInvalid {
 
         var suggestions = GetNicTypeSuggestions(normalized).ToList();
 
-        var message = suggestions.Any()
+        var message = suggestions.Count > 0
             ? $"NIC type '{nicType}' is not valid. Did you mean: {string.Join(", ", suggestions)}?"
             : $"NIC type '{nicType}' is not valid. Valid NIC types include rj45, sfp, sfp+, qsfp+ etc";
 
@@ -101,7 +101,7 @@ public static class ThrowIfInvalid {
     private static double SimilarityScore(string a, string b) {
         if (a == b) return 1.0;
 
-        if (b.StartsWith(a) || a.StartsWith(b)) return 0.9;
+        if (b.StartsWith(a, StringComparison.Ordinal) || a.StartsWith(b, StringComparison.Ordinal)) return 0.9;
 
         var commonChars = a.Intersect(b).Count();
         return (double)commonChars / Math.Max(a.Length, b.Length);
@@ -135,7 +135,7 @@ public static class ThrowIfInvalid {
 
         var suggestions = GetDriveTypeSuggestions(normalized).ToList();
 
-        var message = suggestions.Any()
+        var message = suggestions.Count > 0
             ? $"Drive type '{driveType}' is not valid. Did you mean: {string.Join(", ", suggestions)}?"
             : $"Drive type '{driveType}' is not valid. Valid Drive types include nvme, ssd, hdd, sata, sas etc.";
 

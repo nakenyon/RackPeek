@@ -1,9 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
 using RackPeek.Domain.Discovery;
 using RackPeek.Domain.Helpers;
-using RackPeek.Domain.Resources;
 using RackPeek.Domain.Resources.AccessPoints;
 using RackPeek.Domain.Resources.Connections;
 using RackPeek.Domain.Resources.Desktops;
@@ -11,20 +12,21 @@ using RackPeek.Domain.Resources.Firewalls;
 using RackPeek.Domain.Resources.Isps;
 using RackPeek.Domain.Resources.Hardware;
 using RackPeek.Domain.Resources.Laptops;
+using RackPeek.Domain.Resources.OtherHardware;
 using RackPeek.Domain.Resources.Routers;
 using RackPeek.Domain.Resources.Servers;
 using RackPeek.Domain.Resources.Services;
 using RackPeek.Domain.Resources.SystemResources;
-using RackPeek.Domain.Resources.OtherHardware;
 using RackPeek.Domain.Resources.UpsUnits;
-using YamlDotNet.Serialization;
-using YamlDotNet.Serialization.NamingConventions;
+using RackPeek.Domain.Resources;
 using Switch = RackPeek.Domain.Resources.Switches.Switch;
+using YamlDotNet.Serialization.NamingConventions;
+using YamlDotNet.Serialization;
 
 namespace RackPeek.Domain.Persistence.Yaml;
 
 public class ResourceCollection {
-    public readonly SemaphoreSlim FileLock = new(1, 1);
+    public SemaphoreSlim FileLock { get; } = new(1, 1);
     private InventoryState _inventory = new(new List<Resource>(), new List<Connection>());
 
     public List<Resource> Resources {
@@ -46,7 +48,7 @@ public class ResourceCollection {
         _inventory = new InventoryState(resources, connections);
 
     /// <summary>
-    ///     Whether the store has ever been read successfully. Guarded by
+    ///     Whether the last load succeeded. Guarded by
     ///     <see cref="FileLock" />. Write paths check it so a boot that survived an
     ///     unreadable config cannot later persist the empty in-memory collection over
     ///     the user's file.
@@ -62,12 +64,13 @@ public class ResourceCollection {
     public ConfigLoadException? LoadFailure { get; set; }
 
     /// <summary>
-    ///     The exact text of the config file as this process last read or wrote it.
-    ///     Guarded by <see cref="FileLock" />. A write compares the file against it first,
-    ///     so an edit made by another process (the CLI inside the container, say) is
-    ///     picked up instead of being overwritten by this process's older in-memory copy (#357).
+    ///     A hash of the config as this process last read or wrote it. Guarded by
+    ///     <see cref="FileLock" />. The CLI in the container edits the same file as the
+    ///     running server, so a write path that finds the file different reloads it
+    ///     before applying its change, rather than saving a stale copy over the other
+    ///     process's edit (#357).
     /// </summary>
-    public string? LastSyncedContents { get; set; }
+    public string? Fingerprint { get; set; }
 
     private sealed record InventoryState(List<Resource> Resources, List<Connection> Connections);
 }
@@ -310,11 +313,9 @@ public sealed class YamlResourceCollection(
     }
 
     private async Task LoadUnderLockAsync() {
+        resourceCollection.Loaded = false;
         var yaml = await fileStore.ReadAllTextAsync(filePath);
-
-        // A migration rewrites the file through SaveRootAsync, which records what it
-        // wrote. Clearing first lets the end of this method tell that case apart.
-        resourceCollection.LastSyncedContents = null;
+        resourceCollection.Fingerprint = Fingerprint(yaml);
 
         YamlRoot root;
 
@@ -358,7 +359,6 @@ public sealed class YamlResourceCollection(
 
         resourceCollection.ReplaceInventory(root.Resources ?? [], root.Connections ?? []);
 
-        resourceCollection.LastSyncedContents ??= yaml;
         resourceCollection.LoadFailure = null;
         resourceCollection.Loaded = true;
     }
@@ -375,28 +375,28 @@ public sealed class YamlResourceCollection(
     }
 
     /// <summary>
-    ///     Called at the top of every write path, under the lock. Normally a no-op:
-    ///     both the CLI and the web host load at startup. When that startup load failed
-    ///     (unreadable or malformed file, tolerated so the process can boot), this
-    ///     retries — and if the store still cannot be read, the write fails HERE, before
-    ///     the empty in-memory collection can be persisted over the user's config.
+    ///     Called at the top of every write path, under the lock, so a change is always
+    ///     applied to what is on disk. Both the CLI and the web host load at startup;
+    ///     this reloads when that load failed (unreadable or malformed file, tolerated
+    ///     so the process can boot) or when another process has changed the file since
+    ///     (#357). If the store cannot be read, the write fails HERE, before the
+    ///     in-memory collection can be persisted over the user's config.
     /// </summary>
     private async Task EnsureLoadedAsync() {
-        if (!resourceCollection.Loaded) {
-            await LoadUnderLockAsync();
-            return;
-        }
-
-        // Another process may have edited the file since this one last looked, and
-        // saving the in-memory copy over it would silently undo that edit (#357).
-        // A damaged file fails to reload, which aborts the write and leaves it alone.
-        if (!await fileStore.ExistsAsync(filePath))
-            return;
-
-        var onDisk = await fileStore.ReadAllTextAsync(filePath);
-        if (onDisk != resourceCollection.LastSyncedContents)
+        if (!resourceCollection.Loaded || await ChangedOnDiskAsync())
             await LoadUnderLockAsync();
     }
+
+    private async Task<bool> ChangedOnDiskAsync() {
+        if (!await fileStore.ExistsAsync(filePath))
+            return false;
+
+        var yaml = await fileStore.ReadAllTextAsync(filePath);
+        return Fingerprint(yaml) != resourceCollection.Fingerprint;
+    }
+
+    private static string Fingerprint(string yaml) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(yaml)));
 
     public Task AddAsync(Resource resource) {
         return UpdateWithLockAsync(list => {
@@ -410,11 +410,10 @@ public sealed class YamlResourceCollection(
 
     public Task UpdateAsync(Resource resource) {
         return UpdateWithLockAsync(list => {
-            var index = list.FindIndex(r => r.Name.Equals(resource.Name, StringComparison.OrdinalIgnoreCase));
-            if (index == -1) throw new InvalidOperationException("Not found.");
+            if (!list.Contains(resource))
+                throw new ConflictException("The inventory changed. Reload the resource and try again.");
 
             resource.Kind = GetKind(resource);
-            list[index] = resource;
         });
     }
 
@@ -428,16 +427,16 @@ public sealed class YamlResourceCollection(
     public Task RemoveConnectionAsync(Connection connection) {
         return UpdateConnectionsWithLockAsync(list => {
             list.RemoveAll(c =>
-                (PortsMatch(c.A, connection.A) && PortsMatch(c.B, connection.B)) ||
-                (PortsMatch(c.A, connection.B) && PortsMatch(c.B, connection.A)));
+                (c.A.Matches(connection.A) && c.B.Matches(connection.B)) ||
+                (c.A.Matches(connection.B) && c.B.Matches(connection.A)));
         });
     }
 
     public Task RemoveConnectionsForPortAsync(PortReference port) {
         return UpdateConnectionsWithLockAsync(list => {
             list.RemoveAll(c =>
-                PortsMatch(c.A, port) ||
-                PortsMatch(c.B, port));
+                c.A.Matches(port) ||
+                c.B.Matches(port));
         });
     }
 
@@ -469,13 +468,13 @@ public sealed class YamlResourceCollection(
         Connection? connection =
             resourceCollection.Connections
                 .FirstOrDefault(c =>
-                    PortsMatch(c.A, port) ||
-                    PortsMatch(c.B, port));
+                    c.A.Matches(port) ||
+                    c.B.Matches(port));
 
         return Task.FromResult(connection);
     }
 
-    private string? ResolveSystemIp(
+    private static string? ResolveSystemIp(
         SystemResource system,
         Dictionary<string, SystemResource> systemsByName,
         Dictionary<string, string?> cache) {
@@ -509,7 +508,7 @@ public sealed class YamlResourceCollection(
         return resolved;
     }
 
-    private string? ResolveServiceIp(
+    private static string? ResolveServiceIp(
         Service service,
         Dictionary<string, SystemResource> systemsByName,
         Dictionary<string, string?> cache) {
@@ -563,7 +562,7 @@ public sealed class YamlResourceCollection(
     private async Task SaveRootAsync(YamlRoot? root) {
         var contents = SerializeRootAsync(root);
         await fileStore.WriteAllTextAsync(filePath, contents);
-        resourceCollection.LastSyncedContents = contents;
+        resourceCollection.Fingerprint = Fingerprint(contents);
     }
 
     public static string SerializeRootAsync(YamlRoot? root) {
@@ -633,12 +632,6 @@ public sealed class YamlResourceCollection(
                 map[key] = value;
 
         return map;
-    }
-
-    private static bool PortsMatch(PortReference a, PortReference b) {
-        return a.Resource.Equals(b.Resource, StringComparison.OrdinalIgnoreCase)
-               && a.PortGroup == b.PortGroup
-               && a.PortIndex == b.PortIndex;
     }
 
     private async Task UpdateConnectionsWithLockAsync(Action<List<Connection>> action) {

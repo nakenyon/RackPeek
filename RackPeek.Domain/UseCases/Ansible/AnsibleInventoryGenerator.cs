@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using RackPeek.Domain.Resources;
 using RackPeek.Domain.Resources.SystemResources;
+using System.Globalization;
 
 namespace RackPeek.Domain.UseCases.Ansible;
 
@@ -112,14 +113,14 @@ public static class AnsibleInventoryGenerator {
 
             foreach (KeyValuePair<string, string> kvp in options.GlobalVars
                          .OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
-                sb.AppendLine($"{kvp.Key}={EscapeIniValue(kvp.Value)}");
+                sb.AppendLine(CultureInfo.InvariantCulture, $"{kvp.Key}={EscapeIniValue(kvp.Value)}");
 
             sb.AppendLine();
         }
 
         foreach (var group in model.Groups.Keys
                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)) {
-            sb.AppendLine($"[{group}]");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"[{group}]");
 
             foreach (HostEntry host in model.Groups[group]
                          .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)) {
@@ -127,7 +128,7 @@ public static class AnsibleInventoryGenerator {
 
                 foreach (KeyValuePair<string, string> kvp in host.Vars
                              .OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
-                    sb.Append($" {kvp.Key}={EscapeIniValue(kvp.Value)}");
+                    sb.Append(CultureInfo.InvariantCulture, $" {kvp.Key}={EscapeIniValue(kvp.Value)}");
 
                 sb.AppendLine();
             }
@@ -149,23 +150,23 @@ public static class AnsibleInventoryGenerator {
             sb.AppendLine("  vars:");
             foreach (KeyValuePair<string, string> kvp in options.GlobalVars
                          .OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
-                sb.AppendLine($"    {YamlKey(kvp.Key)}: {YamlValue(kvp.Value)}");
+                sb.AppendLine(CultureInfo.InvariantCulture, $"    {YamlKey(kvp.Key)}: {YamlValue(kvp.Value)}");
         }
 
         sb.AppendLine("  children:");
 
         foreach (var group in model.Groups.Keys
                      .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)) {
-            sb.AppendLine($"    {group}:");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"    {YamlKey(group)}:");
             sb.AppendLine("      hosts:");
 
             foreach (HostEntry host in model.Groups[group]
                          .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)) {
-                sb.AppendLine($"        {YamlKey(host.Name)}:");
+                sb.AppendLine(CultureInfo.InvariantCulture, $"        {YamlKey(host.Name)}:");
 
                 foreach (KeyValuePair<string, string> kvp in host.Vars
                              .OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
-                    sb.AppendLine($"          {YamlKey(kvp.Key)}: {YamlValue(kvp.Value)}");
+                    sb.AppendLine(CultureInfo.InvariantCulture, $"          {YamlKey(kvp.Key)}: {YamlValue(kvp.Value)}");
             }
         }
 
@@ -230,46 +231,46 @@ public static class AnsibleInventoryGenerator {
         return string.IsNullOrWhiteSpace(result) ? "group" : result;
     }
 
-    private static readonly Regex _plainInteger = new("^-?(0|[1-9][0-9]*)$", RegexOptions.Compiled);
+    private static string EscapeIniValue(string value) {
+        if (string.IsNullOrEmpty(value))
+            return "\"\"";
 
-    private static readonly Regex _dottedQuad = new("^[0-9]{1,3}(\\.[0-9]{1,3}){3}$", RegexOptions.Compiled);
+        var needsQuotes = value.Any(ch =>
+            char.IsWhiteSpace(ch) || ch is '"' or '\'' or '=' or '#' or ';');
 
-    private static readonly Regex _plainKey = new("^[A-Za-z_][A-Za-z0-9_.-]*$", RegexOptions.Compiled);
-
-    private static readonly HashSet<string> _yamlReservedWords = new(StringComparer.OrdinalIgnoreCase) {
-        "y", "n", "yes", "no", "on", "off", "true", "false", "null"
-    };
-
-    /// <summary>
-    ///     Plain YAML scalars are typed by their shape: a MAC address like 52:54:00:11:22:33
-    ///     is read as a base-60 integer, "#prod" as a comment, "yes" as a boolean, and
-    ///     "Reboot: 2am" breaks the file (#347). Only plain integers are left bare, which
-    ///     is also what Ansible makes of them in the INI format, and IPv4 addresses and plain
-    ///     words, which are strings either way; everything else is
-    ///     quoted so it stays the string that was written.
-    /// </summary>
-    private static string YamlValue(string value) {
-        // A dotted quad such as 10.0.0.5 is a string in both formats and so is safe bare,
-        // as is a plain word like "ubuntu" or "web.example.com".
-        if (_plainInteger.IsMatch(value) || _dottedQuad.IsMatch(value) || IsPlainWord(value))
+        if (!needsQuotes)
             return value;
 
-        return QuoteYaml(value);
+        return "\"" + value.Replace("\"", "\\\"") + "\"";
     }
 
-    private static bool IsPlainWord(string value) =>
-        _plainKey.IsMatch(value) && !_yamlReservedWords.Contains(value);
+    /// <summary>
+    ///     Types a value the way Ansible types the same value in an INI inventory, where it
+    ///     goes through Python's literal_eval: integers, decimals and True/False keep their
+    ///     type; everything else is a string. Ansible reads YAML 1.1, so an unquoted MAC is
+    ///     a base-60 integer and <c>Reboot: 2am</c> breaks the file (#347).
+    /// </summary>
+    private static string YamlValue(string value) {
+        if (_yamlNumber.IsMatch(value))
+            return value;
 
-    private static string YamlKey(string key) {
-        if (IsPlainWord(key))
-            return key;
-
-        return QuoteYaml(key);
+        return value switch {
+            "True" => "true",
+            "False" => "false",
+            _ => YamlQuoted(value)
+        };
     }
 
-    private static string QuoteYaml(string value) {
-        var sb = new StringBuilder(value.Length + 2);
-        sb.Append('"');
+    /// <summary>
+    ///     Host and variable names stay plain when YAML 1.1 can only read them as the
+    ///     same string, and are quoted otherwise (<c>@web</c>, <c>yes</c>, <c>123</c>).
+    /// </summary>
+    private static string YamlKey(string key) =>
+        _yamlPlainKey.IsMatch(key) && !_yaml11Keywords.Contains(key) ? key : YamlQuoted(key);
+
+    private static string YamlQuoted(string value) {
+        var sb = new StringBuilder("\"");
+
         foreach (var ch in value)
             sb.Append(ch switch {
                 '\\' => "\\\\",
@@ -277,24 +278,20 @@ public static class AnsibleInventoryGenerator {
                 '\n' => "\\n",
                 '\r' => "\\r",
                 '\t' => "\\t",
+                _ when char.IsControl(ch) => $"\\u{(int)ch:x4}",
                 _ => ch.ToString()
             });
-        sb.Append('"');
-        return sb.ToString();
+
+        return sb.Append('"').ToString();
     }
 
-    private static string EscapeIniValue(string value) {
-        if (string.IsNullOrEmpty(value))
-            return "\"\"";
+    private static readonly Regex _yamlNumber = new(@"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$", RegexOptions.CultureInvariant);
 
-        var needsQuotes = value.Any(ch =>
-            char.IsWhiteSpace(ch) || ch is '"' or '\'' or '=' or '#');
+    private static readonly Regex _yamlPlainKey = new(@"^[A-Za-z_][A-Za-z0-9_.-]*$", RegexOptions.CultureInvariant);
 
-        if (!needsQuotes)
-            return value;
-
-        return "\"" + value.Replace("\"", "\\\"") + "\"";
-    }
+    private static readonly HashSet<string> _yaml11Keywords = new(StringComparer.OrdinalIgnoreCase) {
+        "y", "n", "yes", "no", "on", "off", "true", "false", "null"
+    };
 
     private sealed record HostEntry(
         string Name,

@@ -15,7 +15,7 @@ public class IspRenameSettings : IspNameSettings {
 public class IspRenameCommand(
     IServiceProvider serviceProvider
 ) : AsyncCommand<IspRenameSettings> {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         IspRenameSettings settings,
         CancellationToken cancellationToken) {

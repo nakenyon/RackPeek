@@ -13,8 +13,7 @@ namespace Tests.E2e;
 ///     the port as unconnected — the card square stays grey with an "Available"
 ///     tooltip, and the details-page Ports panel shows "free" instead of a link
 ///     to the peer. Clicking the supposedly free port then crashes the Blazor
-///     circuit. Both tests fail on staging until the endpoint comparisons (or
-///     the stored casing) are fixed.
+///     circuit.
 /// </summary>
 public class ConnectionCasingTests(
     PlaywrightFixture fixture,
@@ -24,7 +23,7 @@ public class ConnectionCasingTests(
 
     private static string CaseMismatchedConfig(string switchA, string switchB) =>
         $"""
-         version: 6
+         version: 3
          resources:
            - kind: Switch
              name: {switchA}
@@ -58,7 +57,7 @@ public class ConnectionCasingTests(
         var switchB = $"E2E-Csb-{Guid.NewGuid():N}"[..14];
 
         try {
-            await SeedAsync(switchA, switchB);
+            await SeedAsync(page, switchA, switchB);
 
             await page.GotoAsync(
                 $"{_fixture.BaseUrl}/resources/hardware/{Uri.EscapeDataString(switchA)}");
@@ -88,7 +87,7 @@ public class ConnectionCasingTests(
         var switchB = $"E2E-Ctb-{Guid.NewGuid():N}"[..14];
 
         try {
-            await SeedAsync(switchA, switchB);
+            await SeedAsync(page, switchA, switchB);
 
             await page.GotoAsync(
                 $"{_fixture.BaseUrl}/resources/hardware/{Uri.EscapeDataString(switchA)}");
@@ -96,15 +95,14 @@ public class ConnectionCasingTests(
             // A connected port renders as a NavLink to the peer's details page.
             // Today the row renders "1 - free" instead, and clicking it kills
             // the Blazor circuit.
-            // The link echoes the endpoint as stored (lowercase here), hence "i".
             ILocator peerLink = page.Locator(
-                $"a[href*='{Uri.EscapeDataString(switchB)}' i]");
+                $"a[href*='{Uri.EscapeDataString(switchB)}']");
 
             await Assertions.Expect(peerLink.First).ToBeVisibleAsync();
 
             await peerLink.First.ClickAsync();
             await Assertions.Expect(page).ToHaveURLAsync(
-                new Regex(Regex.Escape(Uri.EscapeDataString(switchB)), RegexOptions.IgnoreCase));
+                new Regex(Regex.Escape(Uri.EscapeDataString(switchB))));
         }
         catch (Exception) {
             await DumpAsync(page);
@@ -115,10 +113,49 @@ public class ConnectionCasingTests(
         }
     }
 
-    // Written straight into the container, as a hand edit or an old CLI would
-    // leave it. The page that loads next reads it from disk.
-    private Task SeedAsync(string switchA, string switchB) =>
-        _fixture.WriteConfigAsync(CaseMismatchedConfig(switchA, switchB));
+    [Fact]
+    public async Task Clicking_A_Case_Mismatched_Port_Opens_The_Connection_Without_Killing_The_Page() {
+        (IBrowserContext context, IPage page) = await CreatePageAsync();
+
+        var switchA = $"E2E-Cua-{Guid.NewGuid():N}"[..14];
+        var switchB = $"E2E-Cub-{Guid.NewGuid():N}"[..14];
+
+        try {
+            await SeedAsync(page, switchA, switchB);
+
+            await page.GotoAsync(
+                $"{_fixture.BaseUrl}/resources/hardware/{Uri.EscapeDataString(switchA)}");
+
+            var ports = new PortsPom(page);
+            await ports.Port("switch-ports", 0, 0).ClickAsync();
+
+            // The modal resolves each endpoint to an entry in its resource list. A
+            // case-sensitive lookup found nothing and threw, which terminated the
+            // Blazor circuit and left every control on the page dead.
+            ConnectionModalPom modal = ports.ConnectionModalFor("switch-ports");
+            await modal.AssertOpenAsync();
+            await Assertions.Expect(modal.ResourceASelect.Locator("option:checked")).ToHaveTextAsync(switchA);
+            await Assertions.Expect(modal.ResourceBSelect.Locator("option:checked")).ToHaveTextAsync(switchB);
+
+            await modal.CancelAsync();
+            await modal.AssertClosedAsync();
+        }
+        catch (Exception) {
+            await DumpAsync(page);
+            throw;
+        }
+        finally {
+            await context.CloseAsync();
+        }
+    }
+
+    private async Task SeedAsync(IPage page, string switchA, string switchB) {
+        var import = new YamlImportPom(page);
+        await import.GotoAsync(_fixture.BaseUrl);
+        await import.PasteAsync(CaseMismatchedConfig(switchA, switchB));
+        await import.AssertNoErrorAsync();
+        await import.ApplyAsync();
+    }
 
     private async Task DumpAsync(IPage page) {
         _output.WriteLine("TEST FAILED — Capturing diagnostics");

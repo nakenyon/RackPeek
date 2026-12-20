@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Isps;
 using Spectre.Console;
@@ -8,7 +9,7 @@ namespace Shared.Rcl.Commands.Isp;
 public class IspReportCommand(
     IServiceProvider serviceProvider
 ) : AsyncCommand {
-    protected override async Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken) {
+    public override async Task<int> ExecuteAsync(CommandContext context, CancellationToken cancellationToken) {
         using IServiceScope scope = serviceProvider.CreateScope();
         IspHardwareReportUseCase useCase = scope.ServiceProvider.GetRequiredService<IspHardwareReportUseCase>();
 
@@ -30,8 +31,8 @@ public class IspReportCommand(
             table.AddRow(
                 u.Name,
                 u.Plan,
-                u.DownloadMbps.ToString(),
-                u.UploadMbps.ToString()
+                u.DownloadMbps.ToString(CultureInfo.InvariantCulture),
+                u.UploadMbps.ToString(CultureInfo.InvariantCulture)
             );
 
         AnsiConsole.Write(table);

@@ -11,7 +11,7 @@ public class IspAddSettings : CommandSettings {
 
 public class IspAddCommand(IServiceProvider provider)
     : AsyncCommand<IspAddSettings> {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         IspAddSettings settings,
         CancellationToken cancellationToken) {

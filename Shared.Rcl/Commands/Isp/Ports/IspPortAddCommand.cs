@@ -23,13 +23,13 @@ public class IspPortAddSettings : IspNameSettings {
 
 public class IspPortAddCommand(IServiceProvider sp)
     : AsyncCommand<IspPortAddSettings> {
-    protected override async Task<int> ExecuteAsync(CommandContext ctx, IspPortAddSettings s, CancellationToken ct) {
+    public override async Task<int> ExecuteAsync(CommandContext context, IspPortAddSettings settings, CancellationToken cancellationToken) {
         using IServiceScope scope = sp.CreateScope();
         IAddPortUseCase<IspUnit> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<IspUnit>>();
 
-        await useCase.ExecuteAsync(s.Name, s.Type, s.Speed, s.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count);
 
-        AnsiConsole.MarkupLine($"[green]Port added to ISP '{s.Name}'.[/]");
+        AnsiConsole.MarkupLine($"[green]Port added to ISP '{settings.Name}'.[/]");
         return 0;
     }
 }

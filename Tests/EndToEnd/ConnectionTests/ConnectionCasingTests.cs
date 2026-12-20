@@ -9,7 +9,7 @@ namespace Tests.EndToEnd.ConnectionTests;
 // so `connections add srv01 ...` against a resource named `Srv01` persists
 // `resource: srv01`. The Web UI then compares endpoints case-sensitively and
 // treats the port as unconnected.
-[Collection("Process-wide static state")]
+[Collection("Yaml CLI tests")]
 public class ConnectionCasingTests(TempYamlCliFixture fs, ITestOutputHelper outputHelper)
     : IClassFixture<TempYamlCliFixture> {
     private async Task<(string output, string yaml)> ExecuteAsync(params string[] args) {

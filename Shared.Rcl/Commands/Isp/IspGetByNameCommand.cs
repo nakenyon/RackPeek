@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Isps;
 using Spectre.Console;
@@ -7,7 +8,7 @@ namespace Shared.Rcl.Commands.Isp;
 
 public class IspGetByNameCommand(IServiceProvider provider)
     : AsyncCommand<IspNameSettings> {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         IspNameSettings settings,
         CancellationToken cancellationToken) {
@@ -17,7 +18,7 @@ public class IspGetByNameCommand(IServiceProvider provider)
         IspDescription isp = await useCase.ExecuteAsync(settings.Name);
 
         AnsiConsole.MarkupLine(
-            $"[green]{isp.Name}[/]  Plan: {isp.Plan ?? "Unknown"}, Down: {isp.DownloadMbps?.ToString() ?? "Unknown"} Mbps, Up: {isp.UploadMbps?.ToString() ?? "Unknown"} Mbps");
+            $"[green]{isp.Name}[/]  Plan: {isp.Plan ?? "Unknown"}, Down: {isp.DownloadMbps?.ToString(CultureInfo.InvariantCulture) ?? "Unknown"} Mbps, Up: {isp.UploadMbps?.ToString(CultureInfo.InvariantCulture) ?? "Unknown"} Mbps");
 
         return 0;
     }

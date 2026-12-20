@@ -9,7 +9,7 @@ namespace Shared.Rcl.Commands.Macs;
 public class MacAddCommand<T>(IServiceProvider serviceProvider)
     : AsyncCommand<ResourceMacSettings>
     where T : Resource {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         ResourceMacSettings settings,
         CancellationToken cancellationToken) {

@@ -14,7 +14,7 @@ public class IspSetSettings : ServerNameSettings {
 
 public class IspSetCommand(IServiceProvider provider)
     : AsyncCommand<IspSetSettings> {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         IspSetSettings settings,
         CancellationToken cancellationToken) {

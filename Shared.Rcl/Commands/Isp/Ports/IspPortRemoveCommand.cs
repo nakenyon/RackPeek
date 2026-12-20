@@ -15,13 +15,13 @@ public class IspPortRemoveSettings : IspNameSettings {
 
 public class IspPortRemoveCommand(IServiceProvider sp)
     : AsyncCommand<IspPortRemoveSettings> {
-    protected override async Task<int> ExecuteAsync(CommandContext ctx, IspPortRemoveSettings s, CancellationToken ct) {
+    public override async Task<int> ExecuteAsync(CommandContext context, IspPortRemoveSettings settings, CancellationToken cancellationToken) {
         using IServiceScope scope = sp.CreateScope();
         IRemovePortUseCase<IspUnit> useCase = scope.ServiceProvider.GetRequiredService<IRemovePortUseCase<IspUnit>>();
 
-        await useCase.ExecuteAsync(s.Name, s.Index);
+        await useCase.ExecuteAsync(settings.Name, settings.Index);
 
-        AnsiConsole.MarkupLine($"[green]Port #{s.Index} removed from ISP '{s.Name}'.[/]");
+        AnsiConsole.MarkupLine($"[green]Port #{settings.Index} removed from ISP '{settings.Name}'.[/]");
         return 0;
     }
 }

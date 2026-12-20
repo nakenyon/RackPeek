@@ -12,7 +12,7 @@ public class IspLabelAddSettings : IspNameSettings {
 }
 
 public class IspLabelAddCommand(IServiceProvider serviceProvider) : AsyncCommand<IspLabelAddSettings> {
-    protected override async Task<int> ExecuteAsync(CommandContext context, IspLabelAddSettings settings,
+    public override async Task<int> ExecuteAsync(CommandContext context, IspLabelAddSettings settings,
         CancellationToken cancellationToken) {
         using IServiceScope scope = serviceProvider.CreateScope();
         IAddLabelUseCase<IspUnit> useCase = scope.ServiceProvider.GetRequiredService<IAddLabelUseCase<IspUnit>>();

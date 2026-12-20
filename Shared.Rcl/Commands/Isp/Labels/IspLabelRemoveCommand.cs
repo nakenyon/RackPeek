@@ -11,7 +11,7 @@ public class IspLabelRemoveSettings : IspNameSettings {
 }
 
 public class IspLabelRemoveCommand(IServiceProvider serviceProvider) : AsyncCommand<IspLabelRemoveSettings> {
-    protected override async Task<int> ExecuteAsync(CommandContext context, IspLabelRemoveSettings settings,
+    public override async Task<int> ExecuteAsync(CommandContext context, IspLabelRemoveSettings settings,
         CancellationToken cancellationToken) {
         using IServiceScope scope = serviceProvider.CreateScope();
         IRemoveLabelUseCase<IspUnit> useCase = scope.ServiceProvider.GetRequiredService<IRemoveLabelUseCase<IspUnit>>();

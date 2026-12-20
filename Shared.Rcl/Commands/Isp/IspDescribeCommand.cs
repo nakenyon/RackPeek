@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Isps;
 using Shared.Rcl.Commands;
@@ -8,7 +9,7 @@ namespace Shared.Rcl.Commands.Isp;
 
 public class IspDescribeCommand(IServiceProvider provider)
     : AsyncCommand<IspNameSettings> {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         IspNameSettings settings,
         CancellationToken cancellationToken) {
@@ -23,8 +24,8 @@ public class IspDescribeCommand(IServiceProvider provider)
 
         grid.AddRow("Name:", isp.Name.EscapeMarkup());
         grid.AddRow("Plan:", (isp.Plan ?? "Unknown").EscapeMarkup());
-        grid.AddRow("Download (Mbps):", isp.DownloadMbps?.ToString() ?? "Unknown");
-        grid.AddRow("Upload (Mbps):", isp.UploadMbps?.ToString() ?? "Unknown");
+        grid.AddRow("Download (Mbps):", isp.DownloadMbps?.ToString(CultureInfo.InvariantCulture) ?? "Unknown");
+        grid.AddRow("Upload (Mbps):", isp.UploadMbps?.ToString(CultureInfo.InvariantCulture) ?? "Unknown");
         grid.AddRow("Ports:", isp.PortSummary.EscapeMarkup());
 
         if (isp.Labels.Count > 0)

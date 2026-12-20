@@ -18,6 +18,11 @@ public static class IpAddresses {
             ? r.Ips.FirstOrDefault(ip => !string.IsNullOrWhiteSpace(ip))
             : null;
 
+    public static string? IpList(this Resource resource) =>
+        resource is IIpResource { Ips.Count: > 0 } r
+            ? string.Join(", ", r.Ips.Where(ip => !string.IsNullOrWhiteSpace(ip)))
+            : null;
+
     public static bool TryNormalize(string? value, out string normalized) {
         normalized = string.Empty;
 

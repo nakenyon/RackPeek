@@ -13,7 +13,7 @@ public class ResourceMacListSettings : CommandSettings {
 public class MacListCommand<T>(IServiceProvider serviceProvider)
     : AsyncCommand<ResourceMacListSettings>
     where T : Resource {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         ResourceMacListSettings settings,
         CancellationToken cancellationToken) {

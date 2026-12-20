@@ -13,7 +13,7 @@ public class ResourceIpListSettings : CommandSettings {
 public class IpListCommand<T>(IServiceProvider serviceProvider)
     : AsyncCommand<ResourceIpListSettings>
     where T : Resource {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         ResourceIpListSettings settings,
         CancellationToken cancellationToken) {

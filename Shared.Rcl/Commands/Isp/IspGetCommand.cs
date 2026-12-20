@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Isps;
 using Shared.Rcl.Commands;
@@ -8,7 +9,7 @@ namespace Shared.Rcl.Commands.Isp;
 
 public class IspGetCommand(IServiceProvider provider)
     : AsyncCommand {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         CancellationToken cancellationToken) {
         using IServiceScope scope = provider.CreateScope();
@@ -32,8 +33,8 @@ public class IspGetCommand(IServiceProvider provider)
             table.AddRow(
                 isp.Name.EscapeMarkup(),
                 isp.Plan.EscapeMarkup(),
-                isp.DownloadMbps.ToString(),
-                isp.UploadMbps.ToString()
+                isp.DownloadMbps.ToString(CultureInfo.InvariantCulture),
+                isp.UploadMbps.ToString(CultureInfo.InvariantCulture)
             );
 
         AnsiConsole.Write(table);

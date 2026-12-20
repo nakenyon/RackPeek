@@ -11,7 +11,7 @@ public class IspNameSettings : CommandSettings {
 
 public class IspDeleteCommand(IServiceProvider provider)
     : AsyncCommand<IspNameSettings> {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         IspNameSettings settings,
         CancellationToken cancellationToken) {

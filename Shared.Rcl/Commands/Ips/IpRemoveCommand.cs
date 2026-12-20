@@ -9,7 +9,7 @@ namespace Shared.Rcl.Commands.Ips;
 public class IpRemoveCommand<T>(IServiceProvider serviceProvider)
     : AsyncCommand<ResourceIpSettings>
     where T : Resource {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         ResourceIpSettings settings,
         CancellationToken cancellationToken) {

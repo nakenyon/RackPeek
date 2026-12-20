@@ -27,13 +27,13 @@ public class IspPortUpdateSettings : IspNameSettings {
 
 public class IspPortUpdateCommand(IServiceProvider sp)
     : AsyncCommand<IspPortUpdateSettings> {
-    protected override async Task<int> ExecuteAsync(CommandContext ctx, IspPortUpdateSettings s, CancellationToken ct) {
+    public override async Task<int> ExecuteAsync(CommandContext context, IspPortUpdateSettings settings, CancellationToken cancellationToken) {
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<IspUnit> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<IspUnit>>();
 
-        await useCase.ExecuteAsync(s.Name, s.Index, s.Type, s.Speed, s.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count);
 
-        AnsiConsole.MarkupLine($"[green]Port #{s.Index} updated on ISP '{s.Name}'.[/]");
+        AnsiConsole.MarkupLine($"[green]Port #{settings.Index} updated on ISP '{settings.Name}'.[/]");
         return 0;
     }
 }

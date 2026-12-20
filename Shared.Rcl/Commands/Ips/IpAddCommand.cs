@@ -9,7 +9,7 @@ namespace Shared.Rcl.Commands.Ips;
 public class IpAddCommand<T>(IServiceProvider serviceProvider)
     : AsyncCommand<ResourceIpAddSettings>
     where T : Resource {
-    protected override async Task<int> ExecuteAsync(
+    public override async Task<int> ExecuteAsync(
         CommandContext context,
         ResourceIpAddSettings settings,
         CancellationToken cancellationToken) {
