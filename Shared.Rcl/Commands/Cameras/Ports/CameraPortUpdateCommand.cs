@@ -31,6 +31,10 @@ public class CameraPortUpdateSettings : CameraNameSettings {
     [CommandOption("--name <NAME>")]
     [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
     public string? GroupName { get; set; }
+
+    [CommandOption("--poe-ports <PORTS>")]
+    [Description("Which ports supply PoE, by number: 2, 1,3-4, or all (the default).")]
+    public string? PoePorts { get; set; }
 }
 
 public class CameraPortUpdateCommand(IServiceProvider sp)
@@ -39,7 +43,7 @@ public class CameraPortUpdateCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<CameraUnit> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<CameraUnit>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName, settings.PoePorts);
 
         AnsiConsole.MarkupLine($"[green]Port #{settings.Index} updated on Camera '{settings.Name}'.[/]");
         return 0;

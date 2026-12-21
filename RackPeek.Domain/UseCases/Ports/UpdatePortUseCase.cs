@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using RackPeek.Domain.Helpers;
 using RackPeek.Domain.Persistence;
 using RackPeek.Domain.Resources;
@@ -16,7 +17,8 @@ public interface IUpdatePortUseCase<T> : IResourceUseCase<T>
         double? speed,
         int? ports,
         string? poe = null,
-        string? groupName = null);
+        string? groupName = null,
+        string? poePorts = null);
 }
 
 public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortUseCase<T> where T : Resource {
@@ -27,7 +29,8 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
         double? speed,
         int? ports,
         string? poe = null,
-        string? groupName = null) {
+        string? groupName = null,
+        string? poePorts = null) {
         // ToDo pass in properties as inputs, construct the entity in the usecase, ensure optional inputs are nullable
         // ToDo validate / normalize all inputs
 
@@ -50,6 +53,19 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
         var oldCount = nic.Count ?? 0;
         var newCount = ports ?? oldCount;
 
+        // Leaving --poe out keeps the group's PoE class; "none" clears it.
+        var poeClass = poe == null ? nic.Poe : PoeClass.Parse(poe);
+        PoeClass.ThrowIfNotSupportedOn(poeClass, nicType);
+
+        List<int>? supplyingPorts = SupplyingPorts(nic, poeClass, poePorts, newCount);
+        if (supplyingPorts is { Count: 0 }) {
+            poeClass = null;
+            supplyingPorts = null;
+        }
+
+        // Leaving --name out keeps the group's name; an empty one clears it.
+        var portGroupName = groupName == null ? nic.Name : PortGroupName.Parse(groupName);
+
         if (newCount < oldCount)
             for (var i = newCount; i < oldCount; i++)
                 await repository.RemoveConnectionsForPortAsync(new PortReference {
@@ -58,36 +74,48 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
                     PortIndex = i
                 });
 
-        // Leaving --poe out keeps the group's PoE class; "none" clears it.
-        var poeClass = poe == null ? nic.Poe : PoeClass.Parse(poe);
-        PoeClass.ThrowIfNotSupportedOn(poeClass, nicType);
-
-        // Leaving --name out keeps the group's name; an empty one clears it.
-        nic.Name = groupName == null ? nic.Name : PortGroupName.Parse(groupName);
+        nic.Name = portGroupName;
         nic.Type = nicType;
         nic.Speed = speed;
         nic.Count = ports;
         nic.Poe = poeClass;
+        nic.PoePorts = supplyingPorts;
 
-        if (poeClass != null && resource is IPoeCapableResource poeCapable)
+        if (nic.Poe != null && resource is IPoeCapableResource poeCapable)
             poeCapable.Poe = true;
 
         await repository.UpdateAsync(resource);
 
-        if (poeClass == null)
-            await StopPoweringFromGroupAsync(resource.Name, index);
+        await StopPoweringFromPortsThatNoLongerSupplyAsync(resource.Name, index, nic);
     }
 
     /// <summary>
-    ///     A group that can no longer supply PoE cannot be powering anything, so its
+    ///     Leaving --poe-ports out keeps the group's list, less any port numbers past its
+    ///     new count. A list that ends up empty leaves no port supplying PoE, so the
+    ///     caller clears the group's PoE class.
+    /// </summary>
+    private static List<int>? SupplyingPorts(Port nic, string? poeClass, string? poePorts, int count) {
+        if (poePorts == null)
+            return poeClass == null ? null : nic.PoePorts?.Where(n => n <= count).ToList();
+
+        List<int>? parsed = PoePorts.Parse(poePorts, count);
+        if (parsed != null && poeClass == null)
+            throw new ValidationException("Give the port group a PoE class before choosing which ports supply it.");
+
+        return parsed;
+    }
+
+    /// <summary>
+    ///     A port that can no longer supply PoE cannot be powering anything, so its
     ///     cables go back to carrying data only.
     /// </summary>
-    private async Task StopPoweringFromGroupAsync(string resource, int group) {
+    private async Task StopPoweringFromPortsThatNoLongerSupplyAsync(string resource, int group, Port nic) {
         foreach (Connection connection in await repository.GetConnectionsForResourceAsync(resource)) {
             PortReference? source = PoeLinks.SourceOf(connection);
             if (source == null
                 || source.PortGroup != group
-                || !source.Resource.Equals(resource, StringComparison.OrdinalIgnoreCase))
+                || !source.Resource.Equals(resource, StringComparison.OrdinalIgnoreCase)
+                || PoePorts.Supplies(nic, source.PortIndex))
                 continue;
 
             await repository.RemoveConnectionAsync(connection);

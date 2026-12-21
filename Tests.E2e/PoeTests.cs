@@ -158,6 +158,47 @@ public class PoeTests(
         }
     }
 
+    [Fact]
+    public async Task Only_the_ports_picked_for_poe_can_power_a_camera() {
+        (IBrowserContext context, IPage page) = await CreatePageAsync();
+        var switchName = $"e2e-poe-sw-{Guid.NewGuid():N}"[..16];
+        var cameraName = $"e2e-poe-cam-{Guid.NewGuid():N}"[..17];
+
+        try {
+            await SeedAsync(page, Config(switchName, cameraName, null, null));
+            await OpenAsync(page, switchName);
+
+            var ports = new PortsPom(page);
+            await ports.SetPortGroupPoeAsync(_switchPorts, 0, "PoE+", 3);
+            await Assertions.Expect(ports.PoeBadge(_switchPorts, 0)).ToContainTextAsync("PoE+ · port 3");
+
+            ConnectionModalPom modal = ports.ConnectionModalFor(_switchPorts);
+            await ports.OpenConnectionFromPortAsync(_switchPorts, 0, 0);
+            await modal.ResourceBSelect.SelectOptionAsync(new SelectOptionValue { Label = cameraName });
+            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "0.1", 1) });
+            await modal.PortBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.PortLabel(1) });
+            await Assertions.Expect(modal.PoeCheckbox).ToHaveCountAsync(0);
+            await modal.CancelAsync();
+            await modal.AssertClosedAsync();
+
+            await ports.OpenConnectionFromPortAsync(_switchPorts, 0, 2);
+            await modal.ResourceBSelect.SelectOptionAsync(new SelectOptionValue { Label = cameraName });
+            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "0.1", 1) });
+            await modal.PortBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.PortLabel(1) });
+            await modal.PoeCheckbox.CheckAsync();
+            await modal.SubmitButton.ClickAsync();
+            await modal.AssertClosedAsync();
+
+            await page.ReloadAsync();
+            await Assertions.Expect(new PoeSummaryPom(page).PoweringRow(cameraName)).ToContainTextAsync("port 3 · PoE+");
+
+            await DeleteAsync(page, cameraName, switchName);
+        }
+        finally {
+            await context.CloseAsync();
+        }
+    }
+
     private async Task SeedAsync(IPage page, string yaml) {
         var import = new YamlImportPom(page);
         await import.GotoAsync(_fixture.BaseUrl);

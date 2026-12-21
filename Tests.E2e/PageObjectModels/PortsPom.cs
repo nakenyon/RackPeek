@@ -164,11 +164,23 @@ public class PortsPom(IPage page) {
         await Assertions.Expect(PortModal(prefix)).ToHaveCountAsync(0);
     }
 
-    public async Task SetPortGroupPoeAsync(string prefix, int groupIndex, string poeLabel) {
+    public ILocator PoeAllPortsCheckbox(string prefix)
+        => page.GetByTestId($"{prefix}-port-group-port-modal-poe-all-ports");
+
+    public ILocator PoePortCheckbox(string prefix, int portNumber)
+        => page.GetByTestId($"{prefix}-port-group-port-modal-poe-port-{portNumber}");
+
+    public async Task SetPortGroupPoeAsync(string prefix, int groupIndex, string poeLabel, params int[] onlyPorts) {
         await EditPortGroupButton(prefix, groupIndex).ClickAsync();
         await Assertions.Expect(PortModal(prefix)).ToBeVisibleAsync();
 
         await PortPoeSelect(prefix).SelectOptionAsync(new SelectOptionValue { Label = poeLabel });
+
+        if (onlyPorts.Length > 0) {
+            await PoeAllPortsCheckbox(prefix).UncheckAsync();
+            foreach (var number in onlyPorts)
+                await PoePortCheckbox(prefix, number).CheckAsync();
+        }
 
         await PortSubmit(prefix).ClickAsync();
         await Assertions.Expect(PortModal(prefix)).ToHaveCountAsync(0);

@@ -27,6 +27,10 @@ public class CameraPortAddSettings : CameraNameSettings {
     [CommandOption("--name <NAME>")]
     [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
     public string? GroupName { get; set; }
+
+    [CommandOption("--poe-ports <PORTS>")]
+    [Description("Which ports supply PoE, by number: 2, 1,3-4, or all (the default).")]
+    public string? PoePorts { get; set; }
 }
 
 public class CameraPortAddCommand(IServiceProvider sp)
@@ -35,7 +39,7 @@ public class CameraPortAddCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IAddPortUseCase<CameraUnit> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<CameraUnit>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName);
+        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName, settings.PoePorts);
 
         AnsiConsole.MarkupLine($"[green]Port added to Camera '{settings.Name}'.[/]");
         return 0;

@@ -23,6 +23,10 @@ public class SwitchPortUpdateSettings : SwitchNameSettings {
     [CommandOption("--name <NAME>")]
     [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
     public string? GroupName { get; set; }
+
+    [CommandOption("--poe-ports <PORTS>")]
+    [Description("Which ports supply PoE, by number: 2, 1,3-4, or all (the default).")]
+    public string? PoePorts { get; set; }
 }
 
 public class SwitchPortUpdateCommand(IServiceProvider sp)
@@ -31,7 +35,7 @@ public class SwitchPortUpdateCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<Switch> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<Switch>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName, settings.PoePorts);
 
         AnsiConsole.MarkupLine($"[green]Port {settings.Index} updated on switch '{settings.Name}'.[/]");
         return 0;

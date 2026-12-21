@@ -112,6 +112,45 @@
                                 }
                             </InputSelect>
                         </div>
+
+                        @if (!string.IsNullOrEmpty(_model.Poe) && _model.Count is > 0)
+                        {
+                            <!-- Which ports supply it -->
+                            <div data-testid="@($"{BaseTestId}-poe-ports-field")">
+                                <label class="flex items-center gap-2 text-zinc-400">
+                                    <input type="checkbox"
+                                           data-testid="@($"{BaseTestId}-poe-all-ports")"
+                                           checked="@_model.PoeAllPorts"
+                                           @onchange="e => _model.PoeAllPorts = (bool)e.Value!"/>
+                                    Supplied on every port
+                                </label>
+
+                                @if (!_model.PoeAllPorts)
+                                {
+                                    <div class="flex flex-wrap gap-1 mt-2">
+                                        @for (var n = 1; n <= _model.Count; n++)
+                                        {
+                                            var number = n;
+                                            <label class="flex items-center gap-1 px-1.5 py-0.5 rounded border border-zinc-700 text-xs text-zinc-300">
+                                                <input type="checkbox"
+                                                       data-testid="@($"{BaseTestId}-poe-port-{number}")"
+                                                       checked="@_model.PoePortNumbers.Contains(number)"
+                                                       @onchange="e => TogglePoePort(number, (bool)e.Value!)"/>
+                                                @number
+                                            </label>
+                                        }
+                                    </div>
+                                }
+
+                                @if (_poePortsError != null)
+                                {
+                                    <div class="text-xs text-red-400 mt-1"
+                                         data-testid="@($"{BaseTestId}-poe-ports-error")">
+                                        @_poePortsError
+                                    </div>
+                                }
+                            </div>
+                        }
                     }
 
                 </div>
@@ -174,6 +213,7 @@
             : $"{TestIdPrefix}-port-modal";
 
     private PortFormModel _model = new();
+    private string? _poePortsError;
 
     private bool IsEdit => Value is not null;
 
@@ -189,22 +229,47 @@
                     Type = Value.Type,
                     Speed = Value.Speed,
                     Count = Value.Count,
-                    Poe = Value.Poe ?? string.Empty
+                    Poe = Value.Poe ?? string.Empty,
+                    PoeAllPorts = Value.PoePorts == null,
+                    PoePortNumbers = new HashSet<int>(Value.PoePorts ?? [])
                 };
+            _poePortsError = null;
         }
+    }
+
+    private void TogglePoePort(int number, bool supplies)
+    {
+        if (supplies)
+            _model.PoePortNumbers.Add(number);
+        else
+            _model.PoePortNumbers.Remove(number);
     }
 
     private async Task HandleValidSubmit()
     {
+        var suppliesPoe = string.Equals(_model.Type, "rj45", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(_model.Poe);
+        List<int>? poePorts = null;
+
+        if (suppliesPoe && !_model.PoeAllPorts)
+        {
+            poePorts = _model.PoePortNumbers.Where(n => n <= (_model.Count ?? 0)).Order().ToList();
+            if (poePorts.Count == 0)
+            {
+                _poePortsError = "Pick the ports that supply PoE, or tick every port.";
+                return;
+            }
+        }
+
+        _poePortsError = null;
+
         var port = new Port
         {
             Name = string.IsNullOrWhiteSpace(_model.Name) ? null : _model.Name.Trim(),
             Type = _model.Type,
             Speed = _model.Speed,
             Count = _model.Count,
-            Poe = string.Equals(_model.Type, "rj45", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(_model.Poe)
-                ? _model.Poe
-                : null
+            Poe = suppliesPoe ? _model.Poe : null,
+            PoePorts = poePorts
         };
 
         await OnSubmit.InvokeAsync(port);
@@ -242,6 +307,10 @@
         [Range(1, 256)] public int? Count { get; set; }
 
         public string Poe { get; set; } = string.Empty;
+
+        public bool PoeAllPorts { get; set; } = true;
+
+        public HashSet<int> PoePortNumbers { get; set; } = new();
     }
 
 }

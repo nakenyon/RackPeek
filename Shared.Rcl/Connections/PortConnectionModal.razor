@@ -59,7 +59,7 @@
                             @for (var i = 0; i < _resourceA.Ports.Count; i++)
                             {
                                 var g = _resourceA.Ports[i];
-                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
+                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe != null ? $" · {PoePorts.Badge(g)}" : "")</option>
                             }
 
                         </select>
@@ -121,7 +121,7 @@
                             @for (var i = 0; i < _resourceB.Ports.Count; i++)
                             {
                                 var g = _resourceB.Ports[i];
-                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
+                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe != null ? $" · {PoePorts.Badge(g)}" : "")</option>
                             }
 
                         </select>
@@ -253,17 +253,20 @@
     bool _poe;
     string _poeFrom = PoeLinks.EndA;
 
-    bool CanCarryPoe =>
-        _groupA != null && _groupB != null && (_groupA.Poe != null || _groupB.Poe != null);
+    bool ASupplies => _groupA != null && _portAIndex is { } i && PoePorts.Supplies(_groupA, i);
 
-    bool BothEndsCanSupply => _groupA?.Poe != null && _groupB?.Poe != null;
+    bool BSupplies => _groupB != null && _portBIndex is { } i && PoePorts.Supplies(_groupB, i);
+
+    bool CanCarryPoe => _groupA != null && _groupB != null && (ASupplies || BSupplies);
+
+    bool BothEndsCanSupply => ASupplies && BSupplies;
 
     string? PoeSource =>
         !_poe || !CanCarryPoe
             ? null
             : BothEndsCanSupply
                 ? _poeFrom
-                : _groupA!.Poe != null ? PoeLinks.EndA : PoeLinks.EndB;
+                : ASupplies ? PoeLinks.EndA : PoeLinks.EndB;
 
 
     int? _resourceAIndex

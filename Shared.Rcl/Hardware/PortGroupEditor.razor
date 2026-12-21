@@ -48,12 +48,12 @@
                         @nic.Type — @nic.Speed Gbps (@nic.Count ports)
                     </button>
 
-                    @if (nic.Poe is { } poeClass)
+                    @if (nic.Poe != null)
                     {
                         <span class="text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-300"
                               title="These ports can supply power"
                               data-testid="@($"{BaseTestId}-poe-{idx}")">
-                            ⚡ @PoeClass.Display(poeClass)
+                            ⚡ @PoePorts.Badge(nic)
                         </span>
                     }
 
@@ -140,7 +140,8 @@
                 nic.Speed,
                 nic.Count,
                 nic.Poe,
-                nic.Name);
+                nic.Name,
+                nic.Poe == null ? null : PoePorts.Format(nic.PoePorts));
         }
         else
         {
@@ -151,7 +152,8 @@
                 nic.Speed,
                 nic.Count,
                 nic.Poe ?? "none",
-                nic.Name ?? string.Empty);
+                nic.Name ?? string.Empty,
+                PoePorts.Format(nic.PoePorts));
         }
 
         await RefreshResource();

@@ -43,9 +43,8 @@ public static class PoeLinks {
     }
 
     /// <summary>
-    ///     Every cable marked as carrying PoE whose supplying port group still has a PoE
-    ///     class. A cable whose source lost its PoE class is not reported as powering
-    ///     anything.
+    ///     Every cable marked as carrying PoE whose supplying port can still supply it. A
+    ///     cable whose source port lost PoE is not reported as powering anything.
     /// </summary>
     public static IReadOnlyList<PoeLink> Build(IReadOnlyList<Resource> resources, IEnumerable<Connection> connections) {
         var links = new List<PoeLink>();
@@ -56,7 +55,8 @@ public static class PoeLinks {
             if (source == null || powered == null)
                 continue;
 
-            if (GroupOf(resources, source)?.Poe is not { } poeClass)
+            if (GroupOf(resources, source) is not { Poe: { } poeClass } group
+                || !PoePorts.Supplies(group, source.PortIndex))
                 continue;
 
             links.Add(new PoeLink(

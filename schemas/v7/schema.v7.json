@@ -342,6 +342,15 @@
             "poe++",
             "passive"
           ]
+        },
+        "poePorts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       }
     },

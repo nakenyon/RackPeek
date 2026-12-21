@@ -23,6 +23,10 @@ public class ServerNicUpdateSettings : ServerNameSettings {
     [CommandOption("--name <NAME>")]
     [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
     public string? GroupName { get; set; }
+
+    [CommandOption("--poe-ports <PORTS>")]
+    [Description("Which ports supply PoE, by number: 2, 1,3-4, or all (the default).")]
+    public string? PoePorts { get; set; }
 }
 
 public class ServerNicUpdateCommand(IServiceProvider serviceProvider)
@@ -39,7 +43,7 @@ public class ServerNicUpdateCommand(IServiceProvider serviceProvider)
             settings.Index,
             settings.Type,
             settings.Speed,
-            settings.Ports, settings.Poe, settings.GroupName);
+            settings.Ports, settings.Poe, settings.GroupName, settings.PoePorts);
 
         AnsiConsole.MarkupLine($"[green]NIC {settings.Index} updated on '{settings.Name}'.[/]");
         return 0;

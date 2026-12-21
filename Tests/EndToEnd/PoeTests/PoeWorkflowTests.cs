@@ -92,7 +92,7 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
         (var output, var exitCode, var yaml) = await ExecuteAsync("connections", "add", "pc01", "0", "0", "ap01", "0", "0", "--poe");
 
         Assert.Equal(2, exitCode);
-        Assert.Contains("Neither end is on a PoE-capable port group", output);
+        Assert.Contains("Neither end is on a PoE-capable port", output);
         Assert.DoesNotContain("resource: pc01", yaml);
     }
 
@@ -104,7 +104,7 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
 
         (var output, var exitCode, _) = await ExecuteAsync("connections", "add", "sw01", "0", "7", "sw02", "0", "0", "--poe");
         Assert.Equal(2, exitCode);
-        Assert.Contains("Both ends are on PoE-capable port groups", output);
+        Assert.Contains("Both ends are on PoE-capable ports", output);
 
         (_, exitCode, var yaml) = await ExecuteAsync("connections", "add", "sw01", "0", "7", "sw02", "0", "0", "--poe-from", "b");
         Assert.Equal(0, exitCode);
@@ -121,7 +121,7 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
         (var output, var exitCode, _) = await ExecuteAsync("connections", "add", "sw01", "0", "2", "ap01", "0", "0", "--poe-from", "b");
 
         Assert.Equal(2, exitCode);
-        Assert.Contains("End b is not on a PoE-capable port group", output);
+        Assert.Contains("End b is not on a PoE-capable port", output);
     }
 
     [Fact]
@@ -220,5 +220,121 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
             "--type", "rj45", "--speed", "1", "--count", "4", "--poe", "none");
 
         Assert.Contains("poe: true", yaml);
+    }
+
+    private async Task GivenInWallApPoweringOnlyPort3() {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), "");
+        await ExecuteAsync("other", "add", "iw01");
+        await ExecuteAsync("other", "port", "add", "iw01", "--type", "rj45", "--speed", "1", "--count", "3",
+            "--poe", "poe", "--poe-ports", "3");
+        await ExecuteAsync("other", "add", "cam01");
+        await ExecuteAsync("other", "port", "add", "cam01", "--type", "rj45", "--speed", "0.1", "--count", "1");
+    }
+
+    [Fact]
+    public async Task A_port_group_can_supply_poe_on_only_some_ports() {
+        await GivenInWallApPoweringOnlyPort3();
+
+        (_, _, var yaml) = await ExecuteAsync("other", "describe", "iw01");
+
+        Assert.Contains("""
+                            poe: poe
+                            poePorts:
+                            - 3
+                        """, yaml);
+    }
+
+    [Fact]
+    public async Task Only_a_port_that_supplies_poe_can_power_a_cable() {
+        await GivenInWallApPoweringOnlyPort3();
+
+        (var output, var exitCode, _) = await ExecuteAsync("connections", "add", "iw01", "0", "0", "cam01", "0", "0", "--poe");
+        Assert.Equal(2, exitCode);
+        Assert.Contains("Neither end is on a PoE-capable port", output);
+
+        (_, exitCode, _) = await ExecuteAsync("connections", "add", "iw01", "0", "2", "cam01", "0", "0", "--poe");
+        Assert.Equal(0, exitCode);
+
+        (output, _, _) = await ExecuteAsync("poe", "list");
+        Assert.Contains("port 3", output);
+        Assert.Contains("cam01", output);
+    }
+
+    [Fact]
+    public async Task Dropping_a_port_from_the_poe_ports_turns_its_cable_back_into_data_only() {
+        await GivenInWallApPoweringOnlyPort3();
+        await ExecuteAsync("connections", "add", "iw01", "0", "2", "cam01", "0", "0", "--poe");
+
+        (_, var exitCode, var yaml) = await ExecuteAsync("other", "port", "set", "iw01", "--index", "0",
+            "--type", "rj45", "--speed", "1", "--count", "3", "--poe-ports", "1");
+
+        Assert.Equal(0, exitCode);
+        Assert.DoesNotContain("poeFrom", yaml);
+        Assert.Contains("resource: cam01", yaml);
+    }
+
+    [Fact]
+    public async Task Setting_a_port_group_without_poe_ports_keeps_them_and_all_resets_them() {
+        await GivenInWallApPoweringOnlyPort3();
+
+        (_, _, var yaml) = await ExecuteAsync("other", "port", "set", "iw01", "--index", "0",
+            "--type", "rj45", "--speed", "2.5", "--count", "3");
+        Assert.Contains("poePorts:", yaml);
+
+        (_, _, yaml) = await ExecuteAsync("other", "port", "set", "iw01", "--index", "0",
+            "--type", "rj45", "--speed", "2.5", "--count", "3", "--poe-ports", "all");
+        Assert.DoesNotContain("poePorts:", yaml);
+        Assert.Contains("poe: poe", yaml);
+    }
+
+    [Fact]
+    public async Task Lowering_the_count_below_every_poe_port_clears_the_poe_class() {
+        await GivenInWallApPoweringOnlyPort3();
+
+        (_, _, var yaml) = await ExecuteAsync("other", "port", "set", "iw01", "--index", "0",
+            "--type", "rj45", "--speed", "1", "--count", "2");
+
+        Assert.DoesNotContain("poePorts:", yaml);
+        Assert.DoesNotContain("poe: poe", yaml);
+    }
+
+    [Fact]
+    public async Task A_refused_port_group_update_leaves_its_cables_alone() {
+        await GivenInWallApPoweringOnlyPort3();
+        await ExecuteAsync("connections", "add", "iw01", "0", "2", "cam01", "0", "0", "--poe");
+
+        (_, var exitCode, var yaml) = await ExecuteAsync("other", "port", "set", "iw01", "--index", "0",
+            "--type", "rj45", "--speed", "1", "--count", "2", "--poe-ports", "3");
+
+        Assert.Equal(2, exitCode);
+        Assert.Contains("resource: cam01", yaml);
+        Assert.Contains("poeFrom: a", yaml);
+        Assert.Contains("count: 3", yaml);
+    }
+
+    [Theory]
+    [InlineData("4", "PoE ports must be between 1 and 3")]
+    [InlineData("0", "PoE ports must be between 1 and 3")]
+    [InlineData("two", "PoE ports 'two' are not valid")]
+    [InlineData("3-1", "PoE ports '3-1' are not valid")]
+    public async Task Poe_ports_outside_the_group_are_refused(string poePorts, string error) {
+        await GivenInWallApPoweringOnlyPort3();
+
+        (var output, var exitCode, _) = await ExecuteAsync("other", "port", "add", "iw01",
+            "--type", "rj45", "--speed", "1", "--count", "3", "--poe", "poe", "--poe-ports", poePorts);
+
+        Assert.Equal(2, exitCode);
+        Assert.Contains(error, output);
+    }
+
+    [Fact]
+    public async Task Poe_ports_without_a_poe_class_are_refused() {
+        await GivenInWallApPoweringOnlyPort3();
+
+        (var output, var exitCode, _) = await ExecuteAsync("other", "port", "add", "cam01",
+            "--type", "rj45", "--speed", "1", "--count", "2", "--poe-ports", "1");
+
+        Assert.Equal(2, exitCode);
+        Assert.Contains("Give the port group a PoE class before choosing", output);
     }
 }

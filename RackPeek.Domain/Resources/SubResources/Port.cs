@@ -16,4 +16,10 @@ public class Port {
     ///     only: whether a cable actually carries power is <c>Connection.PoeFrom</c>.
     /// </summary>
     public string? Poe { get; set; }
+
+    /// <summary>
+    ///     The ports in this group that supply <see cref="Poe" />, as port numbers counted
+    ///     from 1. Absent means every port does.
+    /// </summary>
+    public List<int>? PoePorts { get; set; }
 }

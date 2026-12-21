@@ -15,7 +15,7 @@ public class LaptopNicAddCommand(IServiceProvider provider)
         using IServiceScope scope = provider.CreateScope();
         IAddPortUseCase<Laptop> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<Laptop>>();
 
-        await useCase.ExecuteAsync(settings.LaptopName, settings.Type, settings.Speed, settings.Ports, settings.Poe, settings.GroupName);
+        await useCase.ExecuteAsync(settings.LaptopName, settings.Type, settings.Speed, settings.Ports, settings.Poe, settings.GroupName, settings.PoePorts);
 
         AnsiConsole.MarkupLine($"[green]NIC added to Laptop '{settings.LaptopName}'.[/]");
         return 0;

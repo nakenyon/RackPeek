@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using RackPeek.Domain.Helpers;
 using RackPeek.Domain.Persistence;
 using RackPeek.Domain.Resources;
@@ -14,7 +15,8 @@ public interface IAddPortUseCase<T> : IResourceUseCase<T>
         double? speed,
         int? ports,
         string? poe = null,
-        string? groupName = null);
+        string? groupName = null,
+        string? poePorts = null);
 }
 
 public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase<T> where T : Resource {
@@ -24,7 +26,8 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
         double? speed,
         int? ports,
         string? poe = null,
-        string? groupName = null) {
+        string? groupName = null,
+        string? poePorts = null) {
         // ToDo pass in properties as inputs, construct the entity in the usecase, ensure optional inputs are nullable
         // ToDo validate / normalize all inputs
 
@@ -36,6 +39,10 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
 
         var poeClass = poe == null ? null : PoeClass.Parse(poe);
         PoeClass.ThrowIfNotSupportedOn(poeClass, nicType);
+
+        List<int>? supplyingPorts = poePorts == null ? null : PoePorts.Parse(poePorts, ports);
+        if (supplyingPorts != null && poeClass == null)
+            throw new ValidationException("Give the port group a PoE class before choosing which ports supply it.");
 
         var portGroupName = groupName == null ? null : PortGroupName.Parse(groupName);
 
@@ -50,7 +57,8 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
             Type = nicType,
             Speed = speed,
             Count = ports,
-            Poe = poeClass
+            Poe = poeClass,
+            PoePorts = supplyingPorts
         });
 
         if (poeClass != null && resource is IPoeCapableResource poeCapable)

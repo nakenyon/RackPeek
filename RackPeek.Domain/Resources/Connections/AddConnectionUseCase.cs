@@ -38,7 +38,11 @@ public class AddConnectionUseCase(IResourceCollection repository)
         (a.Resource, Port groupA) = await ResolveAsync(a);
         (b.Resource, Port groupB) = await ResolveAsync(b);
 
-        var poeSource = ResolvePoeSource(poe, poeFrom, groupA, groupB);
+        var poeSource = ResolvePoeSource(
+            poe,
+            poeFrom,
+            PoePorts.Supplies(groupA, a.PortIndex),
+            PoePorts.Supplies(groupB, b.PortIndex));
 
         // Overwrite behavior:
         // each PortReference may appear in only one connection,
@@ -58,11 +62,11 @@ public class AddConnectionUseCase(IResourceCollection repository)
     }
 
     /// <summary>
-    ///     A cable only carries PoE when asked to. The supplying end must be on a
-    ///     PoE-capable group; when only one end is, that end is the source, and when
+    ///     A cable only carries PoE when asked to. The supplying end must be on a port
+    ///     that can supply it; when only one end is, that end is the source, and when
     ///     both are (an uplink between PoE switches) the caller has to say which.
     /// </summary>
-    private static string? ResolvePoeSource(bool poe, string? poeFrom, Port groupA, Port groupB) {
+    private static string? ResolvePoeSource(bool poe, string? poeFrom, bool aSupplies, bool bSupplies) {
         if (!poe && string.IsNullOrWhiteSpace(poeFrom))
             return null;
 
@@ -71,21 +75,20 @@ public class AddConnectionUseCase(IResourceCollection repository)
             if (end is not (PoeLinks.EndA or PoeLinks.EndB))
                 throw new ValidationException($"PoE source '{poeFrom}' is not valid. Use a or b.");
 
-            Port source = end == PoeLinks.EndA ? groupA : groupB;
-            if (source.Poe == null)
+            if (!(end == PoeLinks.EndA ? aSupplies : bSupplies))
                 throw new ValidationException(
-                    $"End {end} is not on a PoE-capable port group. Give its port group a PoE class first.");
+                    $"End {end} is not on a PoE-capable port. Give its port group a PoE class that includes this port first.");
 
             return end;
         }
 
-        return (groupA.Poe, groupB.Poe) switch {
-            (not null, null) => PoeLinks.EndA,
-            (null, not null) => PoeLinks.EndB,
-            (null, null) => throw new ValidationException(
-                "Neither end is on a PoE-capable port group. Give the supplying port group a PoE class first."),
+        return (aSupplies, bSupplies) switch {
+            (true, false) => PoeLinks.EndA,
+            (false, true) => PoeLinks.EndB,
+            (false, false) => throw new ValidationException(
+                "Neither end is on a PoE-capable port. Give the supplying port group a PoE class that includes this port first."),
             _ => throw new ValidationException(
-                "Both ends are on PoE-capable port groups. Say which end supplies power (a or b).")
+                "Both ends are on PoE-capable ports. Say which end supplies power (a or b).")
         };
     }
 
