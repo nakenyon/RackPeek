@@ -6,6 +6,7 @@ using System.Text;
 using RackPeek.Domain.Discovery;
 using RackPeek.Domain.Helpers;
 using RackPeek.Domain.Resources.AccessPoints;
+using RackPeek.Domain.Resources.Cameras;
 using RackPeek.Domain.Resources.Connections;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
@@ -600,6 +601,7 @@ public sealed class YamlResourceCollection(
             AccessPoint => "AccessPoint",
             Ups => "Ups",
             Isp => "Isp",
+            Camera => "Camera",
             Other => "Other",
             SystemResource => "System",
             Service => "Service",

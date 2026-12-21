@@ -25,6 +25,7 @@ public class HardwareTreePom(IPage page) {
     public ILocator NavRouters => page.GetByTestId("nav-routers");
     public ILocator NavAccessPoints => page.GetByTestId("nav-accesspoints");
     public ILocator NavUps => page.GetByTestId("nav-ups");
+    public ILocator NavCameras => page.GetByTestId("nav-cameras");
     public ILocator NavDesktops => page.GetByTestId("nav-desktops");
     public ILocator NavLaptops => page.GetByTestId("nav-laptops");
     public ILocator NavOther => page.GetByTestId("nav-other");

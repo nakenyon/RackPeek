@@ -5,6 +5,7 @@ using RackPeek.Domain.Persistence;
 using RackPeek.Domain.Persistence.Yaml;
 using RackPeek.Domain.Resources;
 using RackPeek.Domain.Resources.AccessPoints;
+using RackPeek.Domain.Resources.Cameras;
 using RackPeek.Domain.Resources.Connections;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
@@ -44,6 +45,7 @@ public static class InventoryDocumentJson {
         AccessPoint => AccessPoint.KindLabel,
         Ups => Ups.KindLabel,
         Isp => Isp.KindLabel,
+        Camera => Camera.KindLabel,
         Other => Other.KindLabel,
         SystemResource => SystemResource.KindLabel,
         Service => Service.KindLabel,

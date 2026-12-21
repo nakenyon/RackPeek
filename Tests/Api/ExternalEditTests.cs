@@ -40,11 +40,11 @@ public class ExternalEditTests(ITestOutputHelper output) : ApiTestBase(output) {
 
     [Fact]
     public async Task Updating_a_stale_resource_cannot_undo_an_external_change() {
-        await File.WriteAllTextAsync(ConfigPath, "version: 6\nresources:\n- kind: System\n  name: alpha\n");
+        await File.WriteAllTextAsync(ConfigPath, "version: 7\nresources:\n- kind: System\n  name: alpha\n");
         using IServiceScope scope = Factory.Services.CreateScope();
         IResourceCollection repo = scope.ServiceProvider.GetRequiredService<IResourceCollection>();
         SystemResource system = Assert.IsType<SystemResource>(await repo.GetByNameAsync("alpha"));
-        const string edited = "version: 6\nresources:\n- kind: System\n  name: alpha\n  os: debian\n";
+        const string edited = "version: 7\nresources:\n- kind: System\n  name: alpha\n  os: debian\n";
         await File.WriteAllTextAsync(ConfigPath, edited);
         system.Ips = ["10.0.0.5"];
 

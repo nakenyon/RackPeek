@@ -42,6 +42,7 @@ public static class MermaidSerialiser {
             ["AccessPoint"] = new("((\"", "\"))"), // circle — radio
             ["Ups"] = new("{\"", "\"}"),           // rhombus — utility
             ["Isp"] = new("[/\"", "\"/]"),         // parallelogram — upstream
+            ["Camera"] = new(">\"", "\"]"),         // flag — sensor
             ["Desktop"] = new("(\"", "\")"),       // rounded rect — endpoint
             ["Laptop"] = new("(\"", "\")"),        // rounded rect — endpoint
             ["Other"] = new("[\"", "\"]"),         // plain rect — uncategorised

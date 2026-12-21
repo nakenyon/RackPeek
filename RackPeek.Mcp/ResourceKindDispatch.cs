@@ -3,6 +3,7 @@ using RackPeek.Domain.Helpers;
 using RackPeek.Domain.Persistence;
 using RackPeek.Domain.Resources;
 using RackPeek.Domain.Resources.AccessPoints;
+using RackPeek.Domain.Resources.Cameras;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
 using RackPeek.Domain.Resources.Isps;
@@ -43,6 +44,7 @@ internal static class ResourceKindDispatch {
             "laptop" => Run<Laptop>(),
             "ups" => Run<Ups>(),
             "isp" => Run<Isp>(),
+            "camera" => Run<Camera>(),
             "other" => Run<Other>(),
             "system" => Run<SystemResource>(),
             "service" => Run<Service>(),

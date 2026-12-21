@@ -70,12 +70,16 @@ using Shared.Rcl.Commands.Macs;
 using Shared.Rcl.Commands.Tags;
 using Shared.Rcl.Commands.Ups;
 using Shared.Rcl.Commands.Isp;
+using Shared.Rcl.Commands.Cameras;
 using Shared.Rcl.Commands.Ups.Labels;
 using Shared.Rcl.Commands.Isp.Labels;
 using Shared.Rcl.Commands.Ups.Ports;
 using Shared.Rcl.Commands.Isp.Ports;
 using Shared.Rcl.Commands.Ups.Rename;
 using Shared.Rcl.Commands.Isp.Rename;
+using Shared.Rcl.Commands.Cameras.Labels;
+using Shared.Rcl.Commands.Cameras.Ports;
+using Shared.Rcl.Commands.Cameras.Rename;
 using Spectre.Console;
 using Spectre.Console.Cli;
 
@@ -760,6 +764,76 @@ public static class CliBootstrap {
                         .WithDescription("Remove a tag from an ISP.");
                 });
             });
+
+            // ----------------------------
+            // Cameras
+            // ----------------------------
+            config.AddBranch("cameras", cameras => {
+                cameras.SetDescription("Manage cameras.");
+
+                cameras.AddCommand<CameraReportCommand>("summary")
+                    .WithDescription("Show a hardware report for all cameras.");
+
+                cameras.AddCommand<CameraAddCommand>("add").WithDescription("Add a new camera.");
+
+                cameras.AddCommand<CameraGetCommand>("list").WithDescription("List all cameras.");
+
+                cameras.AddCommand<CameraGetByNameCommand>("get").WithDescription("Retrieve a camera by name.");
+
+                cameras.AddCommand<CameraDescribeCommand>("describe")
+                    .WithDescription("Show detailed information about a camera.");
+
+                cameras.AddCommand<CameraSetCommand>("set").WithDescription("Update properties of a camera.");
+
+                cameras.AddCommand<CameraDeleteCommand>("del").WithDescription("Delete a camera.");
+
+                cameras.AddCommand<CameraRenameCommand>("rename")
+                    .WithDescription("Rename a camera to a new name.");
+
+                cameras.AddCommand<CloneResourceCommand<RackPeek.Domain.Resources.Cameras.Camera>>("clone")
+                    .WithDescription("Copy a camera under a new name.");
+
+                cameras.AddBranch("port", port => {
+                    port.SetDescription("Manage ports on a camera.");
+
+                    port.AddCommand<CameraPortAddCommand>("add").WithDescription("Add a port to a camera.");
+
+                    port.AddCommand<CameraPortUpdateCommand>("set").WithDescription("Update a camera port.");
+
+                    port.AddCommand<CameraPortRemoveCommand>("del").WithDescription("Remove a port from a camera.");
+                });
+
+                cameras.AddBranch("label", label => {
+                    label.SetDescription("Manage labels on a camera.");
+                    label.AddCommand<CameraLabelAddCommand>("add").WithDescription("Add a label to a camera.");
+                    label.AddCommand<CameraLabelRemoveCommand>("remove")
+                        .WithDescription("Remove a label from a camera.");
+                });
+
+                cameras.AddBranch("ip", ip => {
+                    ip.SetDescription("Manage IPv4/IPv6 addresses on a camera. The first address is the primary.");
+                    ip.AddCommand<IpListCommand<RackPeek.Domain.Resources.Cameras.Camera>>("list").WithDescription("List the IP addresses, primary first.");
+                    ip.AddCommand<IpAddCommand<RackPeek.Domain.Resources.Cameras.Camera>>("add").WithDescription("Add an IP address to a camera.");
+                    ip.AddCommand<IpRemoveCommand<RackPeek.Domain.Resources.Cameras.Camera>>("remove")
+                        .WithDescription("Remove an IP address from a camera.");
+                });
+
+                cameras.AddBranch("mac", mac => {
+                    mac.SetDescription("Manage MAC addresses.");
+                    mac.AddCommand<MacListCommand<RackPeek.Domain.Resources.Cameras.Camera>>("list").WithDescription("List the MAC addresses.");
+                    mac.AddCommand<MacAddCommand<RackPeek.Domain.Resources.Cameras.Camera>>("add").WithDescription("Add a MAC address.");
+                    mac.AddCommand<MacRemoveCommand<RackPeek.Domain.Resources.Cameras.Camera>>("remove")
+                        .WithDescription("Remove a MAC address.");
+                });
+
+                cameras.AddBranch("tag", tag => {
+                    tag.SetDescription("Manage tags on a camera.");
+                    tag.AddCommand<TagAddCommand<RackPeek.Domain.Resources.Cameras.Camera>>("add")
+                        .WithDescription("Add a tag to a camera.");
+                    tag.AddCommand<TagRemoveCommand<RackPeek.Domain.Resources.Cameras.Camera>>("remove")
+                        .WithDescription("Remove a tag from a camera.");
+                });
+            }).WithAlias("camera");
 
             // ----------------------------
             // Other hardware

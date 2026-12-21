@@ -2,6 +2,7 @@ using DocMigrator.Yaml;
 using Microsoft.Extensions.Logging;
 using RackPeek.Domain.Resources;
 using RackPeek.Domain.Resources.AccessPoints;
+using RackPeek.Domain.Resources.Cameras;
 using RackPeek.Domain.Resources.Desktops;
 using RackPeek.Domain.Resources.Firewalls;
 using RackPeek.Domain.Resources.Isps;
@@ -28,7 +29,8 @@ public class RackPeekConfigMigrationDeserializer : YamlMigrationDeserializer<Yam
             ConvertNicsToPortsV3,
             AllowDiscoveryIdsV4,
             AddServiceEndpointsV5,
-            ConvertIpToIpsV6
+            ConvertIpToIpsV6,
+            AddCamerasAndPoeV7
         };
 
     public RackPeekConfigMigrationDeserializer(IServiceProvider serviceProvider,
@@ -52,6 +54,7 @@ public class RackPeekConfigMigrationDeserializer : YamlMigrationDeserializer<Yam
                         { AccessPoint.KindLabel, typeof(AccessPoint) },
                         { Ups.KindLabel, typeof(Ups) },
                         { Isp.KindLabel, typeof(Isp) },
+                        { Camera.KindLabel, typeof(Camera) },
                         { Other.KindLabel, typeof(Other) },
                         { SystemResource.KindLabel, typeof(SystemResource) },
                         { Service.KindLabel, typeof(Service) }
@@ -240,6 +243,17 @@ public class RackPeekConfigMigrationDeserializer : YamlMigrationDeserializer<Yam
         }
 
         obj["version"] = 6;
+
+        return ValueTask.CompletedTask;
+    }
+
+    /// <summary>
+    ///     v7 adds the <c>Camera</c> kind, an optional <c>poe</c> class on port groups and
+    ///     an optional <c>poeFrom</c> on connections. All additive, so a v6 document only
+    ///     needs its version stamped.
+    /// </summary>
+    public static ValueTask AddCamerasAndPoeV7(IServiceProvider serviceProvider, Dictionary<object, object> obj) {
+        obj["version"] = 7;
 
         return ValueTask.CompletedTask;
     }

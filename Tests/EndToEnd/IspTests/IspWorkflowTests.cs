@@ -46,7 +46,7 @@ public class IspWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
         Assert.Contains("isp01", output);
 
         Assert.Equal("""
-                     version: 6
+                     version: 7
                      resources:
                      - kind: Isp
                        plan: Fibre-900

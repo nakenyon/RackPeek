@@ -1,0 +1,16 @@
+version: 7
+resources:
+  - kind: Camera
+    name: cam-driveway
+    tags:
+      - security
+    model: Reolink RLC-810A
+    resolution: 4K
+    ips:
+      - 192.168.30.21
+    macs:
+      - ec:71:db:12:34:56
+    ports:
+      - type: rj45
+        speed: 0.1
+        count: 1

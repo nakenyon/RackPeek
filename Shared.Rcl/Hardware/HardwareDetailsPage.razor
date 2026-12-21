@@ -12,6 +12,7 @@
 @using RackPeek.Domain.Resources.OtherHardware
 @using RackPeek.Domain.Resources.UpsUnits
 @using RackPeek.Domain.Resources.Isps
+@using RackPeek.Domain.Resources.Cameras
 @using Shared.Rcl.AccessPoints
 @using Shared.Rcl.Connections
 @using Shared.Rcl.Desktops
@@ -22,6 +23,7 @@
 @using Shared.Rcl.Switches
 @using Shared.Rcl.Ups
 @using Shared.Rcl.Isp
+@using Shared.Rcl.Cameras
 @using Shared.Rcl.OtherHardware
 @using Router = RackPeek.Domain.Resources.Routers.Router
 
@@ -88,6 +90,10 @@
             else if (_hardware is Isp isp)
             {
                 <IspCardComponent Isp="isp" OnDeleted="DeleteCallback"/>
+            }
+            else if (_hardware is Camera camera)
+            {
+                <CameraCardComponent Camera="camera" OnDeleted="DeleteCallback"/>
             }
             else if (_hardware is Other other)
             {

@@ -114,7 +114,7 @@ public class IpWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHelp
         (_, var yaml) = await ExecuteAsync("systems", "ip", "add", "sys01", "fd00::5");
 
         yaml = yaml.Replace("\r", "");
-        Assert.StartsWith("version: 6", yaml);
+        Assert.StartsWith("version: 7", yaml);
         Assert.Contains("ips:\n  - 10.0.20.10\n  - fd00::5\n", yaml);
         Assert.DoesNotContain("\n  ip: 10.0.20.10", yaml);
         Assert.Contains("network:\n    ip: 10.0.20.10", yaml);

@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.Json;
 using Json.Schema;
+using RackPeek.Domain.Persistence.Yaml;
 using YamlDotNet.RepresentationModel;
 
 namespace Tests.Discovery;
@@ -22,7 +23,8 @@ public static class Fixture {
     ///     Asserts a discovery document satisfies the published RackPeek schema, so the
     ///     collectors cannot drift away from the contract the rest of the world imports.
     /// </summary>
-    public static void AssertConformsToSchema(string yaml, int version = 6) {
+    public static void AssertConformsToSchema(string yaml, int? schemaVersion = null) {
+        var version = schemaVersion ?? RackPeekConfigMigrationDeserializer.ListOfMigrations.Count;
         JsonSchema schema = _schemas.GetOrAdd(version, v => new Lazy<JsonSchema>(() =>
             JsonSchema.FromText(
                 File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "schemas", $"schema.v{v}.json"))),

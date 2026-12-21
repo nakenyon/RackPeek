@@ -63,7 +63,7 @@ public class DiscoveryMergeTests {
                                                              """);
 
         Assert.Equal(["nas01"], response.Added);
-        Assert.StartsWith("version: 6", api.StoredYaml);
+        Assert.StartsWith("version: 7", api.StoredYaml);
     }
 
     [Fact]

@@ -230,6 +230,34 @@
     - [tag](/docs/cli-commands#rpk-isp-tag) - Manage tags on an ISP
       - [add](/docs/cli-commands#rpk-isp-tag-add) - Add a tag to an ISP
       - [remove](/docs/cli-commands#rpk-isp-tag-remove) - Remove a tag from an ISP
+  - [cameras](/docs/cli-commands#rpk-cameras) - Manage cameras
+    - [summary](/docs/cli-commands#rpk-cameras-summary) - Show a hardware report for all cameras
+    - [add](/docs/cli-commands#rpk-cameras-add) - Add a new camera
+    - [list](/docs/cli-commands#rpk-cameras-list) - List all cameras
+    - [get](/docs/cli-commands#rpk-cameras-get) - Retrieve a camera by name
+    - [describe](/docs/cli-commands#rpk-cameras-describe) - Show detailed information about a camera
+    - [set](/docs/cli-commands#rpk-cameras-set) - Update properties of a camera
+    - [del](/docs/cli-commands#rpk-cameras-del) - Delete a camera
+    - [rename](/docs/cli-commands#rpk-cameras-rename) - Rename a camera to a new name
+    - [clone](/docs/cli-commands#rpk-cameras-clone) - Copy a camera under a new name
+    - [port](/docs/cli-commands#rpk-cameras-port) - Manage ports on a camera
+      - [add](/docs/cli-commands#rpk-cameras-port-add) - Add a port to a camera
+      - [set](/docs/cli-commands#rpk-cameras-port-set) - Update a camera port
+      - [del](/docs/cli-commands#rpk-cameras-port-del) - Remove a port from a camera
+    - [label](/docs/cli-commands#rpk-cameras-label) - Manage labels on a camera
+      - [add](/docs/cli-commands#rpk-cameras-label-add) - Add a label to a camera
+      - [remove](/docs/cli-commands#rpk-cameras-label-remove) - Remove a label from a camera
+    - [ip](/docs/cli-commands#rpk-cameras-ip) - Manage IPv4/IPv6 addresses on a camera. The first address is the primary
+      - [list](/docs/cli-commands#rpk-cameras-ip-list) - List the IP addresses, primary first
+      - [add](/docs/cli-commands#rpk-cameras-ip-add) - Add an IP address to a camera
+      - [remove](/docs/cli-commands#rpk-cameras-ip-remove) - Remove an IP address from a camera
+    - [mac](/docs/cli-commands#rpk-cameras-mac) - Manage MAC addresses
+      - [list](/docs/cli-commands#rpk-cameras-mac-list) - List the MAC addresses
+      - [add](/docs/cli-commands#rpk-cameras-mac-add) - Add a MAC address
+      - [remove](/docs/cli-commands#rpk-cameras-mac-remove) - Remove a MAC address
+    - [tag](/docs/cli-commands#rpk-cameras-tag) - Manage tags on a camera
+      - [add](/docs/cli-commands#rpk-cameras-tag-add) - Add a tag to a camera
+      - [remove](/docs/cli-commands#rpk-cameras-tag-remove) - Remove a tag from a camera
   - [other](/docs/cli-commands#rpk-other) - Manage other hardware that doesn't fit an existing category
     - [summary](/docs/cli-commands#rpk-other-summary) - Show a hardware report for all other hardware
     - [add](/docs/cli-commands#rpk-other-add) - Add new other hardware

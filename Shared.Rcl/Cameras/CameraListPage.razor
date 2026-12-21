@@ -1,0 +1,32 @@
+﻿@page "/cameras/list"
+@using RackPeek.Domain.Resources.Cameras
+@inject NavigationManager Nav
+
+<ResourcesListComponent TResource="Camera"
+                        Title="Cameras"
+                        TestId="camera"
+                        OnCreated="NavigateToNewResource">
+
+    <ItemTemplate Context="camera">
+        <CameraCardComponent Camera="camera"
+                          OnDeleted="Reload"/>
+    </ItemTemplate>
+
+</ResourcesListComponent>
+
+@code {
+
+    [Inject] IGetAllResourcesByKindUseCase<Camera> GetAllUseCase { get; set; } = default!;
+
+    private Task NavigateToNewResource(string name)
+    {
+        Nav.NavigateTo($"resources/hardware/{Uri.EscapeDataString(name)}");
+        return Task.CompletedTask;
+    }
+
+    private async Task Reload(string _)
+    {
+        await GetAllUseCase.ExecuteAsync();
+    }
+
+}

@@ -26,6 +26,7 @@ COMMANDS:
     accesspoints    Manage access points (short name: ap)                      
     ups             Manage UPS units                                           
     isp             Manage ISPs                                                
+    cameras         Manage cameras                                             
     other           Manage other hardware that doesn't fit an existing category
     desktops        Manage desktop computers and their components              
     laptops         Manage Laptop computers and their components               
@@ -3807,6 +3808,464 @@ Remove a tag from an ISP
 
 USAGE:
     rpk isp tag remove <name> <tag> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <tag>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras`
+```
+DESCRIPTION:
+Manage cameras
+
+USAGE:
+    rpk cameras [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    summary                     Show a hardware report for all cameras          
+    add <name>                  Add a new camera                                
+    list                        List all cameras                                
+    get <name>                  Retrieve a camera by name                       
+    describe <name>             Show detailed information about a camera        
+    set <name>                  Update properties of a camera                   
+    del <name>                  Delete a camera                                 
+    rename <name> <new-name>    Rename a camera to a new name                   
+    clone <name> <new-name>     Copy a camera under a new name                  
+    port                        Manage ports on a camera                        
+    label                       Manage labels on a camera                       
+    ip                          Manage IPv4/IPv6 addresses on a camera. The     
+                                first address is the primary                    
+    mac                         Manage MAC addresses                            
+    tag                         Manage tags on a camera                         
+```
+
+## `rpk cameras summary`
+```
+DESCRIPTION:
+Show a hardware report for all cameras
+
+USAGE:
+    rpk cameras summary [OPTIONS]
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras add`
+```
+DESCRIPTION:
+Add a new camera
+
+USAGE:
+    rpk cameras add <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras list`
+```
+DESCRIPTION:
+List all cameras
+
+USAGE:
+    rpk cameras list [OPTIONS]
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras get`
+```
+DESCRIPTION:
+Retrieve a camera by name
+
+USAGE:
+    rpk cameras get <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras describe`
+```
+DESCRIPTION:
+Show detailed information about a camera
+
+USAGE:
+    rpk cameras describe <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras set`
+```
+DESCRIPTION:
+Update properties of a camera
+
+USAGE:
+    rpk cameras set <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help          Prints help information                         
+        --model         The camera model                                
+        --resolution    The camera resolution (e.g., 4MP, 2560x1440, 4K)
+```
+
+## `rpk cameras del`
+```
+DESCRIPTION:
+Delete a camera
+
+USAGE:
+    rpk cameras del <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras rename`
+```
+DESCRIPTION:
+Rename a camera to a new name
+
+USAGE:
+    rpk cameras rename <name> <new-name> [OPTIONS]
+
+ARGUMENTS:
+    <name>         
+    <new-name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras clone`
+```
+DESCRIPTION:
+Copy a camera under a new name
+
+USAGE:
+    rpk cameras clone <name> <new-name> [OPTIONS]
+
+ARGUMENTS:
+    <name>         
+    <new-name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras port`
+```
+DESCRIPTION:
+Manage ports on a camera
+
+USAGE:
+    rpk cameras port [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    add <name>    Add a port to a camera     
+    set <name>    Update a camera port       
+    del <name>    Remove a port from a camera
+```
+
+## `rpk cameras port add`
+```
+DESCRIPTION:
+Add a port to a camera
+
+USAGE:
+    rpk cameras port add <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help     Prints help information        
+        --type     The port type (e.g., rj45, usb)
+        --speed    The port speed (e.g., 0.1, 1)  
+        --count    Number of ports of this type   
+```
+
+## `rpk cameras port set`
+```
+DESCRIPTION:
+Update a camera port
+
+USAGE:
+    rpk cameras port set <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help             Prints help information        
+        --index <INDEX>    The index of the port to update
+        --type             The port type (e.g., rj45, usb)
+        --speed            The port speed (e.g., 0.1, 1)  
+        --count            Number of ports of this type   
+```
+
+## `rpk cameras port del`
+```
+DESCRIPTION:
+Remove a port from a camera
+
+USAGE:
+    rpk cameras port del <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help             Prints help information        
+        --index <INDEX>    The index of the port to remove
+```
+
+## `rpk cameras label`
+```
+DESCRIPTION:
+Manage labels on a camera
+
+USAGE:
+    rpk cameras label [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    add <name>       Add a label to a camera     
+    remove <name>    Remove a label from a camera
+```
+
+## `rpk cameras label add`
+```
+DESCRIPTION:
+Add a label to a camera
+
+USAGE:
+    rpk cameras label add <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help             Prints help information
+        --key <KEY>                               
+        --value <VALUE>                           
+```
+
+## `rpk cameras label remove`
+```
+DESCRIPTION:
+Remove a label from a camera
+
+USAGE:
+    rpk cameras label remove <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help         Prints help information
+        --key <KEY>                           
+```
+
+## `rpk cameras ip`
+```
+DESCRIPTION:
+Manage IPv4/IPv6 addresses on a camera. The first address is the primary
+
+USAGE:
+    rpk cameras ip [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>           List the IP addresses, primary first
+    add <name> <ip>       Add an IP address to a camera       
+    remove <name> <ip>    Remove an IP address from a camera  
+```
+
+## `rpk cameras ip list`
+```
+DESCRIPTION:
+List the IP addresses, primary first
+
+USAGE:
+    rpk cameras ip list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras ip add`
+```
+DESCRIPTION:
+Add an IP address to a camera
+
+USAGE:
+    rpk cameras ip add <name> <ip> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <ip>       
+
+OPTIONS:
+    -h, --help       Prints help information
+        --primary                           
+```
+
+## `rpk cameras ip remove`
+```
+DESCRIPTION:
+Remove an IP address from a camera
+
+USAGE:
+    rpk cameras ip remove <name> <ip> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <ip>       
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras mac`
+```
+DESCRIPTION:
+Manage MAC addresses
+
+USAGE:
+    rpk cameras mac [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list <name>            List the MAC addresses
+    add <name> <mac>       Add a MAC address     
+    remove <name> <mac>    Remove a MAC address  
+```
+
+## `rpk cameras mac list`
+```
+DESCRIPTION:
+List the MAC addresses
+
+USAGE:
+    rpk cameras mac list <name> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras mac add`
+```
+DESCRIPTION:
+Add a MAC address
+
+USAGE:
+    rpk cameras mac add <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras mac remove`
+```
+DESCRIPTION:
+Remove a MAC address
+
+USAGE:
+    rpk cameras mac remove <name> <mac> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <mac>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras tag`
+```
+DESCRIPTION:
+Manage tags on a camera
+
+USAGE:
+    rpk cameras tag [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    add <name> <tag>       Add a tag to a camera     
+    remove <name> <tag>    Remove a tag from a camera
+```
+
+## `rpk cameras tag add`
+```
+DESCRIPTION:
+Add a tag to a camera
+
+USAGE:
+    rpk cameras tag add <name> <tag> [OPTIONS]
+
+ARGUMENTS:
+    <name>     
+    <tag>      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk cameras tag remove`
+```
+DESCRIPTION:
+Remove a tag from a camera
+
+USAGE:
+    rpk cameras tag remove <name> <tag> [OPTIONS]
 
 ARGUMENTS:
     <name>     

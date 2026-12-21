@@ -1,0 +1,276 @@
+@using RackPeek.Domain.Resources.Cameras
+@using Shared.Rcl.Hardware
+@inject UpdateCameraUseCase UpdateUseCase
+@inject IGetResourceByNameUseCase<Camera> GetByNameUseCase
+@inject IDeleteResourceUseCase<Camera> DeleteUseCase
+@inject IRenameResourceUseCase<Camera> RenameUseCase
+@inject ICloneResourceUseCase<Camera> CloneUseCase
+@inject NavigationManager Nav
+
+<div class="border border-zinc-800 rounded p-4 bg-zinc-900"
+     data-testid=@($"camera-item-{Camera.Name.Replace(" ", "-")}")>
+
+    <div class="flex justify-between items-center mb-3">
+
+        <div class="text-zinc-100 hover:text-emerald-300">
+            <NavLink href="@($"resources/hardware/{Uri.EscapeDataString(Camera.Name)}")"
+                     class="block"
+                     data-testid=@($"camera-item-{Camera.Name.Replace(" ", "-")}-link")>
+                @Camera.Name
+            </NavLink>
+        </div>
+
+        <div class="flex gap-3 text-xs">
+            @if (!_isEditing)
+            {
+                <button data-testid="edit-camera-button"
+                        class="text-zinc-400 hover:text-zinc-200"
+                        @onclick="BeginEdit">
+                    Edit
+                </button>
+
+                <button data-testid="rename-camera-button"
+                        class="text-blue-400 hover:text-blue-300 transition"
+                        @onclick="OpenRename">
+                    Rename
+                </button>
+
+                <button data-testid="clone-camera-button"
+                        class="text-emerald-400 hover:text-emerald-300 transition"
+                        @onclick="OpenClone">
+                    Clone
+                </button>
+
+                <button data-testid="delete-camera-button"
+                        class="text-red-400 hover:text-red-300 transition"
+                        @onclick="ConfirmDelete">
+                    Delete
+                </button>
+            }
+            else
+            {
+                <button data-testid="save-camera-button"
+                        class="text-emerald-400 hover:text-emerald-300"
+                        @onclick="Save">
+                    Save
+                </button>
+
+                <button data-testid="cancel-camera-button"
+                        class="text-zinc-500 hover:text-zinc-300"
+                        @onclick="Cancel">
+                    Cancel
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+
+        <!-- Model -->
+        <div data-testid="camera-model-section">
+            <div class="text-zinc-400 mb-1">Model</div>
+
+            @if (_isEditing)
+            {
+                <input data-testid="camera-model-input"
+                       class="w-full px-3 py-2 rounded-md bg-zinc-800 text-zinc-100 border border-zinc-600"
+                       @bind="_edit.Model"/>
+            }
+            else if (!string.IsNullOrWhiteSpace(Camera.Model))
+            {
+                <div class="text-zinc-300"
+                     data-testid="camera-model-value">
+                    @Camera.Model
+                </div>
+            }
+        </div>
+
+        <!-- Resolution -->
+        <div data-testid="camera-resolution-section">
+            <div class="text-zinc-400 mb-1">Resolution</div>
+
+            @if (_isEditing)
+            {
+                <input data-testid="camera-resolution-input"
+                       class="w-full px-3 py-2 rounded-md bg-zinc-800 text-zinc-100 border border-zinc-600"
+                       @bind="_edit.Resolution"/>
+            }
+            else if (!string.IsNullOrWhiteSpace(Camera.Resolution))
+            {
+                <div class="text-zinc-300"
+                     data-testid="camera-resolution-value">
+                    @Camera.Resolution
+                </div>
+            }
+        </div>
+
+        <!-- Ports -->
+        <PortGroupEditor T="Camera"
+                         Resource="Camera"
+                         OnResourceChanged="r => Camera = r"
+                         TestIdPrefix="camera-ports"/>
+
+        <ResourceIpEditor Resource="Camera"
+                          TestIdPrefix="camera"/>
+
+        <ResourceMacEditor Resource="Camera"
+                           TestIdPrefix="camera"/>
+
+        <ResourceTagEditor Resource="Camera"
+                           TestIdPrefix="camera"/>
+
+        <ResourceLabelEditor Resource="Camera"
+                             TestIdPrefix="camera"/>
+
+
+        <div class="md:col-span-2"
+             data-testid="camera-notes-section">
+
+            <div class="text-zinc-400 mb-1">Notes</div>
+
+            @if (_isEditing)
+            {
+                <MarkdownEditor @bind-Value="_edit.Notes"
+                                ShowActionButtons="false"
+                                TestIdPrefix="camera-notes-editor"/>
+            }
+            else
+            {
+                <MarkdownViewer Value="@Camera.Notes"
+                                ShowEditButton="false"
+                                TestIdPrefix="camera-notes-viewer"/>
+            }
+        </div>
+    </div>
+</div>
+
+<ConfirmModal IsOpen="_confirmDeleteOpen"
+              IsOpenChanged="v => _confirmDeleteOpen = v"
+              Title="Delete Camera"
+              ConfirmText="Delete"
+              ConfirmClass="bg-red-600 hover:bg-red-500"
+              OnConfirm="DeleteCamera"
+              TestIdPrefix="Camera">
+    Are you sure you want to delete <strong>@Camera.Name</strong>?
+</ConfirmModal>
+
+<StringValueModal IsOpen="_renameOpen"
+                  IsOpenChanged="v => _renameOpen = v"
+                  Title="Rename Camera"
+                  Description="Enter a new name for this camera"
+                  Label="New camera name"
+                  Value="@Camera.Name"
+                  OnSubmit="HandleRenameSubmit"
+                  TestIdPrefix="camera-rename"/>
+
+<StringValueModal IsOpen="_cloneOpen"
+                  IsOpenChanged="v => _cloneOpen = v"
+                  Title="Clone resource"
+                  Description="Enter a name for the cloned resource"
+                  Label="New resource name"
+                  Value="@($"{Camera.Name}-copy")"
+                  OnSubmit="HandleCloneSubmit"
+                  TestIdPrefix="camera-clone"/>
+
+@code {
+    [Parameter] [EditorRequired] public Camera Camera { get; set; } = default!;
+
+    [Parameter] public EventCallback<string> OnDeleted { get; set; }
+
+    bool _isEditing;
+    bool _confirmDeleteOpen;
+
+    CameraEditModel _edit = new();
+
+    void BeginEdit()
+    {
+        _edit = CameraEditModel.From(Camera);
+        _isEditing = true;
+    }
+
+    async Task Save()
+    {
+        _isEditing = false;
+
+        await UpdateUseCase.ExecuteAsync(
+            Camera.Name,
+            _edit.Model,
+            _edit.Resolution,
+            _edit.Notes);
+
+        Camera = await GetByNameUseCase.ExecuteAsync(Camera.Name);
+    }
+
+    void Cancel()
+    {
+        _isEditing = false;
+    }
+
+    void ConfirmDelete()
+    {
+        _confirmDeleteOpen = true;
+    }
+
+    async Task DeleteCamera()
+    {
+        _confirmDeleteOpen = false;
+
+        await DeleteUseCase.ExecuteAsync(Camera.Name);
+
+        if (OnDeleted.HasDelegate)
+            await OnDeleted.InvokeAsync(Camera.Name);
+    }
+
+    public class CameraEditModel
+    {
+        public string? Model { get; set; }
+        public string? Resolution { get; set; }
+        public string? Notes { get; set; }
+
+        public static CameraEditModel From(Camera camera)
+        {
+            return new CameraEditModel
+            {
+                Model = camera.Model,
+                Resolution = camera.Resolution,
+                Notes = camera.Notes
+            };
+        }
+    }
+
+}
+
+@code
+{
+    bool _renameOpen;
+
+    void OpenRename()
+    {
+        _renameOpen = true;
+    }
+
+    async Task HandleRenameSubmit(string newName)
+    {
+        await RenameUseCase.ExecuteAsync(Camera.Name, newName);
+        Nav.NavigateTo($"resources/hardware/{Uri.EscapeDataString(newName)}");
+    }
+
+}
+
+@code
+{
+    bool _cloneOpen;
+
+    void OpenClone()
+    {
+        _cloneOpen = true;
+    }
+
+    async Task HandleCloneSubmit(string newName)
+    {
+        await CloneUseCase.ExecuteAsync(Camera.Name, newName);
+
+        Nav.NavigateTo($"resources/hardware/{Uri.EscapeDataString(newName)}");
+    }
+
+}

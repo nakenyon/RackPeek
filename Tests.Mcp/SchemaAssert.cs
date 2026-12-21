@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.Json;
 using Json.Schema;
+using RackPeek.Domain.Persistence.Yaml;
 using YamlDotNet.RepresentationModel;
 
 namespace Tests.Mcp;
@@ -16,7 +17,8 @@ public static class SchemaAssert {
     // schema from two test classes at once races. Load each one exactly once.
     private static readonly ConcurrentDictionary<int, Lazy<JsonSchema>> _schemas = new();
 
-    public static void ConformsToSchema(string yaml, int version = 6) {
+    public static void ConformsToSchema(string yaml, int? schemaVersion = null) {
+        var version = schemaVersion ?? RackPeekConfigMigrationDeserializer.ListOfMigrations.Count;
         JsonSchema schema = _schemas.GetOrAdd(version, v => new Lazy<JsonSchema>(() =>
                 JsonSchema.FromText(
                     File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "schemas", $"schema.v{v}.json"))),
