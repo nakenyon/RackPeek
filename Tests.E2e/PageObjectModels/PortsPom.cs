@@ -133,8 +133,27 @@ public class PortsPom(IPage page) {
 
     public ILocator PortCountInput(string prefix)
         => page.GetByTestId($"{prefix}-port-group-port-modal-count-input");
+    public ILocator PortPoeSelect(string prefix)
+        => page.GetByTestId($"{prefix}-port-group-port-modal-poe-input");
+
     public ILocator PortSubmit(string prefix)
         => page.GetByTestId($"{prefix}-port-group-port-modal-submit");
+
+    public ILocator PoeBadge(string prefix, int groupIndex)
+        => page.GetByTestId($"{prefix}-port-group-poe-{groupIndex}");
+
+    public ILocator PoeMarker(string prefix, int groupIndex, int portIndex)
+        => page.GetByTestId($"{prefix}-port-group-visualizer-{groupIndex}-port-{portIndex}-poe");
+
+    public async Task SetPortGroupPoeAsync(string prefix, int groupIndex, string poeLabel) {
+        await EditPortGroupButton(prefix, groupIndex).ClickAsync();
+        await Assertions.Expect(PortModal(prefix)).ToBeVisibleAsync();
+
+        await PortPoeSelect(prefix).SelectOptionAsync(new SelectOptionValue { Label = poeLabel });
+
+        await PortSubmit(prefix).ClickAsync();
+        await Assertions.Expect(PortModal(prefix)).ToHaveCountAsync(0);
+    }
 
     public ILocator PortCancel(string prefix)
         => page.GetByTestId($"{prefix}-port-group-port-modal-cancel");

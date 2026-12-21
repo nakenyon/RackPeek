@@ -8,6 +8,12 @@ public class Connection {
     public string? Label { get; set; }
 
     public string? Notes { get; set; }
+
+    /// <summary>
+    ///     Which end supplies Power over Ethernet across this cable: <c>a</c> or <c>b</c>.
+    ///     Absent means the cable carries data only, even between PoE-capable ports.
+    /// </summary>
+    public string? PoeFrom { get; set; }
 }
 
 public class PortReference {

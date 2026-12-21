@@ -82,6 +82,27 @@
                                      @bind-Value="_model.Count"/>
                     </div>
 
+                    @if (string.Equals(_model.Type, "rj45", StringComparison.OrdinalIgnoreCase))
+                    {
+                        <!-- PoE -->
+                        <div data-testid="@($"{BaseTestId}-poe-field")">
+                            <label class="block text-zinc-400 mb-1">
+                                PoE it can supply
+                            </label>
+
+                            <InputSelect class="w-full bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-zinc-100"
+                                         data-testid="@($"{BaseTestId}-poe-input")"
+                                         @bind-Value="_model.Poe">
+                                <option value="">None</option>
+
+                                @foreach (var poeClass in PoeClass.All)
+                                {
+                                    <option value="@poeClass">@PoeClass.Display(poeClass)</option>
+                                }
+                            </InputSelect>
+                        </div>
+                    }
+
                 </div>
 
                 <!-- Actions -->
@@ -155,7 +176,8 @@
                 {
                     Type = Value.Type,
                     Speed = Value.Speed,
-                    Count = Value.Count
+                    Count = Value.Count,
+                    Poe = Value.Poe ?? string.Empty
                 };
         }
     }
@@ -166,7 +188,10 @@
         {
             Type = _model.Type,
             Speed = _model.Speed,
-            Count = _model.Count
+            Count = _model.Count,
+            Poe = string.Equals(_model.Type, "rj45", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(_model.Poe)
+                ? _model.Poe
+                : null
         };
 
         await OnSubmit.InvokeAsync(port);
@@ -200,6 +225,8 @@
         [Range(0, 400)] public double? Speed { get; set; }
 
         [Range(1, 256)] public int? Count { get; set; }
+
+        public string Poe { get; set; } = string.Empty;
     }
 
 }

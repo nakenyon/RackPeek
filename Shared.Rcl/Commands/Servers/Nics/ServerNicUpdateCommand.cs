@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Servers;
 using RackPeek.Domain.UseCases.Ports;
@@ -14,6 +15,10 @@ public class ServerNicUpdateSettings : ServerNameSettings {
     [CommandOption("--speed <SPEED>")] public double Speed { get; set; }
 
     [CommandOption("--ports <PORTS>")] public int Ports { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class ServerNicUpdateCommand(IServiceProvider serviceProvider)
@@ -30,7 +35,7 @@ public class ServerNicUpdateCommand(IServiceProvider serviceProvider)
             settings.Index,
             settings.Type,
             settings.Speed,
-            settings.Ports);
+            settings.Ports, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]NIC {settings.Index} updated on '{settings.Name}'.[/]");
         return 0;

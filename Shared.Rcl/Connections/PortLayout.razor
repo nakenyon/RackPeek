@@ -52,6 +52,11 @@ else
                         </span>
                         <span> - </span>
                         <span>@otherName</span>
+                        @if (conn!.PoeFrom != null)
+                        {
+                            <span class="text-amber-300"
+                                  title="@(PoeLinks.SourceOf(conn)!.Matches(port) ? "Supplying PoE" : "Powered over this cable")">⚡</span>
+                        }
                     </div>
 
                         @if (otherGroup != null)

@@ -59,7 +59,7 @@
                             @for (var i = 0; i < _resourceA.Ports.Count; i++)
                             {
                                 var g = _resourceA.Ports[i];
-                                <option value="@i">@g.Type — @g.Speed Gbps (@g.Count)</option>
+                                <option value="@i">@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
                             }
 
                         </select>
@@ -121,7 +121,7 @@
                             @for (var i = 0; i < _resourceB.Ports.Count; i++)
                             {
                                 var g = _resourceB.Ports[i];
-                                <option value="@i">@g.Type — @g.Speed Gbps (@g.Count)</option>
+                                <option value="@i">@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
                             }
 
                         </select>
@@ -166,6 +166,31 @@
                        maxlength="80"
                        @bind="_label"/>
             </div>
+
+            @if (CanCarryPoe)
+            {
+                <div class="mt-4 space-y-2 text-sm" data-testid="@($"{BaseTestId}-poe-section")">
+                    <label class="flex items-center gap-2 text-zinc-300">
+                        <input type="checkbox"
+                               data-testid="@($"{BaseTestId}-poe")"
+                               @bind="_poe"/>
+                        <span class="text-amber-300">⚡</span> Delivers PoE
+                    </label>
+
+                    @if (_poe && BothEndsCanSupply)
+                    {
+                        <div class="flex items-center gap-2 pl-6 text-zinc-400">
+                            <span>Power comes from</span>
+                            <select class="bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-zinc-100"
+                                    data-testid="@($"{BaseTestId}-poe-from")"
+                                    @bind="_poeFrom">
+                                <option value="@PoeLinks.EndA">Side A (@_portA.Resource)</option>
+                                <option value="@PoeLinks.EndB">Side B (@_portB.Resource)</option>
+                            </select>
+                        </div>
+                    }
+                </div>
+            }
 
             <div class="flex justify-end gap-2 mt-6">
 
@@ -224,6 +249,21 @@
     int? _portBIndex;
 
     string _label = string.Empty;
+
+    bool _poe;
+    string _poeFrom = PoeLinks.EndA;
+
+    bool CanCarryPoe =>
+        _groupA != null && _groupB != null && (_groupA.Poe != null || _groupB.Poe != null);
+
+    bool BothEndsCanSupply => _groupA?.Poe != null && _groupB?.Poe != null;
+
+    string? PoeSource =>
+        !_poe || !CanCarryPoe
+            ? null
+            : BothEndsCanSupply
+                ? _poeFrom
+                : _groupA!.Poe != null ? PoeLinks.EndA : PoeLinks.EndB;
 
 
     int? _resourceAIndex
@@ -409,6 +449,8 @@
         SeedSinglePortA(conn.A);
         SeedSinglePortB(conn.B);
         _label = conn.Label ?? string.Empty;
+        _poe = conn.PoeFrom != null;
+        _poeFrom = conn.PoeFrom ?? PoeLinks.EndA;
     }
 
     async Task HandleSubmit()
@@ -431,7 +473,9 @@
 
         var trimmedLabel = string.IsNullOrWhiteSpace(_label) ? null : _label.Trim();
 
-        await AddConnectionUseCase.ExecuteAsync(a, b, trimmedLabel);
+        var poeSource = PoeSource;
+
+        await AddConnectionUseCase.ExecuteAsync(a, b, trimmedLabel, poe: poeSource != null, poeFrom: poeSource);
 
         await Cancel();
     }
@@ -440,6 +484,8 @@
     async Task Cancel()
     {
         _label = string.Empty;
+        _poe = false;
+        _poeFrom = PoeLinks.EndA;
         await IsOpenChanged.InvokeAsync(false);
     }
 

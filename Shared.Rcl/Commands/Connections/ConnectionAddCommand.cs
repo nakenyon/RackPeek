@@ -38,6 +38,14 @@ public class ConnectionAddSettings : CommandSettings {
     [CommandOption("--notes")]
     [Description("Optional notes for the connection.")]
     public string? Notes { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The cable delivers PoE, from whichever end is on a PoE-capable port group.")]
+    public bool Poe { get; set; }
+
+    [CommandOption("--poe-from <END>")]
+    [Description("The end that supplies PoE (a or b). Needed when both ends are PoE-capable.")]
+    public string? PoeFrom { get; set; }
 }
 
 public class ConnectionAddCommand(
@@ -68,14 +76,17 @@ public class ConnectionAddCommand(
             a,
             b,
             settings.Label,
-            settings.Notes
+            settings.Notes,
+            settings.Poe,
+            settings.PoeFrom
         );
 
         AnsiConsole.MarkupLine(
             $"[green]Connection created:[/] " +
             $"{settings.AResource}:{settings.AGroup}:{settings.AIndex} " +
             $"<-> " +
-            $"{settings.BResource}:{settings.BGroup}:{settings.BIndex}"
+            $"{settings.BResource}:{settings.BGroup}:{settings.BIndex}" +
+            (settings.Poe || !string.IsNullOrWhiteSpace(settings.PoeFrom) ? " (PoE)" : string.Empty)
         );
 
         return 0;

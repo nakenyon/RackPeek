@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Firewalls;
 using RackPeek.Domain.UseCases.Ports;
@@ -10,6 +11,10 @@ public class FirewallPortAddSettings : FirewallNameSettings {
     [CommandOption("--type")] public string? Type { get; set; }
     [CommandOption("--speed")] public double? Speed { get; set; }
     [CommandOption("--count")] public int? Count { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class FirewallPortAddCommand(IServiceProvider sp)
@@ -18,7 +23,7 @@ public class FirewallPortAddCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IAddPortUseCase<Firewall> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<Firewall>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]Port added to firewall '{settings.Name}'.[/]");
         return 0;

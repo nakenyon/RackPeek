@@ -23,4 +23,8 @@ public class LaptopNicSetSettings : CommandSettings {
     [CommandOption("--ports")]
     [Description("The number of ports.")]
     public int? Ports { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }

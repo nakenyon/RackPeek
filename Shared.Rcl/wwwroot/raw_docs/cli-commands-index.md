@@ -406,3 +406,5 @@
   - [connections](/docs/cli-commands#rpk-connections) - Manage physical or logical port connections
     - [add](/docs/cli-commands#rpk-connections-add) - Create a connection between two ports
     - [remove](/docs/cli-commands#rpk-connections-remove) - Remove the connection from a specific port
+  - [poe](/docs/cli-commands#rpk-poe) - Show which cables deliver Power over Ethernet
+    - [list](/docs/cli-commands#rpk-poe-list) - List PoE links: what supplies power to what, optionally for one resource

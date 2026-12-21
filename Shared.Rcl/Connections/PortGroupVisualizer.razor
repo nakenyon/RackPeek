@@ -51,6 +51,14 @@
                     @(index + 1)
                 </div>
 
+                @if (conn?.PoeFrom != null)
+                {
+                    <div class="text-[8px] leading-none text-amber-300"
+                         data-testid="@($"{BaseTestId}-port-{index}-poe")">
+                        ⚡
+                    </div>
+                }
+
             </button>
         }
 
@@ -104,7 +112,14 @@
                 ? conn.B
                 : conn.A;
 
-        return $"{other.Resource} (port {other.PortIndex + 1})";
+        var label = $"{other.Resource} (port {other.PortIndex + 1})";
+
+        if (PoeLinks.SourceOf(conn) is not { } source)
+            return label;
+
+        return source.Matches(port)
+            ? $"{label} · supplying PoE"
+            : $"{label} · powered by this cable";
     }
 
 }

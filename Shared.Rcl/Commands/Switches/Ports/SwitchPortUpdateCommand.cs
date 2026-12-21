@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Switches;
 using RackPeek.Domain.UseCases.Ports;
@@ -14,6 +15,10 @@ public class SwitchPortUpdateSettings : SwitchNameSettings {
     [CommandOption("--speed")] public double? Speed { get; set; }
 
     [CommandOption("--count")] public int? Count { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class SwitchPortUpdateCommand(IServiceProvider sp)
@@ -22,7 +27,7 @@ public class SwitchPortUpdateCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<Switch> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<Switch>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]Port {settings.Index} updated on switch '{settings.Name}'.[/]");
         return 0;

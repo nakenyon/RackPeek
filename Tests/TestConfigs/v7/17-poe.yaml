@@ -1,0 +1,54 @@
+version: 7
+resources:
+  - kind: Switch
+    name: sw-poe
+    ports:
+      - type: rj45
+        speed: 1
+        count: 8
+        poe: poe+
+      - type: sfp+
+        speed: 10
+        count: 2
+  - kind: AccessPoint
+    name: ap-hall
+    ports:
+      - type: rj45
+        speed: 1
+        count: 1
+  - kind: Other
+    name: injector-cam
+    model: TP-Link TL-POE160S
+    ports:
+      - type: rj45
+        speed: 1
+        count: 1
+      - type: rj45
+        speed: 1
+        count: 1
+        poe: poe++
+  - kind: Camera
+    name: cam-garden
+    ports:
+      - type: rj45
+        speed: 0.1
+        count: 1
+connections:
+  - a:
+      resource: sw-poe
+      portGroup: 0
+      portIndex: 0
+    b:
+      resource: ap-hall
+      portGroup: 0
+      portIndex: 0
+    poeFrom: a
+  - a:
+      resource: cam-garden
+      portGroup: 0
+      portIndex: 0
+    b:
+      resource: injector-cam
+      portGroup: 1
+      portIndex: 0
+    poeFrom: b

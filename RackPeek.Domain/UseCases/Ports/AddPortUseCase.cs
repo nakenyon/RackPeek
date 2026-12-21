@@ -12,7 +12,8 @@ public interface IAddPortUseCase<T> : IResourceUseCase<T>
         string name,
         string? type,
         double? speed,
-        int? ports);
+        int? ports,
+        string? poe = null);
 }
 
 public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase<T> where T : Resource {
@@ -20,7 +21,8 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
         string name,
         string? type,
         double? speed,
-        int? ports) {
+        int? ports,
+        string? poe = null) {
         // ToDo pass in properties as inputs, construct the entity in the usecase, ensure optional inputs are nullable
         // ToDo validate / normalize all inputs
 
@@ -29,6 +31,9 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
 
         var nicType = Normalize.NicType(type ?? string.Empty);
         ThrowIfInvalid.NicType(nicType);
+
+        var poeClass = poe == null ? null : PoeClass.Parse(poe);
+        PoeClass.ThrowIfNotSupportedOn(poeClass, nicType);
 
         T resource = await repository.GetByNameAsync<T>(name)
                      ?? throw new NotFoundException($"Resource '{name}' not found.");
@@ -39,7 +44,8 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
         pr.Ports.Add(new Port {
             Type = nicType,
             Speed = speed,
-            Count = ports
+            Count = ports,
+            Poe = poeClass
         });
         await repository.UpdateAsync(resource);
     }

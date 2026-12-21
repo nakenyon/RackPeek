@@ -27,6 +27,10 @@ public class DesktopNicSetSettings : CommandSettings {
     [CommandOption("--ports")]
     [Description("The number of ports.")]
     public int? Ports { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class DesktopNicSetCommand(IServiceProvider provider)
@@ -38,7 +42,7 @@ public class DesktopNicSetCommand(IServiceProvider provider)
         using IServiceScope scope = provider.CreateScope();
         IUpdatePortUseCase<Desktop> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<Desktop>>();
 
-        await useCase.ExecuteAsync(settings.DesktopName, settings.Index, settings.Type, settings.Speed, settings.Ports);
+        await useCase.ExecuteAsync(settings.DesktopName, settings.Index, settings.Type, settings.Speed, settings.Ports, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]NIC #{settings.Index} updated on desktop '{settings.DesktopName}'.[/]");
         return 0;

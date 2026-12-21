@@ -19,6 +19,10 @@ public class CameraPortAddSettings : CameraNameSettings {
     [CommandOption("--count")]
     [Description("Number of ports of this type.")]
     public int? Count { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class CameraPortAddCommand(IServiceProvider sp)
@@ -27,7 +31,7 @@ public class CameraPortAddCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IAddPortUseCase<CameraUnit> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<CameraUnit>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]Port added to Camera '{settings.Name}'.[/]");
         return 0;

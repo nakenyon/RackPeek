@@ -23,6 +23,9 @@ public class ConnectionModalPom(IPage page, string baseTestId) {
     public ILocator PortBSelect => page.GetByTestId(Id("port-b"));
 
     public ILocator LabelInput => page.GetByTestId(Id("label"));
+    public ILocator PoeSection => page.GetByTestId(Id("poe-section"));
+    public ILocator PoeCheckbox => page.GetByTestId(Id("poe"));
+    public ILocator PoeFromSelect => page.GetByTestId(Id("poe-from"));
     public ILocator SubmitButton => page.GetByTestId(Id("submit"));
     public ILocator CancelButton => page.GetByTestId(Id("cancel"));
 
@@ -51,7 +54,8 @@ public class ConnectionModalPom(IPage page, string baseTestId) {
         string resourceB,
         string groupB,
         string portB,
-        string? label = null) {
+        string? label = null,
+        bool deliversPoe = false) {
         await ResourceASelect.SelectOptionAsync(new SelectOptionValue { Label = resourceA });
         await GroupASelect.SelectOptionAsync(new SelectOptionValue { Label = groupA });
         await PortASelect.SelectOptionAsync(new SelectOptionValue { Label = portA });
@@ -63,6 +67,9 @@ public class ConnectionModalPom(IPage page, string baseTestId) {
         if (label is not null)
             await LabelInput.FillAsync(label);
 
+        if (deliversPoe)
+            await PoeCheckbox.CheckAsync();
+
         await SubmitButton.ClickAsync();
     }
 
@@ -73,8 +80,8 @@ public class ConnectionModalPom(IPage page, string baseTestId) {
     // Option label formats, as rendered by PortConnectionModal
     // -------------------------------------------------
 
-    public static string GroupLabel(string type, string speed, int count)
-        => $"{type} — {speed} Gbps ({count})";
+    public static string GroupLabel(string type, string speed, int count, string? poeLabel = null)
+        => $"{type} — {speed} Gbps ({count})" + (poeLabel is null ? "" : $" · {poeLabel}");
 
     public static string PortLabel(int oneBasedIndex)
         => $"Port {oneBasedIndex}";

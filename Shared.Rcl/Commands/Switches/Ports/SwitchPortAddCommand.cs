@@ -19,6 +19,10 @@ public class SwitchPortAddSettings : SwitchNameSettings {
     [CommandOption("--count")]
     [Description("Number of ports of this type.")]
     public int? Count { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class SwitchPortAddCommand(IServiceProvider sp)
@@ -27,7 +31,7 @@ public class SwitchPortAddCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IAddPortUseCase<Switch> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<Switch>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]Port added to switch '{settings.Name}'.[/]");
         return 0;

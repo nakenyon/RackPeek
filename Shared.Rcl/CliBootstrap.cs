@@ -71,6 +71,7 @@ using Shared.Rcl.Commands.Tags;
 using Shared.Rcl.Commands.Ups;
 using Shared.Rcl.Commands.Isp;
 using Shared.Rcl.Commands.Cameras;
+using Shared.Rcl.Commands.Poe;
 using Shared.Rcl.Commands.Ups.Labels;
 using Shared.Rcl.Commands.Isp.Labels;
 using Shared.Rcl.Commands.Ups.Ports;
@@ -1220,6 +1221,13 @@ public static class CliBootstrap {
 
                 connections.AddCommand<ConnectionRemoveCommand>("remove")
                     .WithDescription("Remove the connection from a specific port.");
+            });
+
+            config.AddBranch("poe", poe => {
+                poe.SetDescription("Show which cables deliver Power over Ethernet.");
+
+                poe.AddCommand<PoeListCommand>("list")
+                    .WithDescription("List PoE links: what supplies power to what, optionally for one resource.");
             });
         });
     }

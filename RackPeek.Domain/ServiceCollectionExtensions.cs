@@ -119,6 +119,7 @@ public static class ServiceCollectionExtensions {
         services.AddScoped<IAddConnectionUseCase, AddConnectionUseCase>();
         services.AddScoped<IGetConnectionForPortUseCase, GetConnectionForPortUseCase>();
         services.AddScoped<IGetConnectionsForResourceUseCase, GetConnectionsForResourceUseCase>();
+        services.AddScoped<IGetPoeLinksUseCase, GetPoeLinksUseCase>();
         services.AddScoped<IRemoveConnectionUseCase, RemoveConnectionUseCase>();
 
 

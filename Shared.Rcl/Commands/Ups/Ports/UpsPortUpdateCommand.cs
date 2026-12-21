@@ -23,6 +23,10 @@ public class UpsPortUpdateSettings : UpsNameSettings {
     [CommandOption("--count")]
     [Description("Number of ports of this type.")]
     public int? Count { get; set; }
+
+    [CommandOption("--poe")]
+    [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
+    public string? Poe { get; set; }
 }
 
 public class UpsPortUpdateCommand(IServiceProvider sp)
@@ -31,7 +35,7 @@ public class UpsPortUpdateCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<UpsUnit> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<UpsUnit>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe);
 
         AnsiConsole.MarkupLine($"[green]Port #{settings.Index} updated on UPS '{settings.Name}'.[/]");
         return 0;

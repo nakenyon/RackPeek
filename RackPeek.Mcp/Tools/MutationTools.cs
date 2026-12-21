@@ -125,12 +125,15 @@ public sealed class MutationTools(IResourceCollection repo, IServiceProvider ser
         [Description("Second endpoint's port group index.")] int portGroupB,
         [Description("Second endpoint's port index within the group.")] int portIndexB,
         [Description("Optional label, e.g. 'uplink'.")] string? label = null,
-        [Description("Optional notes.")] string? notes = null) {
+        [Description("Optional notes.")] string? notes = null,
+        [Description("Optional: which end supplies Power over Ethernet over this cable, 'a' or 'b'. " +
+                     "That end's port group must have a 'poe' class. Omit for a data-only cable.")]
+        string? poeFrom = null) {
         return ToolErrors.RunAsync(async () => {
             var a = new PortReference { Resource = resourceA, PortGroup = portGroupA, PortIndex = portIndexA };
             var b = new PortReference { Resource = resourceB, PortGroup = portGroupB, PortIndex = portIndexB };
 
-            await services.GetRequiredService<IAddConnectionUseCase>().ExecuteAsync(a, b, label, notes);
+            await services.GetRequiredService<IAddConnectionUseCase>().ExecuteAsync(a, b, label, notes, poeFrom: poeFrom);
 
             return $"Connected {ConnectionMerger.Describe(new Connection { A = a, B = b, Label = label })}.";
         });

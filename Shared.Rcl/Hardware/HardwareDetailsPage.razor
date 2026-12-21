@@ -12,6 +12,7 @@
 @using RackPeek.Domain.Resources.OtherHardware
 @using RackPeek.Domain.Resources.UpsUnits
 @using RackPeek.Domain.Resources.Isps
+@using RackPeek.Domain.Resources.SubResources
 @using RackPeek.Domain.Resources.Cameras
 @using Shared.Rcl.AccessPoints
 @using Shared.Rcl.Connections
@@ -108,6 +109,8 @@
         }
 
 
+        <PoeSummaryComponent Resource="_hardware"/>
+
         @* ================= Dependency Tree ================= *@
         <section class="mt-6 space-y-3" data-testid="runs-here-section">
             <h2 class="text-xs text-zinc-500 uppercase tracking-wider">Runs on @HardwareName</h2>
@@ -150,6 +153,10 @@
 
                         <div class="text-xs text-zinc-500">
                             @portGroup.Type — @portGroup.Speed Gbps (@portGroup.Count ports)
+                            @if (portGroup.Poe is { } poeClass)
+                            {
+                                <span class="text-amber-300">· ⚡ @PoeClass.Display(poeClass)</span>
+                            }
                         </div>
 
                         <PortLayout

@@ -38,6 +38,7 @@ COMMANDS:
     graph           Render inventory as graph diagrams                         
     tags            Discover tags across resources                             
     connections     Manage physical or logical port connections                
+    poe             Show which cables deliver Power over Ethernet              
 ```
 
 ## `rpk summary`
@@ -460,10 +461,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information
-        --type <TYPE>                             
-        --speed <SPEED>                           
-        --ports <PORTS>                           
+    -h, --help             Prints help information                              
+        --type <TYPE>                                                           
+        --speed <SPEED>                                                         
+        --ports <PORTS>                                                         
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk servers nic set`
@@ -478,11 +481,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information
-        --index <INDEX>                           
-        --type <TYPE>                             
-        --speed <SPEED>                           
-        --ports <PORTS>                           
+    -h, --help             Prints help information                              
+        --index <INDEX>                                                         
+        --type <TYPE>                                                           
+        --speed <SPEED>                                                         
+        --ports <PORTS>                                                         
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk servers nic del`
@@ -919,10 +924,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --type     The port type (e.g., rj45, sfp+) 
-        --speed    The port speed (e.g., 1, 2.5, 10)
-        --count    Number of ports of this type     
+    -h, --help     Prints help information                                      
+        --type     The port type (e.g., rj45, sfp+)                             
+        --speed    The port speed (e.g., 1, 2.5, 10)                            
+        --count    Number of ports of this type                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk switches port set`
@@ -937,11 +944,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information
-        --index <INDEX>                           
-        --type                                    
-        --speed                                   
-        --count                                   
+    -h, --help             Prints help information                              
+        --index <INDEX>                                                         
+        --type                                                                  
+        --speed                                                                 
+        --count                                                                 
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk switches port del`
@@ -1378,10 +1387,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information
-        --type                            
-        --speed                           
-        --count                           
+    -h, --help     Prints help information                                      
+        --type                                                                  
+        --speed                                                                 
+        --count                                                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk routers port set`
@@ -1396,11 +1407,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information
-        --index <INDEX>                           
-        --type                                    
-        --speed                                   
-        --count                                   
+    -h, --help             Prints help information                              
+        --index <INDEX>                                                         
+        --type                                                                  
+        --speed                                                                 
+        --count                                                                 
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk routers port del`
@@ -1837,10 +1850,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information
-        --type                            
-        --speed                           
-        --count                           
+    -h, --help     Prints help information                                      
+        --type                                                                  
+        --speed                                                                 
+        --count                                                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk firewalls port set`
@@ -1855,11 +1870,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information
-        --index <INDEX>                           
-        --type                                    
-        --speed                                   
-        --count                                   
+    -h, --help             Prints help information                              
+        --index <INDEX>                                                         
+        --type                                                                  
+        --speed                                                                 
+        --count                                                                 
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk firewalls port del`
@@ -3091,10 +3108,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information        
-        --type     The port type (e.g., rj45, usb)
-        --speed    The port speed (e.g., 0.1, 1)  
-        --count    Number of ports of this type   
+    -h, --help     Prints help information                                      
+        --type     The port type (e.g., rj45, usb)                              
+        --speed    The port speed (e.g., 0.1, 1)                                
+        --count    Number of ports of this type                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk ups port set`
@@ -3109,11 +3128,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information        
-        --index <INDEX>    The index of the port to update
-        --type             The port type (e.g., rj45, usb)
-        --speed            The port speed (e.g., 0.1, 1)  
-        --count            Number of ports of this type   
+    -h, --help             Prints help information                              
+        --index <INDEX>    The index of the port to update                      
+        --type             The port type (e.g., rj45, usb)                      
+        --speed            The port speed (e.g., 0.1, 1)                        
+        --count            Number of ports of this type                         
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk ups port del`
@@ -3550,10 +3571,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information        
-        --type     The port type (e.g., rj45, usb)
-        --speed    The port speed (e.g., 0.1, 1)  
-        --count    Number of ports of this type   
+    -h, --help     Prints help information                                      
+        --type     The port type (e.g., rj45, usb)                              
+        --speed    The port speed (e.g., 0.1, 1)                                
+        --count    Number of ports of this type                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk isp port set`
@@ -3568,11 +3591,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information        
-        --index <INDEX>    The index of the port to update
-        --type             The port type (e.g., rj45, usb)
-        --speed            The port speed (e.g., 0.1, 1)  
-        --count            Number of ports of this type   
+    -h, --help             Prints help information                              
+        --index <INDEX>    The index of the port to update                      
+        --type             The port type (e.g., rj45, usb)                      
+        --speed            The port speed (e.g., 0.1, 1)                        
+        --count            Number of ports of this type                         
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk isp port del`
@@ -4008,10 +4033,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information        
-        --type     The port type (e.g., rj45, usb)
-        --speed    The port speed (e.g., 0.1, 1)  
-        --count    Number of ports of this type   
+    -h, --help     Prints help information                                      
+        --type     The port type (e.g., rj45, usb)                              
+        --speed    The port speed (e.g., 0.1, 1)                                
+        --count    Number of ports of this type                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk cameras port set`
@@ -4026,11 +4053,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information        
-        --index <INDEX>    The index of the port to update
-        --type             The port type (e.g., rj45, usb)
-        --speed            The port speed (e.g., 0.1, 1)  
-        --count            Number of ports of this type   
+    -h, --help             Prints help information                              
+        --index <INDEX>    The index of the port to update                      
+        --type             The port type (e.g., rj45, usb)                      
+        --speed            The port speed (e.g., 0.1, 1)                        
+        --count            Number of ports of this type                         
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk cameras port del`
@@ -4466,10 +4495,12 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --type     The port type (e.g., rj45, sfp+) 
-        --speed    The port speed (e.g., 1, 2.5, 10)
-        --count    Number of ports of this type     
+    -h, --help     Prints help information                                      
+        --type     The port type (e.g., rj45, sfp+)                             
+        --speed    The port speed (e.g., 1, 2.5, 10)                            
+        --count    Number of ports of this type                                 
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk other port set`
@@ -4484,11 +4515,13 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help             Prints help information          
-        --index <INDEX>    The index of the port to update  
-        --type             The port type (e.g., rj45, sfp+) 
-        --speed            The port speed (e.g., 1, 2.5, 10)
-        --count            Number of ports of this type     
+    -h, --help             Prints help information                              
+        --index <INDEX>    The index of the port to update                      
+        --type             The port type (e.g., rj45, sfp+)                     
+        --speed            The port speed (e.g., 1, 2.5, 10)                    
+        --count            Number of ports of this type                         
+        --poe              The PoE class the ports can supply: poe, poe+, poe++,
+                           passive, or none to clear                            
 ```
 
 ## `rpk other port del`
@@ -5150,10 +5183,12 @@ ARGUMENTS:
     <desktop>    The desktop name
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --type     The nic port type e.g rj45 / sfp+
-        --speed    The port speed                   
-        --ports    The number of ports              
+    -h, --help     Prints help information                                      
+        --type     The nic port type e.g rj45 / sfp+                            
+        --speed    The port speed                                               
+        --ports    The number of ports                                          
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk desktops nic set`
@@ -5169,10 +5204,12 @@ ARGUMENTS:
     <index>      The index of the nic to remove
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --type     The nic port type e.g rj45 / sfp+
-        --speed    The speed of the nic in Gb/s     
-        --ports    The number of ports              
+    -h, --help     Prints help information                                      
+        --type     The nic port type e.g rj45 / sfp+                            
+        --speed    The speed of the nic in Gb/s                                 
+        --ports    The number of ports                                          
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk desktops nic del`
@@ -5834,10 +5871,12 @@ ARGUMENTS:
     <Laptop>    The name of the Laptop
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --type     The nic port type e.g rj45 / sfp+
-        --speed    The port speed                   
-        --ports    The number of ports              
+    -h, --help     Prints help information                                      
+        --type     The nic port type e.g rj45 / sfp+                            
+        --speed    The port speed                                               
+        --ports    The number of ports                                          
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk laptops nic set`
@@ -5853,10 +5892,12 @@ ARGUMENTS:
     <index>     The index of the nic to update
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --type     The nic port type e.g rj45 / sfp+
-        --speed    The port speed                   
-        --ports    The number of ports              
+    -h, --help     Prints help information                                      
+        --type     The nic port type e.g rj45 / sfp+                            
+        --speed    The port speed                                               
+        --ports    The number of ports                                          
+        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
+                   passive, or none to clear                                    
 ```
 
 ## `rpk laptops nic del`
@@ -6808,9 +6849,13 @@ ARGUMENTS:
     <B_INDEX>       Port index for endpoint B      
 
 OPTIONS:
-    -h, --help     Prints help information          
-        --label    Optional label for the connection
-        --notes    Optional notes for the connection
+    -h, --help              Prints help information                             
+        --label             Optional label for the connection                   
+        --notes             Optional notes for the connection                   
+        --poe               The cable delivers PoE, from whichever end is on a  
+                            PoE-capable port group                              
+        --poe-from <END>    The end that supplies PoE (a or b). Needed when both
+                            ends are PoE-capable                                
 ```
 
 ## `rpk connections remove`
@@ -6825,6 +6870,37 @@ ARGUMENTS:
     <RESOURCE>      Resource name   
     <PORT_GROUP>    Port group index
     <PORT_INDEX>    Port index      
+
+OPTIONS:
+    -h, --help    Prints help information
+```
+
+## `rpk poe`
+```
+DESCRIPTION:
+Show which cables deliver Power over Ethernet
+
+USAGE:
+    rpk poe [OPTIONS] <COMMAND>
+
+OPTIONS:
+    -h, --help    Prints help information
+
+COMMANDS:
+    list    List PoE links: what supplies power to what, optionally for one     
+            resource                                                            
+```
+
+## `rpk poe list`
+```
+DESCRIPTION:
+List PoE links: what supplies power to what, optionally for one resource
+
+USAGE:
+    rpk poe list [name] [OPTIONS]
+
+ARGUMENTS:
+    [name]    Only links that this resource supplies or draws power through
 
 OPTIONS:
     -h, --help    Prints help information

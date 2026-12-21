@@ -210,6 +210,13 @@
             "string",
             "null"
           ]
+        },
+        "poeFrom": {
+          "type": "string",
+          "enum": [
+            "a",
+            "b"
+          ]
         }
       }
     },
@@ -321,6 +328,15 @@
         "count": {
           "type": "integer",
           "minimum": 1
+        },
+        "poe": {
+          "type": "string",
+          "enum": [
+            "poe",
+            "poe+",
+            "poe++",
+            "passive"
+          ]
         }
       }
     },

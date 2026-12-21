@@ -14,7 +14,8 @@ public interface IUpdatePortUseCase<T> : IResourceUseCase<T>
         int index,
         string? type,
         double? speed,
-        int? ports);
+        int? ports,
+        string? poe = null);
 }
 
 public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortUseCase<T> where T : Resource {
@@ -23,7 +24,8 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
         int index,
         string? type,
         double? speed,
-        int? ports) {
+        int? ports,
+        string? poe = null) {
         // ToDo pass in properties as inputs, construct the entity in the usecase, ensure optional inputs are nullable
         // ToDo validate / normalize all inputs
 
@@ -54,10 +56,36 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
                     PortIndex = i
                 });
 
+        // Leaving --poe out keeps the group's PoE class; "none" clears it.
+        var poeClass = poe == null ? nic.Poe : PoeClass.Parse(poe);
+        PoeClass.ThrowIfNotSupportedOn(poeClass, nicType);
+
         nic.Type = nicType;
         nic.Speed = speed;
         nic.Count = ports;
+        nic.Poe = poeClass;
 
         await repository.UpdateAsync(resource);
+
+        if (poeClass == null)
+            await StopPoweringFromGroupAsync(resource.Name, index);
+    }
+
+    /// <summary>
+    ///     A group that can no longer supply PoE cannot be powering anything, so its
+    ///     cables go back to carrying data only.
+    /// </summary>
+    private async Task StopPoweringFromGroupAsync(string resource, int group) {
+        foreach (Connection connection in await repository.GetConnectionsForResourceAsync(resource)) {
+            PortReference? source = PoeLinks.SourceOf(connection);
+            if (source == null
+                || source.PortGroup != group
+                || !source.Resource.Equals(resource, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            await repository.RemoveConnectionAsync(connection);
+            connection.PoeFrom = null;
+            await repository.AddConnectionAsync(connection);
+        }
     }
 }

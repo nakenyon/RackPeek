@@ -1,0 +1,71 @@
+@using RackPeek.Domain.Resources
+@using RackPeek.Domain.Resources.Connections
+@using RackPeek.Domain.Resources.SubResources
+@inject IGetPoeLinksUseCase GetPoeLinks
+
+@if (_poweredBy.Count > 0 || _powering.Count > 0)
+{
+    <section class="mt-6 space-y-3" data-testid="poe-section">
+        <h2 class="text-xs text-zinc-500 uppercase tracking-wider">Power over Ethernet</h2>
+
+        @if (_poweredBy.Count > 0)
+        {
+            <div class="text-sm space-y-1" data-testid="poe-powered-by">
+                @foreach (var link in _poweredBy)
+                {
+                    <div class="text-zinc-300" data-testid="@($"poe-powered-by-{link.Source.Resource.Replace(" ", "-")}")">
+                        <span class="text-amber-300">⚡</span>
+                        Powered by
+                        <NavLink href="@($"resources/hardware/{Uri.EscapeDataString(link.Source.Resource)}")"
+                                 class="text-zinc-100 hover:text-emerald-300">@link.Source.Resource</NavLink>
+                        <span class="text-zinc-500">· port @PortLabel(link.Source) · @PoeClass.Display(link.PoeClass)</span>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (_powering.Count > 0)
+        {
+            <div class="text-sm" data-testid="poe-powering">
+                <div class="text-zinc-400 mb-1">Powering @_powering.Count @(_powering.Count == 1 ? "device" : "devices")</div>
+                <div class="border border-zinc-800 rounded divide-y divide-zinc-800">
+                    @foreach (var link in _powering)
+                    {
+                        <div class="flex justify-between gap-4 px-3 py-1.5"
+                             data-testid="@($"poe-powering-{link.Powered.Resource.Replace(" ", "-")}")">
+                            <NavLink href="@($"resources/hardware/{Uri.EscapeDataString(link.Powered.Resource)}")"
+                                     class="text-zinc-100 hover:text-emerald-300 truncate">@link.Powered.Resource</NavLink>
+                            <span class="text-zinc-500 whitespace-nowrap">port @PortLabel(link.Source) · @PoeClass.Display(link.PoeClass)</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+}
+
+@code {
+    [Parameter] [EditorRequired] public Resource? Resource { get; set; }
+
+    private List<PoeLink> _poweredBy = new();
+    private List<PoeLink> _powering = new();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _poweredBy = new List<PoeLink>();
+        _powering = new List<PoeLink>();
+
+        if (Resource is null)
+            return;
+
+        foreach (var link in await GetPoeLinks.ExecuteAsync(Resource.Name))
+        {
+            if (link.Powered.Resource.Equals(Resource.Name, StringComparison.OrdinalIgnoreCase))
+                _poweredBy.Add(link);
+            if (link.Source.Resource.Equals(Resource.Name, StringComparison.OrdinalIgnoreCase))
+                _powering.Add(link);
+        }
+    }
+
+    private static string PortLabel(PortReference port) => $"{port.PortGroup + 1}/{port.PortIndex + 1}";
+}
