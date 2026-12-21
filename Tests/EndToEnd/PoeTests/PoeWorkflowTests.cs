@@ -119,7 +119,8 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
             "--type", "rj45", "--speed", "1", "--count", "8", "--poe", "none");
 
         Assert.Equal(0, exitCode);
-        Assert.DoesNotContain("poe", yaml);
+        Assert.DoesNotContain("poeFrom", yaml);
+        Assert.DoesNotContain("poe: poe+", yaml);
         Assert.Contains("resource: ap01", yaml);
     }
 
@@ -169,5 +170,41 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
 
         Assert.Equal(2, exitCode);
         Assert.Contains("PoE is only supported on rj45 ports", output);
+    }
+
+    [Fact]
+    public async Task Adding_a_poe_port_group_turns_on_the_switch_poe_feature() {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), "");
+        await ExecuteAsync("switches", "add", "sw06");
+
+        (_, _, var yaml) = await ExecuteAsync("switches", "port", "add", "sw06", "--type", "rj45", "--speed", "1", "--count", "8");
+        Assert.DoesNotContain("poe: true", yaml);
+
+        (_, _, yaml) = await ExecuteAsync("switches", "port", "add", "sw06", "--type", "rj45", "--speed", "1", "--count", "4", "--poe", "poe+");
+        Assert.Contains("poe: true", yaml);
+    }
+
+    [Fact]
+    public async Task Giving_an_existing_router_group_a_poe_class_turns_on_its_poe_feature() {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), "");
+        await ExecuteAsync("routers", "add", "rt01");
+        await ExecuteAsync("routers", "port", "add", "rt01", "--type", "rj45", "--speed", "1", "--count", "4");
+
+        (_, _, var yaml) = await ExecuteAsync("routers", "port", "set", "rt01", "--index", "0",
+            "--type", "rj45", "--speed", "1", "--count", "4", "--poe", "poe");
+
+        Assert.Contains("poe: true", yaml);
+    }
+
+    [Fact]
+    public async Task Clearing_a_poe_class_leaves_the_switch_poe_feature_alone() {
+        await File.WriteAllTextAsync(Path.Combine(fs.Root, "config.yaml"), "");
+        await ExecuteAsync("switches", "add", "sw07");
+        await ExecuteAsync("switches", "port", "add", "sw07", "--type", "rj45", "--speed", "1", "--count", "4", "--poe", "poe");
+
+        (_, _, var yaml) = await ExecuteAsync("switches", "port", "set", "sw07", "--index", "0",
+            "--type", "rj45", "--speed", "1", "--count", "4", "--poe", "none");
+
+        Assert.Contains("poe: true", yaml);
     }
 }

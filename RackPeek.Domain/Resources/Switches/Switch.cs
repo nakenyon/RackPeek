@@ -3,7 +3,7 @@ using RackPeek.Domain.Resources.SubResources;
 
 namespace RackPeek.Domain.Resources.Switches;
 
-public class Switch : Hardware.Hardware, IPortResource {
+public class Switch : Hardware.Hardware, IPortResource, IPoeCapableResource {
     public const string KindLabel = "Switch";
     public string? Model { get; set; }
     public bool? Managed { get; set; }

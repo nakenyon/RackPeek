@@ -65,6 +65,9 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
         nic.Count = ports;
         nic.Poe = poeClass;
 
+        if (poeClass != null && resource is IPoeCapableResource poeCapable)
+            poeCapable.Poe = true;
+
         await repository.UpdateAsync(resource);
 
         if (poeClass == null)

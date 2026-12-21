@@ -47,6 +47,9 @@ public class AddPortUseCase<T>(IResourceCollection repository) : IAddPortUseCase
             Count = ports,
             Poe = poeClass
         });
+
+        if (poeClass != null && resource is IPoeCapableResource poeCapable)
+            poeCapable.Poe = true;
         await repository.UpdateAsync(resource);
     }
 }

@@ -68,6 +68,7 @@ public class PoeTests(
             var ports = new PortsPom(page);
             await ports.SetPortGroupPoeAsync(_switchPorts, 0, "PoE+");
             await Assertions.Expect(ports.PoeBadge(_switchPorts, 0)).ToContainTextAsync("PoE+");
+            await Assertions.Expect(new SwitchCardPom(page).PoeBadge(switchName)).ToBeVisibleAsync();
 
             await ports.OpenConnectionFromPortAsync(_switchPorts, 0, 2);
             ConnectionModalPom modal = ports.ConnectionModalFor(_switchPorts);
