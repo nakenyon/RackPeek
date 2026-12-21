@@ -27,6 +27,10 @@ public class IspPortUpdateSettings : IspNameSettings {
     [CommandOption("--poe")]
     [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
     public string? Poe { get; set; }
+
+    [CommandOption("--name <NAME>")]
+    [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
+    public string? GroupName { get; set; }
 }
 
 public class IspPortUpdateCommand(IServiceProvider sp)
@@ -35,7 +39,7 @@ public class IspPortUpdateCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<IspUnit> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<IspUnit>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName);
 
         AnsiConsole.MarkupLine($"[green]Port #{settings.Index} updated on ISP '{settings.Name}'.[/]");
         return 0;

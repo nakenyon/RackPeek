@@ -27,6 +27,10 @@ public class DesktopNicAddSettings : CommandSettings {
     [CommandOption("--poe")]
     [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
     public string? Poe { get; set; }
+
+    [CommandOption("--name <NAME>")]
+    [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
+    public string? GroupName { get; set; }
 }
 
 public class DesktopNicAddCommand(IServiceProvider provider)
@@ -38,7 +42,7 @@ public class DesktopNicAddCommand(IServiceProvider provider)
         using IServiceScope scope = provider.CreateScope();
         IAddPortUseCase<Desktop> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<Desktop>>();
 
-        await useCase.ExecuteAsync(settings.DesktopName, settings.Type, settings.Speed, settings.Ports, settings.Poe);
+        await useCase.ExecuteAsync(settings.DesktopName, settings.Type, settings.Speed, settings.Ports, settings.Poe, settings.GroupName);
 
         AnsiConsole.MarkupLine($"[green]NIC added to desktop '{settings.DesktopName}'.[/]");
         return 0;

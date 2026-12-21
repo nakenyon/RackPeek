@@ -74,6 +74,8 @@ public class BuildPhysicalTopologyUseCase(IResourceCollection repo) : IUseCase {
 
         Port group = portResource.Ports[reference.PortGroup];
         var label = PortLabels.Describe(reference, portResource.Ports);
-        return string.IsNullOrWhiteSpace(group.Type) ? label : $"{group.Type} {label}";
+        return string.IsNullOrWhiteSpace(group.Type) || !string.IsNullOrWhiteSpace(group.Name)
+            ? label
+            : $"{group.Type} {label}";
     }
 }

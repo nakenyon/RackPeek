@@ -15,7 +15,7 @@ public class LaptopNicSetCommand(IServiceProvider provider)
         using IServiceScope scope = provider.CreateScope();
         IUpdatePortUseCase<Laptop> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<Laptop>>();
 
-        await useCase.ExecuteAsync(settings.LaptopName, settings.Index, settings.Type, settings.Speed, settings.Ports, settings.Poe);
+        await useCase.ExecuteAsync(settings.LaptopName, settings.Index, settings.Type, settings.Speed, settings.Ports, settings.Poe, settings.GroupName);
 
         AnsiConsole.MarkupLine($"[green]NIC #{settings.Index} updated on Laptop '{settings.LaptopName}'.[/]");
         return 0;

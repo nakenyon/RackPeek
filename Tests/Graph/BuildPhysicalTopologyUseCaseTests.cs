@@ -115,6 +115,30 @@ public sealed class BuildPhysicalTopologyUseCaseTests {
     }
 
     [Fact]
+    public async Task Edge_Label_Uses_Port_Group_Name_When_Present() {
+        Seed(
+            [
+                Switch("sw-01", new Port { Type = "RJ45", Count = 8 }),
+                Firewall("fw-01",
+                    new Port { Name = "WAN", Type = "RJ45", Count = 1 },
+                    new Port { Name = "LAN", Type = "RJ45", Count = 4 })
+            ],
+            new Connection {
+                A = new PortReference { Resource = "sw-01", PortGroup = 0, PortIndex = 0 },
+                B = new PortReference { Resource = "fw-01", PortGroup = 1, PortIndex = 2 }
+            },
+            new Connection {
+                A = new PortReference { Resource = "sw-01", PortGroup = 0, PortIndex = 1 },
+                B = new PortReference { Resource = "fw-01", PortGroup = 0, PortIndex = 0 }
+            });
+
+        RackPeek.Domain.Graph.Graph graph = await _useCase.ExecuteAsync();
+
+        Assert.Contains(graph.Edges, e => e.Label == "RJ45 port 1 ↔ LAN port 3");
+        Assert.Contains(graph.Edges, e => e.Label == "RJ45 port 2 ↔ WAN");
+    }
+
+    [Fact]
     public async Task Connection_Referencing_Unknown_Resource_Is_Dropped() {
         // Defensive: stale connection pointing at a deleted resource shouldn't
         // crash the diagram or produce a dangling edge.

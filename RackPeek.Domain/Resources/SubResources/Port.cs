@@ -1,6 +1,12 @@
 namespace RackPeek.Domain.Resources.SubResources;
 
 public class Port {
+    /// <summary>
+    ///     What the device itself calls these ports, such as <c>Uplink</c> or <c>WAN</c>.
+    ///     A named group of one port is shown by its name instead of a number.
+    /// </summary>
+    public string? Name { get; set; }
+
     public string? Type { get; set; }
     public double? Speed { get; set; }
     public int? Count { get; set; }

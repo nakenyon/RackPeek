@@ -59,7 +59,7 @@
                             @for (var i = 0; i < _resourceA.Ports.Count; i++)
                             {
                                 var g = _resourceA.Ports[i];
-                                <option value="@i">@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
+                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
                             }
 
                         </select>
@@ -75,7 +75,7 @@
 
                             @for (var i = 0; i < _groupA.Count; i++)
                             {
-                                <option value="@i">Port @(i + 1)</option>
+                                <option value="@i">@PortOptionLabel(_groupA, i)</option>
                             }
 
                         </select>
@@ -121,7 +121,7 @@
                             @for (var i = 0; i < _resourceB.Ports.Count; i++)
                             {
                                 var g = _resourceB.Ports[i];
-                                <option value="@i">@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
+                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe is { } p ? $" · {PoeClass.Display(p)}" : "")</option>
                             }
 
                         </select>
@@ -137,7 +137,7 @@
 
                             @for (var i = 0; i < _groupB.Count; i++)
                             {
-                                <option value="@i">Port @(i + 1)</option>
+                                <option value="@i">@PortOptionLabel(_groupB, i)</option>
                             }
 
                         </select>
@@ -489,4 +489,9 @@
         await IsOpenChanged.InvokeAsync(false);
     }
 
+
+    static string PortOptionLabel(Port group, int index) =>
+        !string.IsNullOrWhiteSpace(group.Name) && group.Count == 1
+            ? group.Name
+            : $"Port {index + 1}";
 }

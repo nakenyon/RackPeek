@@ -467,6 +467,8 @@ OPTIONS:
         --ports <PORTS>                                                         
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk servers nic set`
@@ -488,6 +490,8 @@ OPTIONS:
         --ports <PORTS>                                                         
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk servers nic del`
@@ -924,12 +928,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The port type (e.g., rj45, sfp+)                             
-        --speed    The port speed (e.g., 1, 2.5, 10)                            
-        --count    Number of ports of this type                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The port type (e.g., rj45, sfp+)                       
+        --speed          The port speed (e.g., 1, 2.5, 10)                      
+        --count          Number of ports of this type                           
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk switches port set`
@@ -951,6 +957,8 @@ OPTIONS:
         --count                                                                 
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk switches port del`
@@ -1387,12 +1395,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
+    -h, --help           Prints help information                                
         --type                                                                  
         --speed                                                                 
         --count                                                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk routers port set`
@@ -1414,6 +1424,8 @@ OPTIONS:
         --count                                                                 
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk routers port del`
@@ -1850,12 +1862,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
+    -h, --help           Prints help information                                
         --type                                                                  
         --speed                                                                 
         --count                                                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk firewalls port set`
@@ -1877,6 +1891,8 @@ OPTIONS:
         --count                                                                 
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk firewalls port del`
@@ -3108,12 +3124,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The port type (e.g., rj45, usb)                              
-        --speed    The port speed (e.g., 0.1, 1)                                
-        --count    Number of ports of this type                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The port type (e.g., rj45, usb)                        
+        --speed          The port speed (e.g., 0.1, 1)                          
+        --count          Number of ports of this type                           
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk ups port set`
@@ -3135,6 +3153,8 @@ OPTIONS:
         --count            Number of ports of this type                         
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk ups port del`
@@ -3571,12 +3591,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The port type (e.g., rj45, usb)                              
-        --speed    The port speed (e.g., 0.1, 1)                                
-        --count    Number of ports of this type                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The port type (e.g., rj45, usb)                        
+        --speed          The port speed (e.g., 0.1, 1)                          
+        --count          Number of ports of this type                           
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk isp port set`
@@ -3598,6 +3620,8 @@ OPTIONS:
         --count            Number of ports of this type                         
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk isp port del`
@@ -4033,12 +4057,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The port type (e.g., rj45, usb)                              
-        --speed    The port speed (e.g., 0.1, 1)                                
-        --count    Number of ports of this type                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The port type (e.g., rj45, usb)                        
+        --speed          The port speed (e.g., 0.1, 1)                          
+        --count          Number of ports of this type                           
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk cameras port set`
@@ -4060,6 +4086,8 @@ OPTIONS:
         --count            Number of ports of this type                         
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk cameras port del`
@@ -4495,12 +4523,14 @@ ARGUMENTS:
     <name>     
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The port type (e.g., rj45, sfp+)                             
-        --speed    The port speed (e.g., 1, 2.5, 10)                            
-        --count    Number of ports of this type                                 
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The port type (e.g., rj45, sfp+)                       
+        --speed          The port speed (e.g., 1, 2.5, 10)                      
+        --count          Number of ports of this type                           
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk other port set`
@@ -4522,6 +4552,8 @@ OPTIONS:
         --count            Number of ports of this type                         
         --poe              The PoE class the ports can supply: poe, poe+, poe++,
                            passive, or none to clear                            
+        --name <NAME>      What the device calls these ports, e.g. Uplink or    
+                           WAN. An empty value clears it                        
 ```
 
 ## `rpk other port del`
@@ -5183,12 +5215,14 @@ ARGUMENTS:
     <desktop>    The desktop name
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The nic port type e.g rj45 / sfp+                            
-        --speed    The port speed                                               
-        --ports    The number of ports                                          
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The nic port type e.g rj45 / sfp+                      
+        --speed          The port speed                                         
+        --ports          The number of ports                                    
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk desktops nic set`
@@ -5204,12 +5238,14 @@ ARGUMENTS:
     <index>      The index of the nic to remove
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The nic port type e.g rj45 / sfp+                            
-        --speed    The speed of the nic in Gb/s                                 
-        --ports    The number of ports                                          
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The nic port type e.g rj45 / sfp+                      
+        --speed          The speed of the nic in Gb/s                           
+        --ports          The number of ports                                    
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk desktops nic del`
@@ -5871,12 +5907,14 @@ ARGUMENTS:
     <Laptop>    The name of the Laptop
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The nic port type e.g rj45 / sfp+                            
-        --speed    The port speed                                               
-        --ports    The number of ports                                          
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The nic port type e.g rj45 / sfp+                      
+        --speed          The port speed                                         
+        --ports          The number of ports                                    
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk laptops nic set`
@@ -5892,12 +5930,14 @@ ARGUMENTS:
     <index>     The index of the nic to update
 
 OPTIONS:
-    -h, --help     Prints help information                                      
-        --type     The nic port type e.g rj45 / sfp+                            
-        --speed    The port speed                                               
-        --ports    The number of ports                                          
-        --poe      The PoE class the ports can supply: poe, poe+, poe++,        
-                   passive, or none to clear                                    
+    -h, --help           Prints help information                                
+        --type           The nic port type e.g rj45 / sfp+                      
+        --speed          The port speed                                         
+        --ports          The number of ports                                    
+        --poe            The PoE class the ports can supply: poe, poe+, poe++,  
+                         passive, or none to clear                              
+        --name <NAME>    What the device calls these ports, e.g. Uplink or WAN. 
+                         An empty value clears it                               
 ```
 
 ## `rpk laptops nic del`

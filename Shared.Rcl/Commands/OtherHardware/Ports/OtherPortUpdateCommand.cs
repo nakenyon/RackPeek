@@ -27,6 +27,10 @@ public class OtherPortUpdateSettings : OtherNameSettings {
     [CommandOption("--poe")]
     [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
     public string? Poe { get; set; }
+
+    [CommandOption("--name <NAME>")]
+    [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
+    public string? GroupName { get; set; }
 }
 
 public class OtherPortUpdateCommand(IServiceProvider sp)
@@ -36,7 +40,7 @@ public class OtherPortUpdateCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IUpdatePortUseCase<Other> useCase = scope.ServiceProvider.GetRequiredService<IUpdatePortUseCase<Other>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe);
+        await useCase.ExecuteAsync(settings.Name, settings.Index, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName);
 
         AnsiConsole.MarkupLine($"[green]Port #{settings.Index} updated on other hardware '{settings.Name}'.[/]");
         return 0;

@@ -49,7 +49,7 @@ else
 
                     <div class="truncate">
                         <span class="text-zinc-500">
-                            @(index + 1)
+                            @PortLabels.GridLabel(PortGroup, index)
                         </span>
                         <span> - </span>
                         <span>@otherName</span>
@@ -81,7 +81,7 @@ else
 
        <div>
     <span class="text-zinc-500">
-        @(index + 1)
+        @PortLabels.GridLabel(PortGroup, index)
     </span>
     <span> - </span>
     <span class="text-zinc-700 italic">free</span>

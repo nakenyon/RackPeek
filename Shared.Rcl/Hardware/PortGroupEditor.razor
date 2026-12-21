@@ -41,6 +41,10 @@
                         class="hover:text-emerald-400 text-sm"
                         title="Edit Port Group"
                         @onclick="() => OpenEditNic(nic)">
+                        @if (!string.IsNullOrWhiteSpace(nic.Name))
+                        {
+                            <span class="text-zinc-100" data-testid="@($"{BaseTestId}-name-{idx}")">@nic.Name ·</span>
+                        }
                         @nic.Type — @nic.Speed Gbps (@nic.Count ports)
                     </button>
 
@@ -135,7 +139,8 @@
                 nic.Type,
                 nic.Speed,
                 nic.Count,
-                nic.Poe);
+                nic.Poe,
+                nic.Name);
         }
         else
         {
@@ -145,7 +150,8 @@
                 nic.Type,
                 nic.Speed,
                 nic.Count,
-                nic.Poe ?? "none");
+                nic.Poe ?? "none",
+                nic.Name ?? string.Empty);
         }
 
         await RefreshResource();

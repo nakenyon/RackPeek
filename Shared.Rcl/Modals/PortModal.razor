@@ -42,6 +42,17 @@
 
                 <div class="space-y-3 text-sm">
 
+                    <!-- Name -->
+                    <div data-testid="@($"{BaseTestId}-name-field")">
+                        <label class="block text-zinc-400 mb-1">
+                            Name <span class="text-zinc-600">(optional, e.g. Uplink)</span>
+                        </label>
+
+                        <InputText class="w-full bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-zinc-100"
+                                   data-testid="@($"{BaseTestId}-name-input")"
+                                   @bind-Value="_model.Name"/>
+                    </div>
+
                     <!-- Type -->
                     <div data-testid="@($"{BaseTestId}-type-field")">
                         <label class="block text-zinc-400 mb-1">
@@ -174,6 +185,7 @@
                 ? new PortFormModel()
                 : new PortFormModel
                 {
+                    Name = Value.Name ?? string.Empty,
                     Type = Value.Type,
                     Speed = Value.Speed,
                     Count = Value.Count,
@@ -186,6 +198,7 @@
     {
         var port = new Port
         {
+            Name = string.IsNullOrWhiteSpace(_model.Name) ? null : _model.Name.Trim(),
             Type = _model.Type,
             Speed = _model.Speed,
             Count = _model.Count,
@@ -220,6 +233,8 @@
 
     private class PortFormModel
     {
+        [StringLength(PortGroupName.MaxLength)] public string Name { get; set; } = string.Empty;
+
         [Required] public string? Type { get; set; }
 
         [Range(0, 400)] public double? Speed { get; set; }

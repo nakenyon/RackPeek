@@ -125,6 +125,15 @@ public class PortsPom(IPage page) {
     // Port Modal Fields
     // -------------------------------------------------
 
+    public ILocator PortNameInput(string prefix)
+        => page.GetByTestId($"{prefix}-port-group-port-modal-name-input");
+
+    public ILocator PortGroupName(string prefix, int groupIndex)
+        => page.GetByTestId($"{prefix}-port-group-name-{groupIndex}");
+
+    public ILocator PortGridLabel(string prefix, int groupIndex, int portIndex)
+        => page.GetByTestId($"{prefix}-port-group-visualizer-{groupIndex}-port-{portIndex}-label");
+
     public ILocator PortTypeSelect(string prefix)
         => page.GetByTestId($"{prefix}-port-group-port-modal-type-input");
 
@@ -145,6 +154,16 @@ public class PortsPom(IPage page) {
     public ILocator PoeMarker(string prefix, int groupIndex, int portIndex)
         => page.GetByTestId($"{prefix}-port-group-visualizer-{groupIndex}-port-{portIndex}-poe");
 
+    public async Task RenamePortGroupAsync(string prefix, int groupIndex, string name) {
+        await EditPortGroupButton(prefix, groupIndex).ClickAsync();
+        await Assertions.Expect(PortModal(prefix)).ToBeVisibleAsync();
+
+        await PortNameInput(prefix).FillAsync(name);
+
+        await PortSubmit(prefix).ClickAsync();
+        await Assertions.Expect(PortModal(prefix)).ToHaveCountAsync(0);
+    }
+
     public async Task SetPortGroupPoeAsync(string prefix, int groupIndex, string poeLabel) {
         await EditPortGroupButton(prefix, groupIndex).ClickAsync();
         await Assertions.Expect(PortModal(prefix)).ToBeVisibleAsync();
@@ -162,10 +181,14 @@ public class PortsPom(IPage page) {
         string prefix,
         string type,
         string speed,
-        int count) {
+        int count,
+        string? name = null) {
         await AddButton(prefix).ClickAsync();
 
         await Assertions.Expect(PortModal(prefix)).ToBeVisibleAsync();
+
+        if (name is not null)
+            await PortNameInput(prefix).FillAsync(name);
 
         await PortTypeSelect(prefix).SelectOptionAsync(
             new SelectOptionValue { Label = type });

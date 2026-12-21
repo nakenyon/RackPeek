@@ -48,8 +48,9 @@
 
                 </div>
 
-                <div class="text-[8px] text-zinc-500 mt-[1px]">
-                    @(index + 1)
+                <div class="text-[8px] text-zinc-500 mt-[1px] whitespace-nowrap"
+                     data-testid="@($"{BaseTestId}-port-{index}-label")">
+                    @PortLabels.GridLabel(PortGroup, index)
                 </div>
 
                 @if (conn?.PoeFrom != null)

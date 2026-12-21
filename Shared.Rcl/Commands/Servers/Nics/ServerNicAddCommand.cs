@@ -17,6 +17,10 @@ public class ServerNicAddSettings : ServerNameSettings {
     [CommandOption("--poe")]
     [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
     public string? Poe { get; set; }
+
+    [CommandOption("--name <NAME>")]
+    [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
+    public string? GroupName { get; set; }
 }
 
 public class ServerNicAddCommand(IServiceProvider serviceProvider)
@@ -32,7 +36,7 @@ public class ServerNicAddCommand(IServiceProvider serviceProvider)
             settings.Name,
             settings.Type,
             settings.Speed,
-            settings.Ports, settings.Poe);
+            settings.Ports, settings.Poe, settings.GroupName);
 
         AnsiConsole.MarkupLine($"[green]NIC added to '{settings.Name}'.[/]");
         return 0;

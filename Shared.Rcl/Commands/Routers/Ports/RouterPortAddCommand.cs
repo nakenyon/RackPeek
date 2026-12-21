@@ -15,6 +15,10 @@ public class RouterPortAddSettings : RouterNameSettings {
     [CommandOption("--poe")]
     [Description("The PoE class the ports can supply: poe, poe+, poe++, passive, or none to clear.")]
     public string? Poe { get; set; }
+
+    [CommandOption("--name <NAME>")]
+    [Description("What the device calls these ports, e.g. Uplink or WAN. An empty value clears it.")]
+    public string? GroupName { get; set; }
 }
 
 public class RouterPortAddCommand(IServiceProvider sp)
@@ -23,7 +27,7 @@ public class RouterPortAddCommand(IServiceProvider sp)
         using IServiceScope scope = sp.CreateScope();
         IAddPortUseCase<Router> useCase = scope.ServiceProvider.GetRequiredService<IAddPortUseCase<Router>>();
 
-        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe);
+        await useCase.ExecuteAsync(settings.Name, settings.Type, settings.Speed, settings.Count, settings.Poe, settings.GroupName);
 
         AnsiConsole.MarkupLine($"[green]Port added to router '{settings.Name}'.[/]");
         return 0;

@@ -15,7 +15,8 @@ public interface IUpdatePortUseCase<T> : IResourceUseCase<T>
         string? type,
         double? speed,
         int? ports,
-        string? poe = null);
+        string? poe = null,
+        string? groupName = null);
 }
 
 public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortUseCase<T> where T : Resource {
@@ -25,7 +26,8 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
         string? type,
         double? speed,
         int? ports,
-        string? poe = null) {
+        string? poe = null,
+        string? groupName = null) {
         // ToDo pass in properties as inputs, construct the entity in the usecase, ensure optional inputs are nullable
         // ToDo validate / normalize all inputs
 
@@ -60,6 +62,8 @@ public class UpdatePortUseCase<T>(IResourceCollection repository) : IUpdatePortU
         var poeClass = poe == null ? nic.Poe : PoeClass.Parse(poe);
         PoeClass.ThrowIfNotSupportedOn(poeClass, nicType);
 
+        // Leaving --name out keeps the group's name; an empty one clears it.
+        nic.Name = groupName == null ? nic.Name : PortGroupName.Parse(groupName);
         nic.Type = nicType;
         nic.Speed = speed;
         nic.Count = ports;
