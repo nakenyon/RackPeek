@@ -51,9 +51,23 @@ public class PoeWorkflowTests(TempYamlCliFixture fs, ITestOutputHelper outputHel
 
         (output, _, _) = await ExecuteAsync("poe", "list");
         Assert.Contains("sw01", output);
-        Assert.Contains("0:3", output);
+        Assert.Contains("port 4", output);
         Assert.Contains("PoE+", output);
         Assert.Contains("ap01", output);
+        Assert.Contains("port 1", output);
+        Assert.DoesNotContain("group", output);
+    }
+
+    [Fact]
+    public async Task Poe_list_names_the_port_group_when_the_device_has_more_than_one() {
+        await GivenPoeSwitchAndAccessPoint();
+        await ExecuteAsync("switches", "port", "add", "sw01", "--type", "rj45", "--speed", "2.5", "--count", "4", "--poe", "poe++");
+        await ExecuteAsync("connections", "add", "sw01", "1", "1", "ap01", "0", "0", "--poe");
+
+        (var output, _, _) = await ExecuteAsync("poe", "list");
+
+        Assert.Contains("port 2 (group 2)", output);
+        Assert.Contains("PoE++", output);
     }
 
     [Fact]

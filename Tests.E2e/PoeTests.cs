@@ -80,7 +80,7 @@ public class PoeTests(
 
             await page.ReloadAsync();
             var poe = new PoeSummaryPom(page);
-            await Assertions.Expect(poe.PoweringRow(cameraName)).ToContainTextAsync("port 1/3 · PoE+");
+            await Assertions.Expect(poe.PoweringRow(cameraName)).ToContainTextAsync("port 3 · PoE+");
             await Assertions.Expect(ports.PoeMarker(_switchPorts, 0, 2)).ToBeVisibleAsync();
 
             await OpenAsync(page, cameraName);

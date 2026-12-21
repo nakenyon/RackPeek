@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Connections;
 using RackPeek.Domain.Resources.SubResources;
@@ -42,15 +41,12 @@ public class PoeListCommand(IServiceProvider serviceProvider) : AsyncCommand<Poe
         foreach (PoeLink link in links)
             table.AddRow(
                 link.Source.Resource.EscapeMarkup(),
-                Format(link.Source),
+                link.SourcePortLabel.EscapeMarkup(),
                 PoeClass.Display(link.PoeClass).EscapeMarkup(),
                 link.Powered.Resource.EscapeMarkup(),
-                Format(link.Powered));
+                link.PoweredPortLabel.EscapeMarkup());
 
         AnsiConsole.Write(table);
         return 0;
     }
-
-    private static string Format(PortReference port) =>
-        string.Create(CultureInfo.InvariantCulture, $"{port.PortGroup}:{port.PortIndex}");
 }

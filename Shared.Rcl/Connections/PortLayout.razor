@@ -30,11 +30,12 @@ else
             var isConnected = other != null;
 
             Port? otherGroup = null;
+            Resource? peer = null;
             var otherName = "";
 
             if (isConnected)
             {
-                Resource? peer = GetPeer(other!);
+                peer = GetPeer(other!);
                 otherGroup = GetDestinationPortGroup(peer, other!);
                 otherName = peer?.Name ?? other!.Resource;
             }
@@ -63,7 +64,7 @@ else
                         {
                             <div class="text-[9px] text-zinc-400 leading-tight">
                                 @otherGroup.Type — @otherGroup.Speed Gbps
-                                (port @(other!.PortIndex + 1) / @otherGroup.Count)
+                                · @PortLabels.Describe(other!, peer)
                             </div>
                         }
 

@@ -73,7 +73,7 @@ public class BuildPhysicalTopologyUseCase(IResourceCollection repo) : IUseCase {
             return null;
 
         Port group = portResource.Ports[reference.PortGroup];
-        var type = string.IsNullOrWhiteSpace(group.Type) ? "port" : group.Type;
-        return $"{type}{reference.PortIndex}";
+        var label = PortLabels.Describe(reference, portResource.Ports);
+        return string.IsNullOrWhiteSpace(group.Type) ? label : $"{group.Type} {label}";
     }
 }

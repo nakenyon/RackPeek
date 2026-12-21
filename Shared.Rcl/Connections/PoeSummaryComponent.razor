@@ -18,7 +18,7 @@
                         Powered by
                         <NavLink href="@($"resources/hardware/{Uri.EscapeDataString(link.Source.Resource)}")"
                                  class="text-zinc-100 hover:text-emerald-300">@link.Source.Resource</NavLink>
-                        <span class="text-zinc-500">· port @PortLabel(link.Source) · @PoeClass.Display(link.PoeClass)</span>
+                        <span class="text-zinc-500">· @link.SourcePortLabel · @PoeClass.Display(link.PoeClass)</span>
                     </div>
                 }
             </div>
@@ -35,7 +35,7 @@
                              data-testid="@($"poe-powering-{link.Powered.Resource.Replace(" ", "-")}")">
                             <NavLink href="@($"resources/hardware/{Uri.EscapeDataString(link.Powered.Resource)}")"
                                      class="text-zinc-100 hover:text-emerald-300 truncate">@link.Powered.Resource</NavLink>
-                            <span class="text-zinc-500 whitespace-nowrap">port @PortLabel(link.Source) · @PoeClass.Display(link.PoeClass)</span>
+                            <span class="text-zinc-500 whitespace-nowrap">@link.SourcePortLabel · @PoeClass.Display(link.PoeClass)</span>
                         </div>
                     }
                 </div>
@@ -66,6 +66,4 @@
                 _powering.Add(link);
         }
     }
-
-    private static string PortLabel(PortReference port) => $"{port.PortGroup + 1}/{port.PortIndex + 1}";
 }

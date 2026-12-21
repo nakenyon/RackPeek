@@ -6,9 +6,16 @@ namespace RackPeek.Domain.Resources.Connections;
 
 /// <summary>
 ///     A cable that carries Power over Ethernet: <see cref="Source" /> supplies it at
-///     <see cref="PoeClass" />, <see cref="Powered" /> draws it.
+///     <see cref="PoeClass" />, <see cref="Powered" /> draws it. The port labels are
+///     <see cref="PortLabels" /> names for showing to people.
 /// </summary>
-public sealed record PoeLink(PortReference Source, string PoeClass, PortReference Powered, string? Label);
+public sealed record PoeLink(
+    PortReference Source,
+    string PoeClass,
+    PortReference Powered,
+    string? Label,
+    string SourcePortLabel,
+    string PoweredPortLabel);
 
 public static class PoeLinks {
     public const string EndA = "a";
@@ -52,7 +59,13 @@ public static class PoeLinks {
             if (GroupOf(resources, source)?.Poe is not { } poeClass)
                 continue;
 
-            links.Add(new PoeLink(source, poeClass, powered, connection.Label));
+            links.Add(new PoeLink(
+                source,
+                poeClass,
+                powered,
+                connection.Label,
+                PortLabels.Describe(source, resources),
+                PortLabels.Describe(powered, resources)));
         }
 
         return links;

@@ -111,7 +111,7 @@ public sealed class BuildPhysicalTopologyUseCaseTests {
 
         RackPeek.Domain.Graph.Graph graph = await _useCase.ExecuteAsync();
 
-        Assert.Equal("RJ453 ↔ SFP+1", graph.Edges[0].Label);
+        Assert.Equal("RJ45 port 4 ↔ SFP+ port 2", graph.Edges[0].Label);
     }
 
     [Fact]
