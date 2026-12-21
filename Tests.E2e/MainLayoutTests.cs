@@ -11,7 +11,7 @@ public class MainLayoutTests(
     private readonly PlaywrightFixture _fixture = fixture;
 
     [Fact]
-    public async Task Mobile_early_access_banner_links_to_the_discord_invite() {
+    public async Task Header_shows_the_brand_without_a_version_or_early_access_link() {
         (IBrowserContext context, IPage page) = await CreatePageAsync();
 
         try {
@@ -19,13 +19,8 @@ public class MainLayoutTests(
             var layout = new MainLayoutPom(page);
             await layout.AssertLoadedAsync();
 
-            await Assertions.Expect(layout.MobileEarlyAccess).ToBeVisibleAsync();
-            await Assertions.Expect(layout.MobileEarlyAccess).ToHaveAttributeAsync(
-                "href",
-                "https://discord.gg/egXRPdesee");
-            await Assertions.Expect(layout.MobileEarlyAccess).ToHaveAttributeAsync(
-                "target",
-                "_blank");
+            await Assertions.Expect(layout.BrandText).ToHaveTextAsync("rackpeek");
+            await Assertions.Expect(layout.MobileEarlyAccess).ToHaveCountAsync(0);
         }
         finally {
             await context.CloseAsync();
