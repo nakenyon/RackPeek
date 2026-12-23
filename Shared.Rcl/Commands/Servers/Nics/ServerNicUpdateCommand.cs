@@ -12,7 +12,10 @@ public class ServerNicUpdateSettings : ServerNameSettings {
 
     [CommandOption("--type <TYPE>")] public string? Type { get; set; }
 
-    [CommandOption("--speed <SPEED>")] public double Speed { get; set; }
+    [CommandOption("--speed <SPEED>")]
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
+    public double Speed { get; set; }
 
     [CommandOption("--ports <PORTS>")] public int Ports { get; set; }
 

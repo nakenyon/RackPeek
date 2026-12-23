@@ -59,7 +59,7 @@
                             @for (var i = 0; i < _resourceA.Ports.Count; i++)
                             {
                                 var g = _resourceA.Ports[i];
-                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe != null ? $" · {PoePorts.Badge(g)}" : "")</option>
+                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @PortSpeed.Format(g.Speed) (@g.Count)@(g.Poe != null ? $" · {PoePorts.Badge(g)}" : "")</option>
                             }
 
                         </select>
@@ -121,7 +121,7 @@
                             @for (var i = 0; i < _resourceB.Ports.Count; i++)
                             {
                                 var g = _resourceB.Ports[i];
-                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @g.Speed Gbps (@g.Count)@(g.Poe != null ? $" · {PoePorts.Badge(g)}" : "")</option>
+                                <option value="@i">@(string.IsNullOrWhiteSpace(g.Name) ? "" : $"{g.Name} · ")@g.Type — @PortSpeed.Format(g.Speed) (@g.Count)@(g.Poe != null ? $" · {PoePorts.Badge(g)}" : "")</option>
                             }
 
                         </select>

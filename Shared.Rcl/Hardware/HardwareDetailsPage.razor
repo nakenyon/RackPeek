@@ -156,7 +156,7 @@
                             {
                                 <span class="text-zinc-300">@portGroup.Name ·</span>
                             }
-                            @portGroup.Type — @portGroup.Speed Gbps (@portGroup.Count ports)
+                            @portGroup.Type — @PortSpeed.Format(portGroup.Speed) (@portGroup.Count ports)
                             @if (portGroup.Poe != null)
                             {
                                 <span class="text-amber-300">· ⚡ @PoePorts.Badge(portGroup)</span>

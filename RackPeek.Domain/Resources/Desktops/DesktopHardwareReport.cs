@@ -1,4 +1,5 @@
 using RackPeek.Domain.Persistence;
+using RackPeek.Domain.Resources.SubResources;
 
 namespace RackPeek.Domain.Resources.Desktops;
 
@@ -52,7 +53,7 @@ public class DesktopHardwareReportUseCase(IResourceCollection repository) : IUse
                         .OrderBy(g => g.Key)
                         .Select(g => {
                             var count = g.Sum(n => n.Count ?? 0);
-                            return $"{count}×{g.Key}G";
+                            return $"{count}×{PortSpeed.Abbreviate(g.Key)}";
                         }));
 
             var gpuSummary = desktop.Gpus == null

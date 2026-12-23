@@ -17,7 +17,8 @@ public class UpsPortUpdateSettings : UpsNameSettings {
     public string? Type { get; set; }
 
     [CommandOption("--speed")]
-    [Description("The port speed (e.g., 0.1, 1).")]
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
     public double? Speed { get; set; }
 
     [CommandOption("--count")]

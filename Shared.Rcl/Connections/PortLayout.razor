@@ -63,7 +63,7 @@ else
                         @if (otherGroup != null)
                         {
                             <div class="text-[9px] text-zinc-400 leading-tight">
-                                @otherGroup.Type — @otherGroup.Speed Gbps
+                                @otherGroup.Type — @PortSpeed.Format(otherGroup.Speed)
                                 · @PortLabels.Describe(other!, peer)
                             </div>
                         }

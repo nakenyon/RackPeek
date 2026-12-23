@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using RackPeek.Domain.Resources.SubResources;
 using RackPeek.Domain.Resources.Switches;
 using Shared.Rcl.Commands;
 using Spectre.Console;
@@ -38,7 +39,7 @@ public class SwitchReportCommand(
                 s.Managed ? "[green]yes[/]" : "[red]no[/]",
                 s.Poe ? "[green]yes[/]" : "[red]no[/]",
                 s.TotalPorts.ToString(CultureInfo.InvariantCulture),
-                $"{s.MaxPortSpeedGb}G",
+                PortSpeed.Abbreviate(s.MaxPortSpeedGb),
                 s.PortSummary.EscapeMarkup()
             );
 

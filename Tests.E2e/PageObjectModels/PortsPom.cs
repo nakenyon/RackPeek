@@ -137,6 +137,9 @@ public class PortsPom(IPage page) {
     public ILocator PortTypeSelect(string prefix)
         => page.GetByTestId($"{prefix}-port-group-port-modal-type-input");
 
+    public ILocator PortSpeedUnit(string prefix)
+        => page.GetByTestId($"{prefix}-port-group-port-modal-speed-unit");
+
     public ILocator PortSpeedSelect(string prefix)
         => page.GetByTestId($"{prefix}-port-group-port-modal-speed-input");
 
@@ -194,7 +197,8 @@ public class PortsPom(IPage page) {
         string type,
         string speed,
         int count,
-        string? name = null) {
+        string? name = null,
+        string speedUnit = "Gbps") {
         await AddButton(prefix).ClickAsync();
 
         await Assertions.Expect(PortModal(prefix)).ToBeVisibleAsync();
@@ -206,6 +210,7 @@ public class PortsPom(IPage page) {
             new SelectOptionValue { Label = type });
 
         await PortSpeedSelect(prefix).FillAsync(speed.ToString());
+        await PortSpeedUnit(prefix).SelectOptionAsync(speedUnit);
 
         await PortCountInput(prefix).FillAsync(count.ToString(CultureInfo.InvariantCulture));
 

@@ -463,7 +463,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type <TYPE>                                                           
-        --speed <SPEED>                                                         
+        --speed <SPEED>        The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --ports <PORTS>                                                         
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -488,7 +489,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>                                                         
         --type <TYPE>                                                           
-        --speed <SPEED>                                                         
+        --speed <SPEED>        The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --ports <PORTS>                                                         
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -934,7 +936,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The port type (e.g., rj45, sfp+)                 
-        --speed                The port speed (e.g., 1, 2.5, 10)                
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -959,7 +962,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>                                                         
         --type                                                                  
-        --speed                                                                 
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                                                                 
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -1405,7 +1409,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                                                                  
-        --speed                                                                 
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                                                                 
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -1430,7 +1435,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>                                                         
         --type                                                                  
-        --speed                                                                 
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                                                                 
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -1876,7 +1882,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                                                                  
-        --speed                                                                 
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                                                                 
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -1901,7 +1908,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>                                                         
         --type                                                                  
-        --speed                                                                 
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                                                                 
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -3142,7 +3150,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The port type (e.g., rj45, usb)                  
-        --speed                The port speed (e.g., 0.1, 1)                    
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -3167,7 +3176,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>        The index of the port to update                  
         --type                 The port type (e.g., rj45, usb)                  
-        --speed                The port speed (e.g., 0.1, 1)                    
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -3613,7 +3623,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The port type (e.g., rj45, usb)                  
-        --speed                The port speed (e.g., 0.1, 1)                    
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -3638,7 +3649,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>        The index of the port to update                  
         --type                 The port type (e.g., rj45, usb)                  
-        --speed                The port speed (e.g., 0.1, 1)                    
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -4083,7 +4095,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The port type (e.g., rj45, usb)                  
-        --speed                The port speed (e.g., 0.1, 1)                    
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -4108,7 +4121,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>        The index of the port to update                  
         --type                 The port type (e.g., rj45, usb)                  
-        --speed                The port speed (e.g., 0.1, 1)                    
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -4553,7 +4567,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The port type (e.g., rj45, sfp+)                 
-        --speed                The port speed (e.g., 1, 2.5, 10)                
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -4578,7 +4593,8 @@ OPTIONS:
     -h, --help                 Prints help information                          
         --index <INDEX>        The index of the port to update                  
         --type                 The port type (e.g., rj45, sfp+)                 
-        --speed                The port speed (e.g., 1, 2.5, 10)                
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --count                Number of ports of this type                     
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -5249,7 +5265,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The nic port type e.g rj45 / sfp+                
-        --speed                The port speed                                   
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --ports                The number of ports                              
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -5274,7 +5291,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The nic port type e.g rj45 / sfp+                
-        --speed                The speed of the nic in Gb/s                     
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --ports                The number of ports                              
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -5945,7 +5963,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The nic port type e.g rj45 / sfp+                
-        --speed                The port speed                                   
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --ports                The number of ports                              
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 
@@ -5970,7 +5989,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help                 Prints help information                          
         --type                 The nic port type e.g rj45 / sfp+                
-        --speed                The port speed                                   
+        --speed                The port speed, e.g. 100M, 1G or 2.5G. A plain   
+                               number is Gbps                                   
         --ports                The number of ports                              
         --poe                  The PoE class the ports can supply: poe, poe+,   
                                poe++, passive, or none to clear                 

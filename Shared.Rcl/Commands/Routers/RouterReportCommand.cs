@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Routers;
+using RackPeek.Domain.Resources.SubResources;
 using Shared.Rcl.Commands;
 using Spectre.Console;
 using Spectre.Console.Cli;
@@ -38,7 +39,7 @@ public class RouterReportCommand(
                 s.Managed ? "[green]yes[/]" : "[red]no[/]",
                 s.Poe ? "[green]yes[/]" : "[red]no[/]",
                 s.TotalPorts.ToString(CultureInfo.InvariantCulture),
-                $"{s.MaxPortSpeedGb}G",
+                PortSpeed.Abbreviate(s.MaxPortSpeedGb),
                 s.PortSummary.EscapeMarkup()
             );
 

@@ -77,9 +77,20 @@
                             Speed
                         </label>
 
-                        <InputNumber class="w-full bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-zinc-100"
-                                     data-testid="@($"{BaseTestId}-speed-input")"
-                                     @bind-Value="_model.Speed"/>
+                        <div class="flex gap-2">
+                            <InputNumber class="w-full bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-zinc-100"
+                                         data-testid="@($"{BaseTestId}-speed-input")"
+                                         step="any"
+                                         @bind-Value="_model.Speed"/>
+
+                            <InputSelect class="bg-zinc-800 border border-zinc-700 rounded px-2 py-1 text-zinc-100"
+                                         data-testid="@($"{BaseTestId}-speed-unit")"
+                                         aria-label="Speed unit"
+                                         @bind-Value="_model.SpeedUnit">
+                                <option value="@SpeedUnit.Mbps">Mbps</option>
+                                <option value="@SpeedUnit.Gbps">Gbps</option>
+                            </InputSelect>
+                        </div>
                     </div>
 
                     <!-- Count -->
@@ -227,7 +238,8 @@
                 {
                     Name = Value.Name ?? string.Empty,
                     Type = Value.Type,
-                    Speed = Value.Speed,
+                    Speed = ShowInMbps(Value.Speed) ? PortSpeed.ToMbps(Value.Speed!.Value) : Value.Speed,
+                    SpeedUnit = ShowInMbps(Value.Speed) ? SpeedUnit.Mbps : SpeedUnit.Gbps,
                     Count = Value.Count,
                     Poe = Value.Poe ?? string.Empty,
                     PoeAllPorts = Value.PoePorts == null,
@@ -236,6 +248,8 @@
             _poePortsError = null;
         }
     }
+
+    private static bool ShowInMbps(double? gbps) => gbps is { } speed && PortSpeed.IsShownInMbps(speed);
 
     private void TogglePoePort(int number, bool supplies)
     {
@@ -266,7 +280,7 @@
         {
             Name = string.IsNullOrWhiteSpace(_model.Name) ? null : _model.Name.Trim(),
             Type = _model.Type,
-            Speed = _model.Speed,
+            Speed = _model.SpeedGbps,
             Count = _model.Count,
             Poe = suppliesPoe ? _model.Poe : null,
             PoePorts = poePorts
@@ -296,13 +310,24 @@
         await IsOpenChanged.InvokeAsync(false);
     }
 
+    private enum SpeedUnit
+    {
+        Mbps,
+        Gbps
+    }
+
     private class PortFormModel
     {
         [StringLength(PortGroupName.MaxLength)] public string Name { get; set; } = string.Empty;
 
         [Required] public string? Type { get; set; }
 
-        [Range(0, 400)] public double? Speed { get; set; }
+        public double? Speed { get; set; }
+
+        public SpeedUnit SpeedUnit { get; set; } = SpeedUnit.Gbps;
+
+        [Range(0, 400, ErrorMessage = "Speed must be between 0 and 400 Gbps.")]
+        public double? SpeedGbps => SpeedUnit == SpeedUnit.Mbps && Speed is { } mbps ? PortSpeed.FromMbps(mbps) : Speed;
 
         [Range(1, 256)] public int? Count { get; set; }
 

@@ -34,7 +34,7 @@ public record ServerHardwareRow(
             })
             .GroupBy(speed => speed)
             .OrderByDescending(g => g.Key)
-            .Select(g => $"{g.Count()}×{g.Key}G")
+            .Select(g => $"{g.Count()}×{PortSpeed.Abbreviate(g.Key)}")
             .DefaultIfEmpty("none")
         );
 }

@@ -74,7 +74,7 @@ public class PoeTests(
             ConnectionModalPom modal = ports.ConnectionModalFor(_switchPorts);
             await modal.CreateConnectionAsync(
                 switchName, ConnectionModalPom.GroupLabel("rj45", "1", 8, "PoE+"), ConnectionModalPom.PortLabel(3),
-                cameraName, ConnectionModalPom.GroupLabel("rj45", "0.1", 1), ConnectionModalPom.PortLabel(1),
+                cameraName, ConnectionModalPom.GroupLabel("rj45", "100", 1, speedUnit: "Mbps"), ConnectionModalPom.PortLabel(1),
                 deliversPoe: true);
             await modal.AssertClosedAsync();
 
@@ -107,7 +107,7 @@ public class PoeTests(
             await ports.OpenConnectionFromPortAsync(_switchPorts, 0, 2);
             ConnectionModalPom modal = ports.ConnectionModalFor(_switchPorts);
             await modal.ResourceBSelect.SelectOptionAsync(new SelectOptionValue { Label = cameraName });
-            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "0.1", 1) });
+            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "100", 1, speedUnit: "Mbps") });
             await modal.PortBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.PortLabel(1) });
 
             await Assertions.Expect(modal.PoeCheckbox).ToBeVisibleAsync();
@@ -175,7 +175,7 @@ public class PoeTests(
             ConnectionModalPom modal = ports.ConnectionModalFor(_switchPorts);
             await ports.OpenConnectionFromPortAsync(_switchPorts, 0, 0);
             await modal.ResourceBSelect.SelectOptionAsync(new SelectOptionValue { Label = cameraName });
-            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "0.1", 1) });
+            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "100", 1, speedUnit: "Mbps") });
             await modal.PortBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.PortLabel(1) });
             await Assertions.Expect(modal.PoeCheckbox).ToHaveCountAsync(0);
             await modal.CancelAsync();
@@ -183,7 +183,7 @@ public class PoeTests(
 
             await ports.OpenConnectionFromPortAsync(_switchPorts, 0, 2);
             await modal.ResourceBSelect.SelectOptionAsync(new SelectOptionValue { Label = cameraName });
-            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "0.1", 1) });
+            await modal.GroupBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.GroupLabel("rj45", "100", 1, speedUnit: "Mbps") });
             await modal.PortBSelect.SelectOptionAsync(new SelectOptionValue { Label = ConnectionModalPom.PortLabel(1) });
             await modal.PoeCheckbox.CheckAsync();
             await modal.SubmitButton.ClickAsync();

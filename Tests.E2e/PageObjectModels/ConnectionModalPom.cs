@@ -80,8 +80,8 @@ public class ConnectionModalPom(IPage page, string baseTestId) {
     // Option label formats, as rendered by PortConnectionModal
     // -------------------------------------------------
 
-    public static string GroupLabel(string type, string speed, int count, string? poeLabel = null, string? name = null)
-        => (name is null ? "" : $"{name} · ") + $"{type} — {speed} Gbps ({count})" + (poeLabel is null ? "" : $" · {poeLabel}");
+    public static string GroupLabel(string type, string speed, int count, string? poeLabel = null, string? name = null, string speedUnit = "Gbps")
+        => (name is null ? "" : $"{name} · ") + $"{type} — {speed} {speedUnit} ({count})" + (poeLabel is null ? "" : $" · {poeLabel}");
 
     public static string PortLabel(int oneBasedIndex)
         => $"Port {oneBasedIndex}";

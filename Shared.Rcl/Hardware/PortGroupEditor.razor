@@ -45,7 +45,7 @@
                         {
                             <span class="text-zinc-100" data-testid="@($"{BaseTestId}-name-{idx}")">@nic.Name ·</span>
                         }
-                        @nic.Type — @nic.Speed Gbps (@nic.Count ports)
+                        @nic.Type — @PortSpeed.Format(nic.Speed) (@nic.Count ports)
                     </button>
 
                     @if (nic.Poe != null)

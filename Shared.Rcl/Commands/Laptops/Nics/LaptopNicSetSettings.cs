@@ -17,7 +17,8 @@ public class LaptopNicSetSettings : CommandSettings {
     public string? Type { get; set; }
 
     [CommandOption("--speed")]
-    [Description("The port speed.")]
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
     public double? Speed { get; set; }
 
     [CommandOption("--ports")]

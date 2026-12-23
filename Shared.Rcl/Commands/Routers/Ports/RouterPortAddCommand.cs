@@ -9,7 +9,10 @@ namespace Shared.Rcl.Commands.Routers.Ports;
 
 public class RouterPortAddSettings : RouterNameSettings {
     [CommandOption("--type")] public string? Type { get; set; }
-    [CommandOption("--speed")] public double? Speed { get; set; }
+    [CommandOption("--speed")]
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
+    public double? Speed { get; set; }
     [CommandOption("--count")] public int? Count { get; set; }
 
     [CommandOption("--poe")]

@@ -21,8 +21,9 @@ public class DesktopNicSetSettings : CommandSettings {
     public string? Type { get; set; }
 
     [CommandOption("--speed")]
-    [Description("The speed of the nic in Gb/s.")]
-    public int? Speed { get; set; }
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
+    public double? Speed { get; set; }
 
     [CommandOption("--ports")]
     [Description("The number of ports.")]

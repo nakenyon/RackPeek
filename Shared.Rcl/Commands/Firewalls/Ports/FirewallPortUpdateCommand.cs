@@ -10,7 +10,10 @@ namespace Shared.Rcl.Commands.Firewalls.Ports;
 public class FirewallPortUpdateSettings : FirewallNameSettings {
     [CommandOption("--index <INDEX>")] public int Index { get; set; }
     [CommandOption("--type")] public string? Type { get; set; }
-    [CommandOption("--speed")] public double? Speed { get; set; }
+    [CommandOption("--speed")]
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
+    public double? Speed { get; set; }
     [CommandOption("--count")] public int? Count { get; set; }
 
     [CommandOption("--poe")]

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using RackPeek.Domain.Resources.Servers;
+using RackPeek.Domain.Resources.SubResources;
 using Shared.Rcl.Commands;
 using Spectre.Console;
 using Spectre.Console.Cli;
@@ -39,7 +40,7 @@ public class ServerGetCommand(
                 $"{s.TotalCores}/{s.TotalThreads}",
                 $"{s.RamGb} GB",
                 $"{s.TotalStorageGb} GB",
-                $"{s.TotalNicPorts}×{s.MaxNicSpeedGb}G",
+                $"{s.TotalNicPorts}×{PortSpeed.Abbreviate(s.MaxNicSpeedGb)}",
                 s.Ipmi ? "[green]yes[/]" : "[red]no[/]"
             );
 

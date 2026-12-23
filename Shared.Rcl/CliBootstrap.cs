@@ -1257,6 +1257,10 @@ public static class CliBootstrap {
                 ShowContextualHelp();
                 return 1;
 
+            case CommandRuntimeException { InnerException: ValidationException optionError }:
+                AnsiConsole.MarkupLine($"[yellow]Validation error:[/] {Markup.Escape(optionError.Message)}");
+                return 2;
+
             case CommandRuntimeException re:
                 if (_showingHelp) return 1;
                 AnsiConsole.MarkupLine($"[red]Error:[/] {re.Message}");

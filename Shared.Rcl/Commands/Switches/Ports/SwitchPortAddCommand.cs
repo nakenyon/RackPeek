@@ -13,7 +13,8 @@ public class SwitchPortAddSettings : SwitchNameSettings {
     public string? Type { get; set; }
 
     [CommandOption("--speed")]
-    [Description("The port speed (e.g., 1, 2.5, 10).")]
+    [Description(PortSpeedConverter.Description)]
+    [TypeConverter(typeof(PortSpeedConverter))]
     public double? Speed { get; set; }
 
     [CommandOption("--count")]

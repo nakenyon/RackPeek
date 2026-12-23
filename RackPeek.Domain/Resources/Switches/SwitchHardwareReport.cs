@@ -1,4 +1,5 @@
 using RackPeek.Domain.Persistence;
+using RackPeek.Domain.Resources.SubResources;
 
 namespace RackPeek.Domain.Resources.Switches;
 
@@ -34,7 +35,7 @@ public class SwitchHardwareReportUseCase(IResourceCollection repository) : IUseC
                         .OrderBy(g => g.Key)
                         .Select(g => {
                             var count = g.Sum(p => p.Count ?? 0);
-                            return $"{count}×{g.Key}G";
+                            return $"{count}×{PortSpeed.Abbreviate(g.Key)}";
                         }));
 
             return new SwitchHardwareRow(
